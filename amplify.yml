@@ -1,0 +1,20 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm use 22
+        - npm ci
+    build:
+      commands:
+        - printf 'SITE_URL=%s\nSITE_READY=%s\n' "${SITE_URL:-}" "${SITE_READY:-false}" > .env.production
+        - npm run typecheck
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .next/cache/**/*
+      - ~/.npm/**/*
