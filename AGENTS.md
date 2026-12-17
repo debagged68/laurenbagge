@@ -7,3 +7,4 @@
 - Keep draft pages unpublished; SITE_READY controls indexing at launch. Never treat noindex as confidentiality.
 - Add page-specific metadata and meaningful alt text. Use truthful visible content for schema markup; local assets should be optimized and credited.
 - Keep Amplify SSR configuration and the npm lockfile in sync. Run npm ci, npm run typecheck and npm run build before handing off changes.
+- The design preview alternatives share all editorial data and routes. Keep all designs working for each new content block; scope alternative styles to the root data-design attribute. Use content/design.ts to register options and choose a final default; never copy a reference site's exact appearance.

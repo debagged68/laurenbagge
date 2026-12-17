@@ -9,9 +9,9 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
       case 'photo':
         return <section key={i}><Picture image={block.image} sizes="(max-width: 780px) 100vw, 900px" />{block.caption && <p className="muted">{block.caption}</p>}</section>;
       case 'links':
-        return <section key={i}>{block.heading && <h2>{block.heading}</h2>}<ul className="item-list">{block.items.map(item => <li key={item.url}><a href={item.url}>{item.label} <span aria-hidden="true">↗</span></a>{item.description && <p>{item.description}</p>}</li>)}</ul></section>;
+        return <section className="link-block" key={i}>{block.heading && <h2>{block.heading}</h2>}<ul className="item-list">{block.items.map(item => <li key={item.url}><a href={item.url}>{item.label} <span aria-hidden="true">↗</span></a>{item.description && <p>{item.description}</p>}</li>)}</ul></section>;
       case 'events':
-        return <section key={i}>{block.heading && <h2>{block.heading}</h2>}<ul className="item-list">{block.items.map(event => <li key={event.title + event.date}>
+        return <section className="event-block" key={i}>{block.heading && <h2>{block.heading}</h2>}<ul className="item-list">{block.items.map(event => <li key={event.title + event.date}>
           <time dateTime={event.date}>{event.dateLabel}</time><h3>{event.title}</h3>
           <p>{[event.role, event.venue, event.location].filter(Boolean).join(' · ')}</p>
           {event.url && <a href={event.url}>Performance details <span aria-hidden="true">↗</span></a>}

@@ -50,3 +50,12 @@ No AWS credentials are needed in the repository. Never commit secrets.
 ## Working with Codex
 
 Ask Codex to add/edit a page, supply real text and assets, and specify whether to publish it. Changes become Git commits; Amplify can auto-deploy from the connected branch. Review a preview branch before publishing substantial changes.
+
+## Design review
+
+The native **Design preview** dropdown appears above the navigation on every page. It switches between three original visual interpretations of the benchmarks: Lawrence Brownlee (classic editorial), Camille Sherman (modern editorial), and Emily Edmonds (portrait and press). The Emily Edmonds option prioritises prominent approved photography, a featured verified press quote when available, and separate media, press and contact links. All options use exactly the same editorial content, URLs and server-generated metadata.
+
+- `content/design.ts` registers design choices, sets the default and controls whether the picker appears.
+- `app/designs.css` contains the alternative designs' scoped layout and styling; `app/globals.css` remains the original foundation.
+- The selection updates the entire page instantly, persists in browser storage between pages/reloads, and adds no third-party scripts or alternative indexed routes.
+- To settle on a design for launch, set `defaultDesign` to the selected ID and `showPicker` to false. Without the picker, saved preview preferences are ignored and the chosen design is rendered by default.

@@ -39,7 +39,8 @@ h3 { font-size: 1.55rem; margin: .25rem 0; }
 .home-link { min-width: 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.3rem 1rem; text-decoration: none; font-family: var(--serif); font-size: clamp(1.1rem, 2vw, 1.65rem); }
 .home-link + .home-link { border-left: 1px solid var(--line); }
 .home-link:hover { background: #eeece3; }
-.home-link span:last-child { font-family: var(--sans); font-size: 1rem; color: var(--accent); }
+.home-link > .home-link-arrow { color: var(--accent); width: 1rem; height: 1rem; flex-shrink: 0; display: grid; place-items: center; }
+.home-link-arrow::before { content: ""; width: .65rem; height: .65rem; border-top: 1px solid currentColor; border-right: 1px solid currentColor; background: linear-gradient(135deg, transparent 46%, currentColor 47%, currentColor 53%, transparent 54%); }
 .inner-page { padding-block: clamp(3rem, 7vw, 7rem); }
 .page-heading { padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
 .page-heading .picture { margin-top: 2rem; }

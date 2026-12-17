@@ -11,13 +11,15 @@ export const metadata = {
 };
 
 export default function Home() {
-  const highlights = ['biography', 'schedule', 'media', 'contact'].map(slug => visiblePages.find(page => page.slug === slug)).filter(page => page !== undefined);
+  const highlights = ['biography', 'schedule', 'media', 'press', 'contact'].map(slug => visiblePages.find(page => page.slug === slug)).filter(page => page !== undefined);
+  const pressQuote = pages.find(page => page.slug === 'press' && page.published)?.blocks.find(block => block.type === 'quote');
   return <>
     {siteReady && <JsonLd data={personSchema()} />}
+    <div className="home-layout">
     <section className={artist.hero ? 'hero hero-with-image' : 'hero'}>
       <div className="hero-copy">
         <p className="eyebrow">{artist.profession}</p>
-        <h1>Lauren<br/>Bagge<span className="period">.</span></h1>
+        <h1><span className="name-first">Lauren</span>{' '}<span className="name-last">Bagge<span className="period">.</span></span></h1>
         {artist.homeIntro && <p className="intro">{artist.homeIntro}</p>}
         {pages.find(page => page.slug === 'biography' && page.published) && <Link className="button" href="/biography">Biography</Link>}
         {!siteReady && <p className="preview-note">Website in development</p>}
@@ -25,7 +27,9 @@ export default function Home() {
       {artist.hero && <Picture image={artist.hero} priority />}
     </section>
     {highlights.length > 0 && <section className="home-links shell" aria-label="Explore">
-      {highlights.map(page => <Link key={page.slug} className="home-link" href={'/' + page.slug}><span>{page.label}</span><span aria-hidden="true">↗</span></Link>)}
+      {highlights.map(page => <Link key={page.slug} className={'home-link home-link--' + page.slug} href={'/' + page.slug}><span className="home-link-copy"><span>{page.label}</span><span className="home-link-description">{page.description}</span></span><span aria-hidden="true" className="home-link-arrow" /></Link>)}
     </section>}
+    {pressQuote && <figure className="portrait-featured-quote review"><blockquote>{pressQuote.quote}</blockquote><figcaption>{pressQuote.url ? <a href={pressQuote.url}>{pressQuote.attribution}</a> : pressQuote.attribution}</figcaption></figure>}
+    </div>
   </>;
 }

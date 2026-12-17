@@ -25,7 +25,9 @@ export default async function ArtistPage({ params }: Props) {
       {page.intro && <p className="intro">{page.intro}</p>}
       {page.image && <Picture image={page.image} priority sizes="(max-width: 760px) 100vw, 1160px" />}
     </header>
+    <div className="page-content">
     {!page.published && <section className="draft"><h2>Content to follow</h2><p>This section is a draft for review.</p><Link href="/">Return home</Link></section>}
     <Blocks blocks={page.blocks} />
+    </div>
   </article>;
 }
