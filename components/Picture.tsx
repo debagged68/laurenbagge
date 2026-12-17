@@ -1,9 +1,15 @@
 import Image from 'next/image';
+import { visiblePhoto } from '../lib/site';
 import { labels, siteConfig, type Photo } from '../content/site';
 
 export function Picture({ image, priority = false, sizes = siteConfig.imageSizes.default }: { image: Photo; priority?: boolean; sizes?: string }) {
+  if (!visiblePhoto(image)) return null;
   return <figure className="picture">
     <Image src={image.src} alt={image.alt} width={image.width} height={image.height} priority={priority} sizes={sizes} />
-    {image.credit && <figcaption>{labels.photographyCredit} {image.credit}</figcaption>}
+    {(image.credit || image.sourceUrl || image.reviewOnly) && <figcaption>
+      {image.credit && <span>{labels.photographyCredit} {image.credit} </span>}
+      {image.sourceUrl && <a href={image.sourceUrl}>{image.sourceLabel ?? image.sourceUrl}</a>}
+      {image.reviewOnly && <span className="image-review">{labels.imageReview}</span>}
+    </figcaption>}
   </figure>;
 }

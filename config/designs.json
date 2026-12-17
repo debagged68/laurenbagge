@@ -665,6 +665,75 @@
         "declarations": {
           "width": "100%"
         }
+      },
+      {
+        "selector": ".hero .picture",
+        "declarations": {
+          "max-width": "512px",
+          "justify-self": "center",
+          "width": "100%"
+        }
+      },
+      {
+        "selector": ".picture figcaption",
+        "declarations": {
+          "font-size": ".75rem",
+          "line-height": "1.4"
+        }
+      },
+      {
+        "selector": ".picture figcaption a",
+        "declarations": {
+          "text-decoration": "underline",
+          "text-underline-offset": ".2em"
+        }
+      },
+      {
+        "selector": ".picture figcaption .image-review",
+        "declarations": {
+          "display": "block"
+        }
+      },
+      {
+        "selector": ".home-gallery",
+        "declarations": {
+          "padding-block": "clamp(1.5rem, 4vw, 3.5rem)",
+          "width": "100%",
+          "max-width": "1280px",
+          "margin-inline": "auto"
+        }
+      },
+      {
+        "selector": ".home-gallery-heading",
+        "declarations": {
+          "display": "flex",
+          "justify-content": "space-between",
+          "align-items": "baseline",
+          "gap": "1rem",
+          "margin-bottom": "1.2rem",
+          "border-bottom": "1px solid var(--line)"
+        }
+      },
+      {
+        "selector": ".home-gallery .gallery",
+        "declarations": {
+          "grid-template-columns": "repeat(2,minmax(0,1fr))",
+          "align-items": "start",
+          "gap": "clamp(1.1rem, 3vw, 3rem)"
+        }
+      },
+      {
+        "selector": ".home-gallery .gallery",
+        "declarations": {
+          "grid-template-columns": "1fr"
+        },
+        "media": "(max-width: 650px)"
+      },
+      {
+        "selector": ".hero-with-image .hero-copy",
+        "declarations": {
+          "min-width": "0"
+        }
       }
     ]
   },
@@ -673,7 +742,35 @@
       "id": "classic",
       "label": "Lawrence Brownlee — Classic",
       "tokens": {},
-      "rules": [],
+      "rules": [
+        {
+          "selector": ".hero-with-image",
+          "declarations": {
+            "padding-block": "clamp(2.5rem,5vw,5rem)",
+            "grid-template-columns": "minmax(0,1fr) minmax(0,1fr)"
+          }
+        },
+        {
+          "selector": ".hero-with-image h1",
+          "declarations": {
+            "font-size": "clamp(3.4rem,9vw,9rem)"
+          }
+        },
+        {
+          "selector": ".hero-with-image",
+          "declarations": {
+            "grid-template-columns": "1fr"
+          },
+          "media": "(max-width: 900px)"
+        },
+        {
+          "selector": ".hero-with-image h1",
+          "declarations": {
+            "font-size": "clamp(4.1rem, 16vw, 7rem)"
+          },
+          "media": "(max-width: 520px)"
+        }
+      ],
       "home": {
         "hiddenLinks": [
           "press"
@@ -684,7 +781,8 @@
         "sectionOrder": [
           "hero",
           "page-links",
-          "featured-quote"
+          "featured-quote",
+          "performance-gallery"
         ]
       }
     },
@@ -1228,6 +1326,63 @@
             "flex-direction": "column"
           },
           "media": "(max-width: 520px)"
+        },
+        {
+          "selector": ".hero-with-image",
+          "declarations": {
+            "grid-template-columns": "minmax(0,.95fr) minmax(0,1.05fr)",
+            "padding": "clamp(1.2rem,2.5vw,2.4rem)",
+            "gap": "1.5rem",
+            "align-items": "center"
+          }
+        },
+        {
+          "selector": ".hero-with-image h1",
+          "declarations": {
+            "font-size": "clamp(2.6rem,4.5vw,5.4rem)"
+          }
+        },
+        {
+          "selector": ".hero-with-image .picture",
+          "declarations": {
+            "background": "transparent"
+          }
+        },
+        {
+          "selector": ".hero-with-image .picture figcaption",
+          "declarations": {
+            "padding": ".4rem 0 0"
+          }
+        },
+        {
+          "selector": ".home-gallery",
+          "declarations": {
+            "grid-column": "1 / -1",
+            "padding-inline": "0",
+            "max-width": "none",
+            "padding-block": "1.5rem"
+          }
+        },
+        {
+          "selector": ".home-gallery-heading",
+          "declarations": {
+            "border-top": "2px solid var(--ink)",
+            "padding-top": "1rem"
+          }
+        },
+        {
+          "selector": ".hero-with-image",
+          "declarations": {
+            "grid-template-columns": "minmax(0,1fr)"
+          },
+          "media": "(max-width: 1100px)"
+        },
+        {
+          "selector": ".hero-with-image h1",
+          "declarations": {
+            "font-size": "clamp(3.5rem,10vw,7rem)"
+          },
+          "media": "(max-width: 1100px)"
         }
       ],
       "home": {
@@ -1240,7 +1395,8 @@
         "sectionOrder": [
           "hero",
           "page-links",
-          "featured-quote"
+          "featured-quote",
+          "performance-gallery"
         ]
       }
     },
@@ -1762,6 +1918,52 @@
             "grid-template-columns": "1fr"
           },
           "media": "(max-width: 520px)"
+        },
+        {
+          "selector": ".hero-with-image .picture",
+          "declarations": {
+            "max-width": "512px",
+            "margin-inline": "auto"
+          }
+        },
+        {
+          "selector": ".hero-with-image h1",
+          "declarations": {
+            "font-size": "clamp(4rem,9vw,8rem)"
+          }
+        },
+        {
+          "selector": ".hero-with-image",
+          "declarations": {
+            "grid-template-columns": "minmax(0,1fr) minmax(0,1fr)"
+          }
+        },
+        {
+          "selector": ".home-gallery-heading",
+          "declarations": {
+            "border-bottom": "1px solid var(--line)",
+            "padding-bottom": ".5rem"
+          }
+        },
+        {
+          "selector": ".home-gallery .gallery",
+          "declarations": {
+            "grid-template-columns": "minmax(0,1.2fr) minmax(0,.8fr)"
+          }
+        },
+        {
+          "selector": ".hero-with-image",
+          "declarations": {
+            "grid-template-columns": "1fr"
+          },
+          "media": "(max-width: 900px)"
+        },
+        {
+          "selector": ".home-gallery .gallery",
+          "declarations": {
+            "grid-template-columns": "1fr"
+          },
+          "media": "(max-width: 650px)"
         }
       ],
       "home": {
@@ -1770,7 +1972,8 @@
         "sectionOrder": [
           "hero",
           "page-links",
-          "featured-quote"
+          "featured-quote",
+          "performance-gallery"
         ]
       }
     }

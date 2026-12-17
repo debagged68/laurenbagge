@@ -1,15 +1,16 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { artist, labels, pages, siteConfig, type HomeSection } from '../content/site';
-import { siteReady, visiblePages } from '../lib/site';
+import { siteReady, visiblePages, visiblePhoto } from '../lib/site';
 import { Picture } from './Picture';
 import { Blocks } from './Blocks';
 
 function renderSection(section: HomeSection) {
   switch (section.type) {
     case 'artistHero': {
+      const hero = visiblePhoto(artist.hero);
       const cta = pages.find(page => page.slug === section.ctaPage && page.published);
-      return <section key={section.id} data-home-section={section.id} className={artist.hero ? 'hero hero-with-image' : 'hero'}>
+      return <section key={section.id} data-home-section={section.id} className={hero ? 'hero hero-with-image' : 'hero'}>
         <div className="hero-copy">
           <p className="eyebrow">{artist.profession}</p>
           <h1>{artist.nameParts.map((part, index) => <Fragment key={index}>{index > 0 && ' '}<span className={index === 0 ? 'name-first' : 'name-last'}>{part}{index === artist.nameParts.length - 1 && <span className="period">.</span>}</span></Fragment>)}</h1>
@@ -17,7 +18,7 @@ function renderSection(section: HomeSection) {
           {cta && <Link className="button" href={'/' + cta.slug}>{cta.label}</Link>}
           {!siteReady && <p className="preview-note">{labels.draftSite}</p>}
         </div>
-        {artist.hero && <Picture image={artist.hero} priority sizes={siteConfig.imageSizes.home} />}
+        {hero && <Picture image={hero} priority sizes={siteConfig.imageSizes.home} />}
       </section>;
     }
     case 'pageLinks': {
@@ -36,6 +37,15 @@ function renderSection(section: HomeSection) {
       const quote = pages.find(page => page.slug === section.sourcePage && page.published)?.blocks.find(block => block.type === 'quote');
       if (!quote) return null;
       return <figure key={section.id} data-home-section={section.id} className="featured-quote review"><blockquote>{quote.quote}</blockquote><figcaption>{quote.url ? <a href={quote.url}>{quote.attribution}</a> : quote.attribution}</figcaption></figure>;
+    }
+    case 'pageGallery': {
+      const page = visiblePages.find(p => p.slug === section.sourcePage);
+      const images = page?.blocks.flatMap(block => block.type === 'gallery' ? block.images.filter(image => visiblePhoto(image)) : []) ?? [];
+      if (!page || !images.length) return null;
+      return <section key={section.id} data-home-section={section.id} className="home-gallery shell">
+        <div className="home-gallery-heading"><h2>{section.heading}</h2><Link href={'/' + page.slug}>{section.linkLabel}</Link></div>
+        <div className="gallery">{images.map(image => <Picture key={image.src} image={image} sizes="(max-width: 650px) 100vw, 50vw" />)}</div>
+      </section>;
     }
     case 'blocks':
       return <section key={section.id} data-home-section={section.id} className="shell"><Blocks blocks={section.blocks} /></section>;

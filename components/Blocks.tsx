@@ -1,4 +1,5 @@
 import { labels, siteConfig, type Block } from '../content/site';
+import { visiblePhoto } from '../lib/site';
 import { Picture } from './Picture';
 
 export function Blocks({ blocks }: { blocks: Block[] }) {
@@ -19,6 +20,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
       case 'quote':
         return <figure className="review" key={i}><blockquote>{block.quote}</blockquote><figcaption>{block.url ? <a href={block.url}>{block.attribution}</a> : block.attribution}</figcaption></figure>;
       case 'gallery':
+        if (!block.images.some(image => visiblePhoto(image))) return null;
         return <section className="gallery" key={i}>{block.images.map(image => <Picture key={image.src} image={image} sizes={siteConfig.imageSizes.gallery} />)}</section>;
     }
   })}</div>;

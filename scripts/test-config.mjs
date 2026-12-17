@@ -17,7 +17,7 @@ test('new page and design can be added using configuration alone', () => {
     const pages=read('pages'), site=read('site'), registry=read('designs');
     pages.push({slug:'test-page',label:'Test page',title:'Test page',description:'Configuration-only test',published:false,navigation:true,blocks:[]});
     site.home.sections.find(section=>section.type==='pageLinks').links.push({page:'test-page'});
-    registry.themes.push({id:'test-theme',label:'Test theme',tokens:{'--ink':'#123456'},rules:[{selector:'.hero',declarations:{display:'flex'}}],home:{hiddenLinks:['test-page'],sectionOrder:['hero','page-links','featured-quote']}});
+    registry.themes.push({id:'test-theme',label:'Test theme',tokens:{'--ink':'#123456'},rules:[{selector:'.hero',declarations:{display:'flex'}}],home:{hiddenLinks:['test-page'],sectionOrder:site.home.sections.map(section=>section.id)}});
     registry.settings.defaultDesign='test-theme';
     write('site',site);write('pages',pages);write('designs',registry);
     const run=()=>spawnSync(process.execPath,[join(tmp,'scripts','generate-designs.mjs')],{encoding:'utf8'});

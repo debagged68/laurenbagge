@@ -1,9 +1,98 @@
 [
-  { "slug": "biography", "label": "Biography", "title": "Biography", "description": "Biography of Lauren Bagge.", "published": false, "navigation": true, "blocks": [] },
-  { "slug": "schedule", "label": "Schedule", "title": "Schedule", "description": "Upcoming performances and engagements.", "published": false, "navigation": true, "blocks": [] },
-  { "slug": "repertoire", "label": "Repertoire", "title": "Repertoire", "description": "Operatic and concert repertoire.", "published": false, "navigation": true, "blocks": [] },
-  { "slug": "media", "label": "Media", "title": "Media", "description": "Performance recordings and video.", "published": false, "navigation": true, "blocks": [] },
-  { "slug": "photos", "label": "Photos", "title": "Photos", "description": "Artist and performance photography.", "published": false, "navigation": true, "blocks": [] },
-  { "slug": "press", "label": "Press", "title": "Press", "description": "Press coverage and artist materials.", "published": false, "navigation": true, "blocks": [] },
-  { "slug": "contact", "label": "Contact", "title": "Contact", "description": "Professional enquiries and bookings.", "published": false, "navigation": true, "blocks": [] }
+  {
+    "slug": "biography",
+    "label": "Biography",
+    "title": "Biography",
+    "description": "Biography of Lauren Bagge.",
+    "published": false,
+    "navigation": true,
+    "blocks": []
+  },
+  {
+    "slug": "schedule",
+    "label": "Schedule",
+    "title": "Schedule",
+    "description": "Upcoming performances and engagements.",
+    "published": false,
+    "navigation": true,
+    "blocks": []
+  },
+  {
+    "slug": "repertoire",
+    "label": "Repertoire",
+    "title": "Repertoire",
+    "description": "Operatic and concert repertoire.",
+    "published": false,
+    "navigation": true,
+    "blocks": []
+  },
+  {
+    "slug": "media",
+    "label": "Media",
+    "title": "Media",
+    "description": "Performance recordings and video.",
+    "published": false,
+    "navigation": true,
+    "blocks": []
+  },
+  {
+    "slug": "photos",
+    "label": "Photos",
+    "title": "Photos",
+    "description": "Artist and performance photography.",
+    "published": false,
+    "navigation": true,
+    "blocks": [
+      {
+        "type": "gallery",
+        "images": [
+          {
+            "src": "/images/instagram/lauren-stage-period.jpg",
+            "alt": "Lauren Bagge performing with another singer in period costume",
+            "width": 640,
+            "height": 427,
+            "sourceUrl": "https://www.instagram.com/laurenbagge/p/DbivpWNDFvO/",
+            "sourceLabel": "@laurenbagge · Instagram",
+            "reviewOnly": true
+          },
+          {
+            "src": "/images/instagram/lauren-stage-ensemble.jpg",
+            "alt": "Lauren Bagge in a staged ensemble scene with three other performers",
+            "width": 640,
+            "height": 608,
+            "sourceUrl": "https://www.instagram.com/laurenbagge/p/DXee6T-DAxU/",
+            "sourceLabel": "@laurenbagge · Instagram",
+            "reviewOnly": true
+          }
+        ]
+      }
+    ],
+    "image": {
+      "src": "/images/instagram/lauren-headshot.jpg",
+      "alt": "Portrait of Lauren Bagge",
+      "width": 512,
+      "height": 640,
+      "sourceUrl": "https://www.instagram.com/laurenbagge/p/DNvE7Qw2And/",
+      "sourceLabel": "@laurenbagge · Instagram",
+      "reviewOnly": true
+    }
+  },
+  {
+    "slug": "press",
+    "label": "Press",
+    "title": "Press",
+    "description": "Press coverage and artist materials.",
+    "published": false,
+    "navigation": true,
+    "blocks": []
+  },
+  {
+    "slug": "contact",
+    "label": "Contact",
+    "title": "Contact",
+    "description": "Professional enquiries and bookings.",
+    "published": false,
+    "navigation": true,
+    "blocks": []
+  }
 ]

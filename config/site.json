@@ -4,12 +4,25 @@
       "Lauren",
       "Bagge"
     ],
-    "profession": "Opera singer",
-    "description": "The website of Lauren Bagge, opera singer.",
+    "profession": "Mezzo-soprano",
+    "description": "Lauren Bagge, British mezzo-soprano.",
     "homeIntro": "",
-    "hero": null,
+    "hero": {
+      "src": "/images/instagram/lauren-headshot.jpg",
+      "alt": "Portrait of Lauren Bagge",
+      "width": 512,
+      "height": 640,
+      "sourceUrl": "https://www.instagram.com/laurenbagge/p/DNvE7Qw2And/",
+      "sourceLabel": "@laurenbagge · Instagram",
+      "reviewOnly": true
+    },
     "socialImage": null,
-    "links": []
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/laurenbagge/"
+      }
+    ]
   },
   "language": "en-GB",
   "socialLocale": "en_GB",
@@ -25,7 +38,8 @@
     "notFoundTitle": "Page not found",
     "notFoundText": "This page may have moved or is not yet published.",
     "photographyCredit": "Photography:",
-    "performanceDetails": "Performance details"
+    "performanceDetails": "Performance details",
+    "imageReview": "Preview image · photographer credit to confirm"
   },
   "home": {
     "seo": {},
@@ -64,6 +78,13 @@
         "id": "featured-quote",
         "type": "featuredQuote",
         "sourcePage": "press"
+      },
+      {
+        "id": "performance-gallery",
+        "type": "pageGallery",
+        "sourcePage": "photos",
+        "heading": "On stage",
+        "linkLabel": "View photos"
       }
     ]
   },

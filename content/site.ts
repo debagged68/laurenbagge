@@ -3,7 +3,7 @@
  * Only factual, approved copy and assets may be marked published.
  */
 export type Photo = {
-  src: string; alt: string; width: number; height: number; credit?: string;
+  src: string; alt: string; width: number; height: number; credit?: string; sourceUrl?: string; sourceLabel?: string; reviewOnly?: boolean;
 };
 export type TextBlock = { type: 'text'; heading?: string; paragraphs: string[] };
 export type PhotoBlock = { type: 'photo'; image: Photo; caption?: string };
@@ -27,7 +27,8 @@ export type HomeSection =
   | { id: string; type: 'artistHero'; ctaPage?: string }
   | { id: string; type: 'pageLinks'; label: string; links: { page: string; role?: string }[] }
   | { id: string; type: 'featuredQuote'; sourcePage: string }
-  | { id: string; type: 'blocks'; blocks: Block[] };
+  | { id: string; type: 'blocks'; blocks: Block[] }
+  | { id: string; type: 'pageGallery'; sourcePage: string; heading: string; linkLabel: string };
 
 type SiteConfig = {
   artist: {
@@ -40,7 +41,7 @@ type SiteConfig = {
   labels: {
     skip: string; navigation: string; home: string; draftSite: string; draftTitle: string;
     draftText: string; returnHome: string; notFoundTitle: string; notFoundText: string;
-    photographyCredit: string; performanceDetails: string;
+    photographyCredit: string; performanceDetails: string; imageReview: string;
   };
   home: { seo: { title?: string; description?: string }; sections: HomeSection[] };
   pageDefaults: { sections: PageSection[]; contentSections: ContentSection[] };

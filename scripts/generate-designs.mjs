@@ -26,9 +26,9 @@ unique(sectionIds,'home sections');
 check(Array.isArray(site.artist.nameParts) && site.artist.nameParts.length && site.artist.nameParts.every(x=>typeof x==='string'&&x.trim()),'Artist name is required.');
 const links=new Set();
 for(const section of site.home.sections) {
-  check(['artistHero','pageLinks','featuredQuote','blocks'].includes(section.type),'Unsupported section '+section.type);
+  check(['artistHero','pageLinks','featuredQuote','blocks','pageGallery'].includes(section.type),'Unsupported section '+section.type);
   if(section.type==='artistHero' && section.ctaPage) check(pageIds.includes(section.ctaPage),'Unknown CTA page '+section.ctaPage);
-  if(section.type==='featuredQuote') check(pageIds.includes(section.sourcePage),'Unknown quote page '+section.sourcePage);
+  if(section.type==='featuredQuote'||section.type==='pageGallery') check(pageIds.includes(section.sourcePage),'Unknown quote page '+section.sourcePage);
   if(section.type==='pageLinks') for(const link of section.links) {
     check(pageIds.includes(link.page),'Unknown home link '+link.page);
     links.add(link.page);
