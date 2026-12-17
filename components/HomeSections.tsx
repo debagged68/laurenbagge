@@ -1,0 +1,47 @@
+import Link from 'next/link';
+import { Fragment } from 'react';
+import { artist, labels, pages, siteConfig, type HomeSection } from '../content/site';
+import { siteReady, visiblePages } from '../lib/site';
+import { Picture } from './Picture';
+import { Blocks } from './Blocks';
+
+function renderSection(section: HomeSection) {
+  switch (section.type) {
+    case 'artistHero': {
+      const cta = pages.find(page => page.slug === section.ctaPage && page.published);
+      return <section key={section.id} data-home-section={section.id} className={artist.hero ? 'hero hero-with-image' : 'hero'}>
+        <div className="hero-copy">
+          <p className="eyebrow">{artist.profession}</p>
+          <h1>{artist.nameParts.map((part, index) => <Fragment key={index}>{index > 0 && ' '}<span className={index === 0 ? 'name-first' : 'name-last'}>{part}{index === artist.nameParts.length - 1 && <span className="period">.</span>}</span></Fragment>)}</h1>
+          {artist.homeIntro && <p className="intro">{artist.homeIntro}</p>}
+          {cta && <Link className="button" href={'/' + cta.slug}>{cta.label}</Link>}
+          {!siteReady && <p className="preview-note">{labels.draftSite}</p>}
+        </div>
+        {artist.hero && <Picture image={artist.hero} priority sizes={siteConfig.imageSizes.home} />}
+      </section>;
+    }
+    case 'pageLinks': {
+      const links = section.links.flatMap(link => {
+        const page = visiblePages.find(page => page.slug === link.page);
+        return page ? [{ page, role: link.role }] : [];
+      });
+      if (!links.length) return null;
+      return <section key={section.id} data-home-section={section.id} className="home-links shell" aria-label={section.label}>
+        {links.map(({page, role}) => <Link key={page.slug} className="home-link" data-home-link={page.slug} data-link-role={role} href={'/' + page.slug}>
+          <span className="home-link-copy"><span>{page.label}</span><span className="home-link-description">{page.description}</span></span><span aria-hidden="true" className="home-link-arrow" />
+        </Link>)}
+      </section>;
+    }
+    case 'featuredQuote': {
+      const quote = pages.find(page => page.slug === section.sourcePage && page.published)?.blocks.find(block => block.type === 'quote');
+      if (!quote) return null;
+      return <figure key={section.id} data-home-section={section.id} className="featured-quote review"><blockquote>{quote.quote}</blockquote><figcaption>{quote.url ? <a href={quote.url}>{quote.attribution}</a> : quote.attribution}</figcaption></figure>;
+    }
+    case 'blocks':
+      return <section key={section.id} data-home-section={section.id} className="shell"><Blocks blocks={section.blocks} /></section>;
+  }
+}
+
+export function HomeSections({ sections }: { sections: HomeSection[] }) {
+  return <div className="home-layout">{sections.map(renderSection)}</div>;
+}

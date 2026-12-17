@@ -1,24 +1,13 @@
-// Add future approved designs here and implement their scoped styles.
-// Content, routes and metadata are shared between all designs.
-export const designs = [
-  { id: 'classic', label: 'Lawrence Brownlee — Classic' },
-  { id: 'modern', label: 'Camille Sherman — Modern' },
-  { id: 'portrait', label: 'Emily Edmonds — Portrait & press' },
-] as const;
+// Configuration shared by the CSS generator and the server; only small option
+// labels and IDs are passed to the client picker.
+import registry from '../config/designs.json';
 
-export type DesignId = typeof designs[number]['id'];
-export const designSettings: { defaultDesign: DesignId; showPicker: boolean } = {
-  defaultDesign: 'classic',
-  // Set false when the final design is chosen to lock the site to defaultDesign.
-  showPicker: true,
-};
+export const designs = registry.themes.map(({ id, label }) => ({ id, label }));
+export type DesignId = string;
+export const designSettings = registry.settings;
+export const designStorageKey = designSettings.storageKey;
 
-export const designStorageKey = 'laurenbagge-design';
-export function isDesignId(value: unknown): value is DesignId {
-  return designs.some(design => design.id === value);
-}
-
-// Runs before paint, preserving static HTML and avoiding a flash of the default style.
+// Before-paint initialization: no client rendering of editorial content.
 export const designInitScript = `(() => {
   const root = document.documentElement;
   try {
@@ -26,4 +15,4 @@ export const designInitScript = `(() => {
     const valid = ${JSON.stringify(designs.map(design => design.id))};
     if (valid.includes(saved)) root.dataset.design = saved;
   } catch {}
-})();`;
+})();`.replace(/</g, '\\u003c');

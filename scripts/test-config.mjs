@@ -1,0 +1,33 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, cpSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+test('new page and design can be added using configuration alone', () => {
+  const tmp=mkdtempSync(join(tmpdir(),'artist-config-'));
+  try {
+    cpSync(new URL('../config',import.meta.url),join(tmp,'config'),{recursive:true});
+    mkdirSync(join(tmp,'scripts')); mkdirSync(join(tmp,'app'));
+    cpSync(new URL('./generate-designs.mjs',import.meta.url),join(tmp,'scripts','generate-designs.mjs'));
+    const path=name=>join(tmp,'config',name+'.json');
+    const read=name=>JSON.parse(readFileSync(path(name),'utf8'));
+    const write=(name,data)=>writeFileSync(path(name),JSON.stringify(data,null,2));
+    const pages=read('pages'), site=read('site'), registry=read('designs');
+    pages.push({slug:'test-page',label:'Test page',title:'Test page',description:'Configuration-only test',published:false,navigation:true,blocks:[]});
+    site.home.sections.find(section=>section.type==='pageLinks').links.push({page:'test-page'});
+    registry.themes.push({id:'test-theme',label:'Test theme',tokens:{'--ink':'#123456'},rules:[{selector:'.hero',declarations:{display:'flex'}}],home:{hiddenLinks:['test-page'],sectionOrder:['hero','page-links','featured-quote']}});
+    registry.settings.defaultDesign='test-theme';
+    write('site',site);write('pages',pages);write('designs',registry);
+    const run=()=>spawnSync(process.execPath,[join(tmp,'scripts','generate-designs.mjs')],{encoding:'utf8'});
+    const result=run();
+    assert.equal(result.status,0,result.stderr);
+    const css=readFileSync(join(tmp,'app','generated-designs.css'),'utf8');
+    assert.match(css,/html\[data-design="test-theme"\]\{--ink:#123456;/);
+    assert.match(css,/html\[data-design="test-theme"\] \.hero\{display:flex;/);
+    assert.match(css,/\[data-home-link="test-page"\]\{display:none;/);
+    registry.settings.defaultDesign='not-a-design';write('designs',registry);
+    assert.notEqual(run().status,0,'Unknown default must be rejected');
+  } finally {rmSync(tmp,{recursive:true,force:true});}
+});

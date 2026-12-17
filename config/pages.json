@@ -1,0 +1,9 @@
+[
+  { "slug": "biography", "label": "Biography", "title": "Biography", "description": "Biography of Lauren Bagge.", "published": false, "navigation": true, "blocks": [] },
+  { "slug": "schedule", "label": "Schedule", "title": "Schedule", "description": "Upcoming performances and engagements.", "published": false, "navigation": true, "blocks": [] },
+  { "slug": "repertoire", "label": "Repertoire", "title": "Repertoire", "description": "Operatic and concert repertoire.", "published": false, "navigation": true, "blocks": [] },
+  { "slug": "media", "label": "Media", "title": "Media", "description": "Performance recordings and video.", "published": false, "navigation": true, "blocks": [] },
+  { "slug": "photos", "label": "Photos", "title": "Photos", "description": "Artist and performance photography.", "published": false, "navigation": true, "blocks": [] },
+  { "slug": "press", "label": "Press", "title": "Press", "description": "Press coverage and artist materials.", "published": false, "navigation": true, "blocks": [] },
+  { "slug": "contact", "label": "Contact", "title": "Contact", "description": "Professional enquiries and bookings.", "published": false, "navigation": true, "blocks": [] }
+]

@@ -1,30 +1,34 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { designs, designStorageKey, isDesignId, type DesignId } from '../content/design';
 
-export function DesignPicker({ initialDesign }: { initialDesign: DesignId }) {
+type Props = {
+  initialDesign: string;
+  options: { id: string; label: string }[];
+  storageKey: string;
+  label: string;
+};
+export function DesignPicker({ initialDesign, options, storageKey, label }: Props) {
   const [selected, setSelected] = useState(initialDesign);
-
   useEffect(() => {
     const active = document.documentElement.dataset.design;
-    if (isDesignId(active)) setSelected(active);
-  }, []);
+    if (active && options.some(option => option.id === active)) setSelected(active);
+  }, [options]);
 
   function changeDesign(value: string) {
-    if (!isDesignId(value)) return;
+    if (!options.some(option => option.id === value)) return;
     document.documentElement.dataset.design = value;
     setSelected(value);
-    try { localStorage.setItem(designStorageKey, value); } catch {
+    try { localStorage.setItem(storageKey, value); } catch {
       // Switching still works if browser storage is blocked.
     }
   }
 
   return <div className="design-preview">
     <div className="design-preview-inner">
-      <label htmlFor="site-design">Design preview</label>
+      <label htmlFor="site-design">{label}</label>
       <select id="site-design" value={selected} onChange={event => changeDesign(event.target.value)}>
-        {designs.map(design => <option key={design.id} value={design.id}>{design.label}</option>)}
+        {options.map(design => <option key={design.id} value={design.id}>{design.label}</option>)}
       </select>
     </div>
   </div>;

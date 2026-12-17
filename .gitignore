@@ -5,3 +5,6 @@ out/
 !.env.example
 *.tsbuildinfo
 .DS_Store
+
+app/generated-designs.css
+app/icon.svg

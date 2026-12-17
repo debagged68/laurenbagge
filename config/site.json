@@ -1,0 +1,93 @@
+{
+  "artist": {
+    "nameParts": [
+      "Lauren",
+      "Bagge"
+    ],
+    "profession": "Opera singer",
+    "description": "The website of Lauren Bagge, opera singer.",
+    "homeIntro": "",
+    "hero": null,
+    "socialImage": null,
+    "links": []
+  },
+  "language": "en-GB",
+  "socialLocale": "en_GB",
+  "titleSeparator": " | ",
+  "labels": {
+    "skip": "Skip to content",
+    "navigation": "Main navigation",
+    "home": "home",
+    "draftSite": "Website in development",
+    "draftTitle": "Content to follow",
+    "draftText": "This section is a draft for review.",
+    "returnHome": "Return home",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This page may have moved or is not yet published.",
+    "photographyCredit": "Photography:",
+    "performanceDetails": "Performance details"
+  },
+  "home": {
+    "seo": {},
+    "sections": [
+      {
+        "id": "hero",
+        "type": "artistHero",
+        "ctaPage": "biography"
+      },
+      {
+        "id": "page-links",
+        "type": "pageLinks",
+        "label": "Explore",
+        "links": [
+          {
+            "page": "biography"
+          },
+          {
+            "page": "schedule"
+          },
+          {
+            "page": "media",
+            "role": "priority"
+          },
+          {
+            "page": "press",
+            "role": "priority"
+          },
+          {
+            "page": "contact",
+            "role": "priority-end"
+          }
+        ]
+      },
+      {
+        "id": "featured-quote",
+        "type": "featuredQuote",
+        "sourcePage": "press"
+      }
+    ]
+  },
+  "pageDefaults": {
+    "sections": [
+      "heading",
+      "content"
+    ],
+    "contentSections": [
+      "draft",
+      "blocks"
+    ]
+  },
+  "imageSizes": {
+    "default": "(max-width: 760px) 100vw, 50vw",
+    "home": "(max-width: 760px) 100vw, 50vw",
+    "pageHeading": "(max-width: 760px) 100vw, 1160px",
+    "photo": "(max-width: 780px) 100vw, 900px",
+    "gallery": "(max-width: 760px) 100vw, 33vw"
+  },
+  "brandIcon": {
+    "background": "#203731",
+    "foreground": "#f7f4eb",
+    "accent": "#c69c70",
+    "fontFamily": "Georgia,serif"
+  }
+}

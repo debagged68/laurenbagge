@@ -17,25 +17,42 @@ export type GalleryBlock = { type: 'gallery'; images: Photo[] };
 export type Block = TextBlock | PhotoBlock | LinkBlock | EventBlock | QuoteBlock | GalleryBlock;
 export type Page = {
   slug: string; label: string; title: string; description: string;
-  published: boolean; intro?: string; image?: Photo; blocks: Block[];
-};
-export const artist = {
-  name: 'Lauren Bagge',
-  profession: 'Opera singer',
-  description: 'The website of Lauren Bagge, opera singer.',
-  homeIntro: '',
-  hero: null as Photo | null,
-  socialImage: null as Photo | null,
-  links: [] as { label: string; url: string }[]
+  published: boolean; navigation?: boolean; intro?: string; image?: Photo; blocks: Block[];
+  sections?: PageSection[]; contentSections?: ContentSection[];
 };
 
-// Suggested sections, not yet approved for publication or necessarily final.
-export const pages: Page[] = [
-  { slug: 'biography', label: 'Biography', title: 'Biography', description: 'Biography of Lauren Bagge.', published: false, blocks: [] },
-  { slug: 'schedule', label: 'Schedule', title: 'Schedule', description: 'Upcoming performances and engagements.', published: false, blocks: [] },
-  { slug: 'repertoire', label: 'Repertoire', title: 'Repertoire', description: 'Operatic and concert repertoire.', published: false, blocks: [] },
-  { slug: 'media', label: 'Media', title: 'Media', description: 'Performance recordings and video.', published: false, blocks: [] },
-  { slug: 'photos', label: 'Photos', title: 'Photos', description: 'Artist and performance photography.', published: false, blocks: [] },
-  { slug: 'press', label: 'Press', title: 'Press', description: 'Press coverage and artist materials.', published: false, blocks: [] },
-  { slug: 'contact', label: 'Contact', title: 'Contact', description: 'Professional enquiries and bookings.', published: false, blocks: [] }
-];
+export type PageSection = 'heading' | 'content';
+export type ContentSection = 'draft' | 'blocks';
+export type HomeSection =
+  | { id: string; type: 'artistHero'; ctaPage?: string }
+  | { id: string; type: 'pageLinks'; label: string; links: { page: string; role?: string }[] }
+  | { id: string; type: 'featuredQuote'; sourcePage: string }
+  | { id: string; type: 'blocks'; blocks: Block[] };
+
+type SiteConfig = {
+  artist: {
+    nameParts: string[]; profession: string; description: string; homeIntro: string;
+    hero: Photo | null; socialImage: Photo | null; links: { label: string; url: string }[];
+  };
+  language: string; socialLocale: string; titleSeparator: string;
+  imageSizes: { default: string; home: string; pageHeading: string; photo: string; gallery: string };
+  brandIcon: { background: string; foreground: string; accent: string; fontFamily: string };
+  labels: {
+    skip: string; navigation: string; home: string; draftSite: string; draftTitle: string;
+    draftText: string; returnHome: string; notFoundTitle: string; notFoundText: string;
+    photographyCredit: string; performanceDetails: string;
+  };
+  home: { seo: { title?: string; description?: string }; sections: HomeSection[] };
+  pageDefaults: { sections: PageSection[]; contentSections: ContentSection[] };
+};
+
+import siteData from '../config/site.json';
+import pageData from '../config/pages.json';
+
+export const siteConfig = siteData as SiteConfig;
+export const artist = {
+  ...siteConfig.artist,
+  name: siteConfig.artist.nameParts.join(' ')
+};
+export const pages = pageData as Page[];
+export const labels = siteConfig.labels;

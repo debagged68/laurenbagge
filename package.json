@@ -9,7 +9,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "generate:designs": "node scripts/generate-designs.mjs",
+    "predev": "npm run generate:designs",
+    "prebuild": "npm run generate:designs",
+    "pretypecheck": "npm run generate:designs"
   },
   "dependencies": {
     "next": "15.5.31",
