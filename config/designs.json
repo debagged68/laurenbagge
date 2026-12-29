@@ -1,9 +1,9 @@
 {
   "settings": {
-    "defaultDesign": "classic",
+    "defaultDesign": "lauren-woodbine",
     "showPicker": true,
     "pickerLabel": "Design preview",
-    "storageKey": "laurenbagge-design"
+    "storageKey": "laurenbagge-design-v2"
   },
   "shared": {
     "tokens": {
@@ -734,6 +734,266 @@
         "declarations": {
           "min-width": "0"
         }
+      },
+      {
+        "selector": ".hero-scroll",
+        "declarations": {
+          "display": "block",
+          "width": "fit-content",
+          "margin-top": "1.2rem",
+          "font-size": ".86rem",
+          "text-decoration": "underline"
+        }
+      },
+      {
+        "selector": ".hero-scroll span",
+        "declarations": {
+          "margin-left": ".35rem"
+        }
+      },
+      {
+        "selector": ".biography-preview, .schedule-preview",
+        "declarations": {
+          "width": "100%",
+          "padding-block": "clamp(2.5rem,7vw,6rem)"
+        }
+      },
+      {
+        "selector": ".biography-preview",
+        "declarations": {
+          "display": "grid",
+          "grid-template-columns": "minmax(0,.7fr) minmax(0,1fr)",
+          "gap": "clamp(1.5rem,5vw,5rem)"
+        }
+      },
+      {
+        "selector": ".biography-excerpt",
+        "declarations": {
+          "font-size": "clamp(1.1rem,1.7vw,1.4rem)",
+          "line-height": "1.75"
+        }
+      },
+      {
+        "selector": ".biography-excerpt p:first-child",
+        "declarations": {
+          "margin-top": "0"
+        }
+      },
+      {
+        "selector": ".section-heading",
+        "declarations": {
+          "display": "flex",
+          "align-items": "baseline",
+          "justify-content": "space-between",
+          "gap": "1rem",
+          "flex-wrap": "wrap"
+        }
+      },
+      {
+        "selector": ".diary",
+        "declarations": {
+          "margin-top": "2rem"
+        }
+      },
+      {
+        "selector": ".diary-list",
+        "declarations": {
+          "list-style": "none",
+          "padding": "0",
+          "margin": "0"
+        }
+      },
+      {
+        "selector": ".diary-event",
+        "declarations": {
+          "display": "grid",
+          "grid-template-columns": "minmax(80px,110px) minmax(0,1fr) auto",
+          "align-items": "start",
+          "gap": "clamp(1rem,3vw,2.4rem)",
+          "padding": "1.7rem 0",
+          "border-top": "1px solid var(--line)"
+        }
+      },
+      {
+        "selector": ".diary-date",
+        "declarations": {
+          "text-align": "center",
+          "display": "grid",
+          "border-right": "1px solid var(--line)",
+          "padding-right": "1rem",
+          "font-size": ".9rem"
+        }
+      },
+      {
+        "selector": ".diary-date strong",
+        "declarations": {
+          "font-family": "var(--serif)",
+          "font-size": "3.1rem",
+          "line-height": "1.05",
+          "font-weight": "400"
+        }
+      },
+      {
+        "selector": ".diary-details h3",
+        "declarations": {
+          "margin": "0 0 .5rem",
+          "font-size": "clamp(1.3rem,2.4vw,2rem)"
+        }
+      },
+      {
+        "selector": ".diary-details p",
+        "declarations": {
+          "margin": ".25rem 0"
+        }
+      },
+      {
+        "selector": ".diary-time",
+        "declarations": {
+          "font-size": ".9rem",
+          "font-weight": "600"
+        }
+      },
+      {
+        "selector": ".diary-link",
+        "declarations": {
+          "font-size": ".85rem",
+          "margin-top": ".3rem",
+          "text-align": "center"
+        }
+      },
+      {
+        "selector": ".diary-past",
+        "declarations": {
+          "margin-top": "3rem"
+        }
+      },
+      {
+        "selector": ".contact-region",
+        "declarations": {
+          "display": "grid",
+          "grid-template-columns": "minmax(0,.75fr) minmax(0,1.25fr)",
+          "gap": "clamp(1.5rem,5vw,4rem)",
+          "align-items": "start",
+          "padding-block": "0 clamp(3rem,7vw,6rem)"
+        }
+      },
+      {
+        "selector": ".contact-address",
+        "declarations": {
+          "overflow-wrap": "anywhere"
+        }
+      },
+      {
+        "selector": ".contact-form",
+        "declarations": {
+          "display": "grid",
+          "gap": "1rem"
+        }
+      },
+      {
+        "selector": ".contact-form label",
+        "declarations": {
+          "display": "grid",
+          "gap": ".35rem",
+          "font-weight": "600"
+        }
+      },
+      {
+        "selector": ".contact-form input, .contact-form textarea",
+        "declarations": {
+          "width": "100%",
+          "min-width": "0",
+          "font": "inherit",
+          "background": "var(--paper)",
+          "color": "var(--ink)",
+          "border": "1px solid var(--line)",
+          "padding": ".8rem",
+          "border-radius": "0"
+        }
+      },
+      {
+        "selector": ".contact-form textarea",
+        "declarations": {
+          "resize": "vertical",
+          "min-height": "9rem"
+        }
+      },
+      {
+        "selector": ".contact-form button",
+        "declarations": {
+          "width": "fit-content",
+          "border": "0",
+          "font": "inherit",
+          "cursor": "pointer"
+        }
+      },
+      {
+        "selector": ".contact-form button:disabled",
+        "declarations": {
+          "opacity": ".65",
+          "cursor": "wait"
+        }
+      },
+      {
+        "selector": ".contact-form .contact-honeypot",
+        "declarations": {
+          "position": "absolute",
+          "left": "-10000px",
+          "width": "1px",
+          "height": "1px",
+          "overflow": "hidden"
+        }
+      },
+      {
+        "selector": ".contact-form .contact-status",
+        "declarations": {
+          "padding": ".8rem",
+          "border": "1px solid var(--line)"
+        }
+      },
+      {
+        "selector": ".contact-form .privacy-note",
+        "declarations": {
+          "font-size": ".85rem",
+          "margin": "0"
+        }
+      },
+      {
+        "selector": ".biography-preview, .contact-region",
+        "declarations": {
+          "grid-template-columns": "minmax(0,1fr)"
+        },
+        "media": "(max-width: 700px)"
+      },
+      {
+        "selector": ".diary-event",
+        "declarations": {
+          "grid-template-columns": "64px minmax(0,1fr)",
+          "gap": ".8rem"
+        },
+        "media": "(max-width: 700px)"
+      },
+      {
+        "selector": ".diary-date",
+        "declarations": {
+          "padding-right": ".5rem"
+        },
+        "media": "(max-width: 700px)"
+      },
+      {
+        "selector": ".diary-date strong",
+        "declarations": {
+          "font-size": "2.5rem"
+        },
+        "media": "(max-width: 700px)"
+      },
+      {
+        "selector": ".diary-link",
+        "declarations": {
+          "grid-column": "2",
+          "justify-self": "start"
+        },
+        "media": "(max-width: 700px)"
       }
     ]
   },
@@ -780,6 +1040,8 @@
         ],
         "sectionOrder": [
           "hero",
+          "biography-preview",
+          "schedule-preview",
           "page-links",
           "featured-quote",
           "performance-gallery"
@@ -1394,6 +1656,8 @@
         ],
         "sectionOrder": [
           "hero",
+          "biography-preview",
+          "schedule-preview",
           "page-links",
           "featured-quote",
           "performance-gallery"
@@ -1971,6 +2235,8 @@
         "hiddenSections": [],
         "sectionOrder": [
           "hero",
+          "biography-preview",
+          "schedule-preview",
           "page-links",
           "featured-quote",
           "performance-gallery"
@@ -2465,6 +2731,457 @@
         "hiddenSections": [],
         "sectionOrder": [
           "hero",
+          "biography-preview",
+          "schedule-preview",
+          "page-links",
+          "featured-quote",
+          "performance-gallery"
+        ]
+      }
+    },
+    {
+      "id": "lauren-woodbine",
+      "label": "Lauren Bagge — Woodbine",
+      "tokens": {
+        "--paper": "#faedf0",
+        "--ink": "#3D2D2E",
+        "--muted": "#634b4c",
+        "--line": "#c4a5ac",
+        "--accent": "#77202F",
+        "--woodbine": "#7B7F32",
+        "--rhubarb": "#77202F",
+        "--fairy": "#E6B3C0",
+        "--fairy-pale": "#faedf0",
+        "--portrait-stage": "#0b100e",
+        "--serif": "Georgia, \"Times New Roman\", serif",
+        "--sans": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+      },
+      "rules": [
+        {
+          "selector": "body",
+          "declarations": {
+            "background": "var(--woodbine)",
+            "color": "var(--ink)"
+          }
+        },
+        {
+          "selector": ".header",
+          "declarations": {
+            "background": "var(--fairy-pale)",
+            "border-bottom": "1px solid var(--rhubarb)"
+          }
+        },
+        {
+          "selector": ".header-inner",
+          "declarations": {
+            "max-width": "none",
+            "padding": "1.3rem clamp(1.2rem,5vw,5rem)",
+            "gap": "1.5rem"
+          }
+        },
+        {
+          "selector": ".brand",
+          "declarations": {
+            "color": "var(--rhubarb)",
+            "font-size": "clamp(1.6rem,3vw,2.35rem)",
+            "font-weight": "400",
+            "letter-spacing": "-.04em"
+          }
+        },
+        {
+          "selector": ".navigation",
+          "declarations": {
+            "gap": "clamp(.75rem,2.6vw,2.6rem)"
+          }
+        },
+        {
+          "selector": ".navigation a",
+          "declarations": {
+            "color": "var(--ink)",
+            "font-size": ".88rem",
+            "font-weight": "600",
+            "letter-spacing": ".045em"
+          }
+        },
+        {
+          "selector": ".navigation a:hover",
+          "declarations": {
+            "color": "var(--rhubarb)"
+          }
+        },
+        {
+          "selector": ".hero",
+          "declarations": {
+            "min-height": "calc(100svh - 88px)",
+            "max-width": "none",
+            "width": "100%",
+            "margin": "0",
+            "padding": "clamp(2rem,4vw,4rem) clamp(1.2rem,6vw,6rem)",
+            "background": "var(--portrait-stage)",
+            "color": "var(--fairy)",
+            "position": "relative"
+          }
+        },
+        {
+          "selector": ".hero-with-image",
+          "declarations": {
+            "grid-template-columns": "minmax(0,.78fr) minmax(0,1.15fr)",
+            "gap": "clamp(1.5rem,3vw,3.5rem)"
+          }
+        },
+        {
+          "selector": ".hero-copy",
+          "declarations": {
+            "max-width": "none",
+            "padding": "clamp(1.5rem,3.8vw,3.4rem)",
+            "background": "var(--fairy-pale)",
+            "color": "var(--ink)",
+            "align-self": "center"
+          }
+        },
+        {
+          "selector": ".hero h1",
+          "declarations": {
+            "font-size": "clamp(3.4rem,7.2vw,7.9rem)",
+            "line-height": ".98",
+            "font-weight": "400",
+            "letter-spacing": "-.06em",
+            "color": "var(--rhubarb)",
+            "margin": "0 0 1.5rem",
+            "overflow-wrap": "normal"
+          }
+        },
+        {
+          "selector": ".hero .eyebrow",
+          "declarations": {
+            "color": "var(--ink)",
+            "font-size": ".9rem",
+            "letter-spacing": ".16em"
+          }
+        },
+        {
+          "selector": ".period",
+          "declarations": {
+            "display": "none"
+          }
+        },
+        {
+          "selector": ".hero .picture",
+          "declarations": {
+            "max-width": "none",
+            "width": "100%",
+            "align-self": "center",
+            "justify-self": "center"
+          }
+        },
+        {
+          "selector": ".hero .picture img",
+          "declarations": {
+            "height": "min(76svh,840px)",
+            "width": "100%",
+            "object-fit": "contain",
+            "object-position": "center",
+            "background": "var(--portrait-stage)"
+          }
+        },
+        {
+          "selector": ".hero .picture figcaption",
+          "declarations": {
+            "text-align": "center",
+            "color": "var(--fairy)"
+          }
+        },
+        {
+          "selector": ".hero .picture figcaption a",
+          "declarations": {
+            "color": "var(--fairy)"
+          }
+        },
+        {
+          "selector": ".hero .preview-note",
+          "declarations": {
+            "color": "var(--ink)",
+            "font-size": ".75rem"
+          }
+        },
+        {
+          "selector": ".hero-scroll",
+          "declarations": {
+            "color": "var(--rhubarb)"
+          }
+        },
+        {
+          "selector": ".hero .button, .button",
+          "declarations": {
+            "background": "var(--rhubarb)",
+            "color": "var(--fairy-pale)",
+            "border": "1px solid var(--rhubarb)",
+            "font-size": ".9rem",
+            "font-weight": "600",
+            "padding": ".85rem 1.35rem"
+          }
+        },
+        {
+          "selector": ".hero .button:hover, .button:hover",
+          "declarations": {
+            "background": "var(--ink)",
+            "color": "var(--fairy-pale)"
+          }
+        },
+        {
+          "selector": ".shell",
+          "declarations": {
+            "max-width": "1200px",
+            "padding-inline": "clamp(1.35rem,5vw,4.5rem)"
+          }
+        },
+        {
+          "selector": "h1,h2,h3",
+          "declarations": {
+            "font-family": "var(--serif)",
+            "color": "var(--rhubarb)",
+            "font-weight": "400"
+          }
+        },
+        {
+          "selector": ".biography-preview",
+          "declarations": {
+            "margin": "clamp(1.2rem,4vw,4rem) auto 0",
+            "width": "calc(100% - clamp(2rem,8vw,8rem))",
+            "background": "var(--fairy-pale)",
+            "padding": "clamp(2rem,6vw,6rem)",
+            "align-items": "start"
+          }
+        },
+        {
+          "selector": ".biography-overview h2",
+          "declarations": {
+            "font-size": "clamp(2.8rem,6vw,5.4rem)",
+            "line-height": "1.06",
+            "margin": "0"
+          }
+        },
+        {
+          "selector": ".biography-overview .eyebrow",
+          "declarations": {
+            "margin-bottom": "1rem",
+            "color": "var(--ink)"
+          }
+        },
+        {
+          "selector": ".biography-excerpt",
+          "declarations": {
+            "color": "var(--ink)"
+          }
+        },
+        {
+          "selector": ".schedule-preview",
+          "declarations": {
+            "margin": "clamp(1.2rem,4vw,4rem) auto",
+            "width": "calc(100% - clamp(2rem,8vw,8rem))",
+            "background": "var(--fairy-pale)",
+            "padding": "clamp(2rem,5vw,5rem)"
+          }
+        },
+        {
+          "selector": ".section-heading h2",
+          "declarations": {
+            "font-size": "clamp(2rem,4.5vw,4rem)",
+            "margin-bottom": "1.3rem"
+          }
+        },
+        {
+          "selector": ".section-heading a, .contact-address a",
+          "declarations": {
+            "color": "var(--rhubarb)"
+          }
+        },
+        {
+          "selector": ".inner-page",
+          "declarations": {
+            "margin": "clamp(1rem,4vw,4rem) auto",
+            "width": "calc(100% - clamp(2rem,8vw,8rem))",
+            "background": "var(--fairy-pale)",
+            "padding": "clamp(2rem,5vw,5rem)",
+            "min-height": "55vh"
+          }
+        },
+        {
+          "selector": ".page-heading",
+          "declarations": {
+            "border-color": "var(--rhubarb)",
+            "padding-bottom": "1.5rem"
+          }
+        },
+        {
+          "selector": ".page-heading h1",
+          "declarations": {
+            "font-size": "clamp(3.5rem,7vw,6.5rem)",
+            "line-height": "1",
+            "letter-spacing": "-.055em"
+          }
+        },
+        {
+          "selector": ".page-biography .page-content",
+          "declarations": {
+            "max-width": "78ch",
+            "margin-inline": "auto",
+            "font-size": "clamp(1.08rem,1.5vw,1.24rem)",
+            "line-height": "1.8"
+          }
+        },
+        {
+          "selector": ".page-biography .prose",
+          "declarations": {
+            "max-width": "none"
+          }
+        },
+        {
+          "selector": ".diary-date",
+          "declarations": {
+            "color": "var(--rhubarb)",
+            "border-right-color": "var(--line)"
+          }
+        },
+        {
+          "selector": ".diary-date strong",
+          "declarations": {
+            "color": "var(--rhubarb)"
+          }
+        },
+        {
+          "selector": ".diary-event",
+          "declarations": {
+            "border-color": "var(--line)"
+          }
+        },
+        {
+          "selector": ".contact-region",
+          "declarations": {
+            "margin": "0 auto clamp(1rem,4vw,4rem)",
+            "width": "calc(100% - clamp(2rem,8vw,8rem))",
+            "background": "var(--fairy-pale)",
+            "padding": "clamp(2rem,5vw,5rem)"
+          }
+        },
+        {
+          "selector": ".contact-form input,.contact-form textarea",
+          "declarations": {
+            "background": "#fff8f9",
+            "border-color": "var(--line)",
+            "color": "var(--ink)"
+          }
+        },
+        {
+          "selector": ".footer",
+          "declarations": {
+            "background": "var(--ink)",
+            "color": "var(--fairy-pale)"
+          }
+        },
+        {
+          "selector": ".footer a:hover",
+          "declarations": {
+            "color": "var(--fairy)"
+          }
+        },
+        {
+          "selector": ".hero-with-image",
+          "declarations": {
+            "grid-template-columns": "minmax(0,1fr)",
+            "gap": "1.2rem"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".hero",
+          "declarations": {
+            "min-height": "0",
+            "padding": "0 0 1.25rem"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".hero-copy",
+          "declarations": {
+            "width": "100%",
+            "padding": "2rem 1.4rem",
+            "order": "1"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".hero .picture",
+          "declarations": {
+            "order": "0",
+            "width": "100%"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".hero .picture img",
+          "declarations": {
+            "height": "min(58svh,520px)",
+            "width": "100%"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".hero h1",
+          "declarations": {
+            "font-size": "clamp(3rem,12vw,5rem)"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".hero h1 .name-first,.hero h1 .name-last",
+          "declarations": {
+            "display": "inline"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".header-inner",
+          "declarations": {
+            "padding": ".9rem 1.2rem",
+            "gap": ".55rem"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".navigation",
+          "declarations": {
+            "gap": ".75rem"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".navigation a",
+          "declarations": {
+            "font-size": ".8rem"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".biography-preview,.schedule-preview,.inner-page,.contact-region",
+          "declarations": {
+            "width": "calc(100% - 1.5rem)",
+            "padding": "1.35rem"
+          },
+          "media": "(max-width: 720px)"
+        }
+      ],
+      "home": {
+        "hiddenLinks": [],
+        "hiddenSections": [
+          "page-links",
+          "featured-quote",
+          "performance-gallery"
+        ],
+        "sectionOrder": [
+          "hero",
+          "biography-preview",
+          "schedule-preview",
           "page-links",
           "featured-quote",
           "performance-gallery"

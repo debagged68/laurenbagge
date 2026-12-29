@@ -1,4 +1,4 @@
-export type Channel = 'email' | 'whatsapp' | 'social';
+export type Channel = 'email' | 'whatsapp' | 'social' | 'form';
 export type TrafficEvent = { id: string; visit: string; kind: 'page' | Channel; path: string; source: string; campaign: string; at?: string };
 const token = /^[a-z0-9][a-z0-9._-]{0,79}$/;
 const id = /^[a-f0-9-]{36}$/i;
@@ -30,20 +30,20 @@ export function validateTraffic(v: unknown, paths: string[]): TrafficEvent | nul
   if (!v || typeof v !== 'object') return null;
   const x = v as Partial<TrafficEvent>;
   if (typeof x.id !== 'string' || !id.test(x.id) || typeof x.visit !== 'string' || !id.test(x.visit) ||
-    !['page','email','whatsapp','social'].includes(x.kind ?? '') || !paths.includes(x.path ?? '')) return null;
+    !['page','email','whatsapp','social','form'].includes(x.kind ?? '') || !paths.includes(x.path ?? '')) return null;
   return { id: x.id, visit: x.visit, kind: x.kind!, path: x.path!, source: sourceToken(x.source, 'direct-unknown'), campaign: sourceToken(x.campaign, '') };
 }
 type Breakdown = { label: string; visits: number; views: number; contactVisits: number; actions: number; channels: Record<Channel, number>; converted: number; rate: number };
 export function summarize(events: TrafficEvent[]) {
   const visits = new Set<string>(), contact = new Set<string>(), converted = new Set<string>();
   let views = 0, contactViews = 0;
-  const channels = { email: 0, whatsapp: 0, social: 0 };
+  const channels = { email: 0, whatsapp: 0, social: 0, form: 0 };
   const sources = new Map<string, { visits: Set<string>; contact: Set<string>; converted: Set<string>; views: number; actions: number; channels: Record<Channel, number> }>();
   const perSourcePage = new Map<string, Map<string, number>>(), pageViews = new Map<string, number>(), campaigns = new Map<string, number>(), landings = new Map<string, number>();
   const seen = new Set<string>(), seenCampaign = new Set<string>();
   for (const e of [...events].sort((a,b) => (a.at ?? '').localeCompare(b.at ?? '') || Number(b.kind === 'page') - Number(a.kind === 'page'))) {
     if (seen.has(e.id)) continue; seen.add(e.id);
-    const s = sources.get(e.source) ?? { visits: new Set(), contact: new Set(), converted: new Set(), views: 0, actions: 0, channels: { email: 0, whatsapp: 0, social: 0 } };
+    const s = sources.get(e.source) ?? { visits: new Set(), contact: new Set(), converted: new Set(), views: 0, actions: 0, channels: { email: 0, whatsapp: 0, social: 0, form: 0 } };
     sources.set(e.source, s);
     if (e.kind === 'page') {
       if (!visits.has(e.visit)) landings.set(e.path, (landings.get(e.path) ?? 0) + 1);

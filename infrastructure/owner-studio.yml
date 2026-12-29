@@ -4,7 +4,17 @@ Parameters:
   OwnerSecretArn:
     Type: String
     Description: ARN of an existing Secrets Manager secret containing passwordHash and sessionSecret.
+  ContactNotificationEmail:
+    Type: String
+    Default: laurenbagge@gmail.com
+    Description: Confirmed email subscription recipient for new enquiry notifications.
 Resources:
+  ContactTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref ContactNotificationEmail
   ContentTable:
     Type: AWS::DynamoDB::Table
     DeletionPolicy: Retain
@@ -75,6 +85,21 @@ Resources:
                   ForAllValues:StringLike:
                     dynamodb:LeadingKeys: ['TRAFFIC#*']
               - Effect: Allow
+                Action: dynamodb:PutItem
+                Resource: !GetAtt ContentTable.Arn
+                Condition:
+                  ForAllValues:StringEquals:
+                    dynamodb:LeadingKeys: [CONTACT]
+              - Effect: Allow
+                Action: dynamodb:UpdateItem
+                Resource: !GetAtt ContentTable.Arn
+                Condition:
+                  ForAllValues:StringEquals:
+                    dynamodb:LeadingKeys: [CONTACT_RATE]
+              - Effect: Allow
+                Action: sns:Publish
+                Resource: !Ref ContactTopic
+              - Effect: Allow
                 Action: s3:GetObject
                 Resource: !Sub '${PhotoBucket.Arn}/photos/*'
   OwnerComputeRole:
@@ -105,6 +130,12 @@ Resources:
                   ForAllValues:StringLike:
                     dynamodb:LeadingKeys: ['TRAFFIC#*']
               - Effect: Allow
+                Action: dynamodb:Query
+                Resource: !GetAtt ContentTable.Arn
+                Condition:
+                  ForAllValues:StringEquals:
+                    dynamodb:LeadingKeys: [CONTACT]
+              - Effect: Allow
                 Action: dynamodb:UpdateItem
                 Resource: !GetAtt ContentTable.Arn
                 Condition:
@@ -125,3 +156,5 @@ Outputs:
     Value: !GetAtt PublicComputeRole.Arn
   OwnerComputeRoleArn:
     Value: !GetAtt OwnerComputeRole.Arn
+  ContactTopicArn:
+    Value: !Ref ContactTopic

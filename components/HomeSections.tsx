@@ -4,8 +4,9 @@ import { labels, siteConfig, type HomeSection, type Page, type Photo } from '../
 import { siteReady, visiblePhoto } from '../lib/site';
 import { Picture } from './Picture';
 import { Blocks } from './Blocks';
+import { Diary, diaryItems, upcoming } from './Diary';
 
-type Artist = { contactLinks: {label:string;url:string}[]; name: string; nameParts: string[]; profession: string; homeIntro: string; hero: Photo | null };
+type Artist = { contactLinks: {label:string;url:string}[]; description: string; name: string; nameParts: string[]; profession: string; homeIntro: string; hero: Photo | null };
 function renderSection(section: HomeSection, artist: Artist, pages: Page[]) {
   switch (section.type) {
     case 'artistHero': {
@@ -15,13 +16,27 @@ function renderSection(section: HomeSection, artist: Artist, pages: Page[]) {
         <div className="hero-copy">
           <p className="eyebrow">{artist.profession}</p>
           <h1>{artist.nameParts.map((part, index) => <Fragment key={index}>{index > 0 && ' '}<span className={index === 0 ? 'name-first' : 'name-last'}>{part}{index === artist.nameParts.length - 1 && <span className="period">.</span>}</span></Fragment>)}</h1>
-          {artist.homeIntro && <p className="intro">{artist.homeIntro}</p>}
-          {cta && <Link className="button" href={'/' + cta.slug}>{cta.label}</Link>}
+          
+          {cta && <Link className="button hero-bio-link" href={'/' + cta.slug}>Biography</Link>}<a className="hero-scroll" href="#biography-preview">Discover more <span aria-hidden="true">↓</span></a>
           {artist.contactLinks.length > 0 && <div style={{display:"flex",gap:".65rem",flexWrap:"wrap",marginTop:"1rem"}}>{artist.contactLinks.map(link=><a className="button" key={link.url} href={link.url}>{link.label}</a>)}</div>}
           {!siteReady && <p className="preview-note">{labels.draftSite}</p>}
         </div>
         {hero && <Picture image={hero} priority sizes={siteConfig.imageSizes.home} />}
       </section>;
+    }
+    case 'biographyPreview': {
+      const bio = pages.find(p=>p.slug===section.sourcePage);
+      if (!bio) return null;
+      const excerpt = artist.homeIntro || bio.intro || bio.blocks.flatMap(b=>b.type==='text'?b.paragraphs:[]).slice(0,2).join('\n\n') || artist.description;
+      return <section key={section.id} data-home-section={section.id} className="biography-preview shell" id={section.id}>
+        <div className="biography-overview"><p className="eyebrow">{artist.profession}</p><h2>{section.heading}</h2></div>
+        <div className="biography-excerpt">{excerpt.split(/\n\n+/).filter(Boolean).map((p,i)=><p key={i}>{p}</p>)}<Link className="button" href={'/'+bio.slug}>{section.linkLabel}</Link></div>
+      </section>;
+    }
+    case 'schedulePreview': {
+      const page=pages.find(p=>p.slug===section.sourcePage); if(!page)return null;
+      const events=upcoming(diaryItems(page.blocks)).slice(0,3);
+      return <section key={section.id} data-home-section={section.id} className="schedule-preview shell"><div className="section-heading"><h2>{section.heading}</h2><Link href={'/'+page.slug}>{section.linkLabel}</Link></div><Diary items={events} emptyLabel="New performances will be announced here." compact/></section>;
     }
     case 'pageLinks': {
       const links = section.links.flatMap(link => {

@@ -3,21 +3,29 @@ import { labels, siteConfig, type Page } from '../content/site';
 import { Picture } from './Picture';
 import { Blocks } from './Blocks';
 import { siteReady } from '../lib/site';
+import { Diary, diaryItems, upcoming } from './Diary';
 
 export function PageSections({ page }: { page: Page }) {
   const sections = page.sections ?? siteConfig.pageDefaults.sections;
   const contentSections = page.contentSections ?? siteConfig.pageDefaults.contentSections;
-  return <article className="shell inner-page">
+  return <article className={'shell inner-page page-'+page.slug}>
     {sections.map(section => {
       if (section === 'heading') return <header key={section} className="page-heading" data-page-section={section}>
         <h1>{page.title}<span className="period">.</span></h1>
         {page.intro && <p className="intro">{page.intro}</p>}
-        {page.image && <Picture image={page.image} priority sizes={siteConfig.imageSizes.pageHeading} />}
+        {page.showHeaderPhoto !== false && page.image && <Picture image={page.image} priority sizes={siteConfig.imageSizes.pageHeading} />}
       </header>;
       if (section === 'content') return <div key={section} className="page-content" data-page-section={section}>
         {contentSections.map(content => {
-          if (content === 'draft' && !page.published && !siteReady) return <section key={content} className="draft"><h2>{labels.draftTitle}</h2><p>{labels.draftText}</p><Link href="/">{labels.returnHome}</Link></section>;
-          if (content === 'blocks') return <Blocks key={content} blocks={page.blocks} />;
+          if (content === 'draft' && !page.published && !siteReady && page.layout !== 'diary' && page.slug !== 'contact') return <section key={content} className="draft"><h2>{labels.draftTitle}</h2><p>{labels.draftText}</p><Link href="/">{labels.returnHome}</Link></section>;
+          if (content === 'blocks') {
+            if (page.layout === 'diary') {
+              const items=diaryItems(page.blocks), future=upcoming(items);
+              const past=items.filter(x=>!future.includes(x)).sort((a,b)=>b.date.localeCompare(a.date));
+              return <div key={content} className="diary"><h2>Upcoming engagements</h2><Diary items={future} emptyLabel="New engagements will be announced here." />{past.length>0&&<><h2 className="diary-past">Past engagements</h2><Diary items={past} emptyLabel=""/></>}<Blocks blocks={page.blocks.filter(b=>b.type!=='events')}/></div>;
+            }
+            return <Blocks key={content} blocks={page.hideMediaBlocks ? page.blocks.filter(b=>b.type!=='links'&&b.type!=='photo'&&b.type!=='gallery') : page.blocks} />;
+          }
           return null;
         })}
       </div>;

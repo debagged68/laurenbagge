@@ -27,9 +27,11 @@ export function TrafficTracker() {
       const channel = channelFor(a.href);
       if (channel) send(channel, path);
     };
+    const submitted=()=>send('form',path);
+    window.addEventListener('lauren-contact-submitted',submitted);
     document.addEventListener('click', click, true);
     document.addEventListener('auxclick', click, true);
-    return () => { document.removeEventListener('click', click, true); document.removeEventListener('auxclick', click, true); };
+    return () => { window.removeEventListener('lauren-contact-submitted',submitted); document.removeEventListener('click', click, true); document.removeEventListener('auxclick', click, true); };
   }, [path]);
   return null;
 }

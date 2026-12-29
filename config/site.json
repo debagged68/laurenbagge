@@ -13,7 +13,7 @@
       "width": 512,
       "height": 640,
       "sourceUrl": "https://www.instagram.com/laurenbagge/p/DNvE7Qw2And/",
-      "sourceLabel": "@laurenbagge · Instagram",
+      "sourceLabel": "@laurenbagge \u00b7 Instagram",
       "reviewOnly": true
     },
     "socialImage": null,
@@ -22,7 +22,8 @@
         "label": "Instagram",
         "url": "https://www.instagram.com/laurenbagge/"
       }
-    ]
+    ],
+    "contactEmail": "laurenbagge@gmail.com"
   },
   "language": "en-GB",
   "socialLocale": "en_GB",
@@ -39,7 +40,7 @@
     "notFoundText": "This page may have moved or is not yet published.",
     "photographyCredit": "Photography:",
     "performanceDetails": "Performance details",
-    "imageReview": "Preview image · photographer credit to confirm"
+    "imageReview": "Preview image \u00b7 photographer credit to confirm"
   },
   "home": {
     "seo": {},
@@ -48,6 +49,20 @@
         "id": "hero",
         "type": "artistHero",
         "ctaPage": "biography"
+      },
+      {
+        "id": "biography-preview",
+        "type": "biographyPreview",
+        "sourcePage": "biography",
+        "heading": "Meet Lauren",
+        "linkLabel": "Read biography"
+      },
+      {
+        "id": "schedule-preview",
+        "type": "schedulePreview",
+        "sourcePage": "schedule",
+        "heading": "Upcoming performances",
+        "linkLabel": "View schedule"
       },
       {
         "id": "page-links",
@@ -100,15 +115,15 @@
   },
   "imageSizes": {
     "default": "(max-width: 760px) 100vw, 50vw",
-    "home": "(max-width: 760px) 100vw, 50vw",
+    "home": "(max-width: 650px) 100vw, (max-width: 1100px) 60vw, 720px",
     "pageHeading": "(max-width: 760px) 100vw, 1160px",
     "photo": "(max-width: 780px) 100vw, 900px",
     "gallery": "(max-width: 760px) 100vw, 33vw"
   },
   "brandIcon": {
-    "background": "#203731",
-    "foreground": "#f7f4eb",
-    "accent": "#c69c70",
+    "background": "#7B7F32",
+    "foreground": "#E6B3C0",
+    "accent": "#77202F",
     "fontFamily": "Georgia,serif"
   }
 }

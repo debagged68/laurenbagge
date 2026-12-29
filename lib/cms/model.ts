@@ -3,7 +3,7 @@ import { artist, pages, type Block, type Photo } from '../../content/site';
 export type LinkItem = { label: string; url: string };
 export type HomeContent = {
   description: string; homeIntro: string; hero: Photo | null; socialImage: Photo | null;
-  links: LinkItem[]; contactLinks: LinkItem[];
+  links: LinkItem[]; contactLinks: LinkItem[]; contactEmail: string;
 };
 export type PageContent = { description: string; intro: string; image: Photo | null; blocks: Block[] };
 export type EditableContent = HomeContent | PageContent;
@@ -11,7 +11,7 @@ export type ContentRecord = { key: string; version: number; draft: EditableConte
 export const contentKeys = ['home', ...pages.map(p => p.slug)];
 export const isContentKey = (key: string) => contentKeys.includes(key);
 export const seedHome: HomeContent = {
-  description: artist.description, homeIntro: artist.homeIntro, hero: artist.hero, socialImage: artist.socialImage, links: artist.links, contactLinks: []
+  description: artist.description, homeIntro: artist.homeIntro, hero: artist.hero, socialImage: artist.socialImage, links: artist.links, contactLinks: [], contactEmail: artist.contactEmail
 };
 export const seedPage = (key: string): PageContent => {
   const p = pages.find(p => p.slug === key);
@@ -47,6 +47,11 @@ export function safeLink(value: unknown, contact = false): string {
   if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Links must use HTTPS or an email address.');
   return url.href;
 }
+export function validateEmail(value: unknown): string {
+  const v = string(value, 254);
+  if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(v)) throw new Error('Enter a valid contact email.');
+  return v;
+}
 function links(v: unknown, contact = false): LinkItem[] {
   return list(v, 24, x => { const a = obj(x); return { label: string(a.label, 100), url: safeLink(a.url, contact) }; });
 }
@@ -73,7 +78,7 @@ function block(v: unknown): Block {
     case 'events': return { type: 'events', heading: opt(a.heading, 150), items: list(a.items, 50, x => {
       const i = obj(x); const date = string(i.date, 20);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0,10) !== date) throw new Error('Use a valid event date.');
-      return { title: string(i.title, 200), date, endDate: opt(i.endDate, 20), dateLabel: string(i.dateLabel, 100), venue: string(i.venue, 200), location: string(i.location, 200), role: opt(i.role, 200), url: i.url ? safeLink(i.url) : undefined };
+      return { title: string(i.title, 200), date, endDate: opt(i.endDate, 20), dateLabel: string(i.dateLabel, 100), venue: string(i.venue, 200), location: string(i.location, 200), role: opt(i.role, 200), startTime: opt(i.startTime, 10), endTime: opt(i.endTime, 10), description: opt(i.description, 4000), url: i.url ? safeLink(i.url) : undefined };
     }) };
     default: throw new Error('Unknown content block.');
   }
@@ -84,7 +89,7 @@ export function validateContent(key: string, value: unknown): EditableContent {
   const result: EditableContent = key === 'home' ? {
     description: string(a.description, 500), homeIntro: string(a.homeIntro, 12000),
     hero: a.hero ? photo(a.hero) : null, socialImage: a.socialImage ? photo(a.socialImage) : null,
-    links: links(a.links), contactLinks: links(a.contactLinks, true)
+    links: links(a.links), contactLinks: links(a.contactLinks, true), contactEmail: a.contactEmail === undefined ? seedHome.contactEmail : validateEmail(a.contactEmail)
   } : {
     description: string(a.description, 500), intro: string(a.intro, 12000),
     image: a.image ? photo(a.image) : null, blocks: list(a.blocks, 40, block)

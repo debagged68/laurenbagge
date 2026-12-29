@@ -10,7 +10,7 @@ export type PhotoBlock = { type: 'photo'; image: Photo; caption?: string };
 export type LinkBlock = { type: 'links'; heading?: string; items: { label: string; url: string; description?: string }[] };
 export type EventBlock = {
   type: 'events'; heading?: string;
-  items: { title: string; date: string; endDate?: string; dateLabel: string; venue: string; location: string; role?: string; url?: string }[];
+  items: { title: string; date: string; endDate?: string; dateLabel: string; venue: string; location: string; role?: string; url?: string; startTime?: string; endTime?: string; description?: string }[];
 };
 export type QuoteBlock = { type: 'quote'; quote: string; attribution: string; url?: string };
 export type GalleryBlock = { type: 'gallery'; images: Photo[] };
@@ -18,7 +18,7 @@ export type Block = TextBlock | PhotoBlock | LinkBlock | EventBlock | QuoteBlock
 export type Page = {
   slug: string; label: string; title: string; description: string;
   published: boolean; navigation?: boolean; intro?: string; image?: Photo; blocks: Block[];
-  sections?: PageSection[]; contentSections?: ContentSection[];
+  sections?: PageSection[]; contentSections?: ContentSection[]; showHeaderPhoto?: boolean; hideMediaBlocks?: boolean; layout?: "diary";
 };
 
 export type PageSection = 'heading' | 'content';
@@ -28,12 +28,13 @@ export type HomeSection =
   | { id: string; type: 'pageLinks'; label: string; links: { page: string; role?: string }[] }
   | { id: string; type: 'featuredQuote'; sourcePage: string }
   | { id: string; type: 'blocks'; blocks: Block[] }
+  | { id: string; type: 'biographyPreview' | 'schedulePreview'; sourcePage: string; heading: string; linkLabel: string }
   | { id: string; type: 'pageGallery'; sourcePage: string; heading: string; linkLabel: string };
 
 type SiteConfig = {
   artist: {
     nameParts: string[]; profession: string; description: string; homeIntro: string;
-    hero: Photo | null; socialImage: Photo | null; links: { label: string; url: string }[];
+    hero: Photo | null; socialImage: Photo | null; contactEmail: string; links: { label: string; url: string }[];
   };
   language: string; socialLocale: string; titleSeparator: string;
   imageSizes: { default: string; home: string; pageHeading: string; photo: string; gallery: string };

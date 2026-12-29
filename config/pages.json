@@ -1,12 +1,14 @@
 [
   {
     "slug": "biography",
-    "label": "Biography",
+    "label": "Bio",
     "title": "Biography",
     "description": "Biography of Lauren Bagge.",
     "published": false,
     "navigation": true,
-    "blocks": []
+    "blocks": [],
+    "showHeaderPhoto": false,
+    "hideMediaBlocks": true
   },
   {
     "slug": "schedule",
@@ -15,7 +17,8 @@
     "description": "Upcoming performances and engagements.",
     "published": false,
     "navigation": true,
-    "blocks": []
+    "blocks": [],
+    "layout": "diary"
   },
   {
     "slug": "repertoire",
@@ -23,7 +26,7 @@
     "title": "Repertoire",
     "description": "Operatic and concert repertoire.",
     "published": false,
-    "navigation": true,
+    "navigation": false,
     "blocks": []
   },
   {
@@ -41,7 +44,7 @@
     "title": "Photos",
     "description": "Artist and performance photography.",
     "published": false,
-    "navigation": true,
+    "navigation": false,
     "blocks": [
       {
         "type": "gallery",
@@ -52,7 +55,7 @@
             "width": 640,
             "height": 427,
             "sourceUrl": "https://www.instagram.com/laurenbagge/p/DbivpWNDFvO/",
-            "sourceLabel": "@laurenbagge · Instagram",
+            "sourceLabel": "@laurenbagge \u00b7 Instagram",
             "reviewOnly": true
           },
           {
@@ -61,7 +64,7 @@
             "width": 640,
             "height": 608,
             "sourceUrl": "https://www.instagram.com/laurenbagge/p/DXee6T-DAxU/",
-            "sourceLabel": "@laurenbagge · Instagram",
+            "sourceLabel": "@laurenbagge \u00b7 Instagram",
             "reviewOnly": true
           }
         ]
@@ -73,7 +76,7 @@
       "width": 512,
       "height": 640,
       "sourceUrl": "https://www.instagram.com/laurenbagge/p/DNvE7Qw2And/",
-      "sourceLabel": "@laurenbagge · Instagram",
+      "sourceLabel": "@laurenbagge \u00b7 Instagram",
       "reviewOnly": true
     }
   },
@@ -83,7 +86,7 @@
     "title": "Press",
     "description": "Press coverage and artist materials.",
     "published": false,
-    "navigation": true,
+    "navigation": false,
     "blocks": []
   },
   {

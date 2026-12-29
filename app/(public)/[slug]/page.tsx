@@ -3,6 +3,7 @@ import { siteReady } from '../../../lib/site';
 import { pageMetadata } from '../../../lib/metadata';
 import { PageSections } from '../../../components/PageSections';
 import { publicContent } from '../../../lib/cms/public';
+import { ContactForm } from '../../../components/ContactForm';
 import { ContactActions } from '../../../components/ContactActions';
 type Props = { params: Promise<{ slug: string }> };
 async function resolvePage({ params }: Props) {
@@ -14,9 +15,9 @@ async function resolvePage({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const { page, artist } = await resolvePage(props);
-  return pageMetadata(page.title, page.description, '/' + page.slug, page.published && siteReady, page.image, undefined, artist.socialImage);
+  return pageMetadata(page.title, page.description, '/' + page.slug, (page.published || page.slug === "contact") && siteReady, page.showHeaderPhoto === false ? undefined : page.image, undefined, artist.socialImage);
 }
 export default async function ArtistPage(props: Props) {
   const { page, artist } = await resolvePage(props);
-  return <><PageSections page={page} />{page.slug === 'contact' && <ContactActions links={artist.contactLinks.length ? artist.contactLinks : artist.links} />}</>;
+  return <><PageSections page={page} />{page.slug === 'contact' && <><ContactForm email={artist.contactEmail}/><ContactActions links={artist.contactLinks.length ? artist.contactLinks : artist.links} /></>}</>;
 }

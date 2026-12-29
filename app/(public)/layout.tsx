@@ -17,6 +17,7 @@ export default async function PublicLayout({ children }: { children: React.React
     <header className="header"><div className="header-inner">
       <Link href="/" className="brand" aria-label={artist.name + ' ' + labels.home}>{artist.name}</Link>
       <nav aria-label={labels.navigation} className="navigation">
+        <Link href="/">Home</Link>
         {pages.filter(page => page.navigation !== false).map(page => <Link key={page.slug} href={'/' + page.slug}>{page.label}</Link>)}
       </nav>
     </div></header>

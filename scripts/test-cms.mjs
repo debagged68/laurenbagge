@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 const dir=mkdtempSync(join(tmpdir(),'lauren-cms-'));
 after(()=>rmSync(dir,{recursive:true,force:true}));
-const result=spawnSync(process.execPath,['node_modules/typescript/bin/tsc','--module','commonjs','--moduleResolution','node','--resolveJsonModule','--esModuleInterop','--skipLibCheck','--target','es2020','--outDir',dir,'lib/cms/model.ts','lib/cms/traffic-model.ts'],{encoding:'utf8'});
+const result=spawnSync(process.execPath,['node_modules/typescript/bin/tsc','--module','commonjs','--moduleResolution','node','--resolveJsonModule','--esModuleInterop','--skipLibCheck','--target','es2020','--outDir',dir,'lib/cms/model.ts','lib/cms/traffic-model.ts','lib/cms/enquiry-model.ts'],{encoding:'utf8'});
 assert.equal(result.status,0,result.stdout+result.stderr);
 const require=createRequire(import.meta.url);
 const model=require(join(dir,'lib/cms/model.js'));
@@ -40,6 +40,9 @@ test('funnel deduplicates events, distinguishes views from visits and attributes
   const rows=[e('a',id1,'page','/','instagram','2026-01-01T00:00:00Z'),e('b',id1,'page','/contact','instagram','2026-01-01T00:00:01Z'),e('c',id1,'email','/contact','instagram','2026-01-01T00:00:02Z'),e('d',id1,'whatsapp','/contact','instagram','2026-01-01T00:00:03Z'),e('e',id2,'page','/biography','google.com','2026-01-01T00:00:04Z')];
   const stats=traffic.summarize([...rows,rows[0]]);
   assert.equal(stats.visits,2);assert.equal(stats.views,3);assert.equal(stats.contactVisits,1);assert.equal(stats.convertedVisits,1);assert.equal(stats.conversionRate,.5);
-  assert.deepEqual(stats.channels,{email:1,whatsapp:1,social:0});assert.equal(stats.breakdown.find(x=>x.label==='instagram').rate,1);assert.equal(stats.pagesBySource.find(x=>x.source==='instagram').pages.length,2);
+  assert.deepEqual(stats.channels,{email:1,whatsapp:1,social:0,form:0});assert.equal(stats.breakdown.find(x=>x.label==='instagram').rate,1);assert.equal(stats.pagesBySource.find(x=>x.source==='instagram').pages.length,2);
   assert.equal(traffic.validateTraffic({id:id1,visit:id2,kind:'page',path:'/content-manager',source:'direct'},['/']),null);
 });
+
+const enquiry=require(join(dir,"lib/cms/enquiry-model.js"));
+test("enquiry form validates and rejects bot trap",()=>{const ok={name:"Visitor",email:"visitor@example.com",subject:"Booking",message:"Hello"};assert.deepEqual(enquiry.validateEnquiry(ok),ok);assert.equal(enquiry.validateEnquiry({...ok,email:"bad"}),null);assert.equal(enquiry.validateEnquiry({...ok,website:"bot"}),null);});
