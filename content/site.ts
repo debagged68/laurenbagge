@@ -44,6 +44,7 @@ type SiteConfig = {
     draftText: string; returnHome: string; notFoundTitle: string; notFoundText: string;
     photographyCredit: string; performanceDetails: string; imageReview: string; scrollToBio: string;
   };
+  contactAction: { page: string; label: string; context: string };
   instagramCarousel: { sourcePage: string; profileUrl: string; handle: string; heading: string; profileLabel: string; pauseLabel: string; playLabel: string; previousLabel: string; nextLabel: string; previewLabel: string };
   home: { seo: { title?: string; description?: string }; sections: HomeSection[] };
   pageDefaults: { sections: PageSection[]; contentSections: ContentSection[] };

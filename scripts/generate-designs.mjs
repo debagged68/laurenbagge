@@ -25,6 +25,7 @@ const sectionIds=site.home.sections.map(section=>section.id);
 unique(sectionIds,'home sections');
 check(Array.isArray(site.artist.nameParts) && site.artist.nameParts.length && site.artist.nameParts.every(x=>typeof x==='string'&&x.trim()),'Artist name is required.');
 check(pageIds.includes(site.instagramCarousel.sourcePage),'Unknown Instagram carousel source page');
+check(pageIds.includes(site.contactAction.page)&&typeof site.contactAction.label==='string'&&site.contactAction.label.trim(),'Invalid contact action');
 const links=new Set();
 for(const section of site.home.sections) {
   check(['artistHero','pageLinks','featuredQuote','blocks','pageGallery','biographyPreview','schedulePreview'].includes(section.type),'Unsupported section '+section.type);

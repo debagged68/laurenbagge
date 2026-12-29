@@ -8,6 +8,7 @@ import { Diary, diaryItems, upcoming } from './Diary';
 
 type Artist = { contactLinks: {label:string;url:string}[]; description: string; name: string; nameParts: string[]; profession: string; homeIntro: string; hero: Photo | null };
 function renderSection(section: HomeSection, artist: Artist, pages: Page[]) {
+  const contactPage=pages.find(page=>page.slug===siteConfig.contactAction.page);
   switch (section.type) {
     case 'artistHero': {
       const hero = visiblePhoto(artist.hero);
@@ -15,10 +16,11 @@ function renderSection(section: HomeSection, artist: Artist, pages: Page[]) {
       return <section key={section.id} data-home-section={section.id} className={hero ? 'hero hero-with-image' : 'hero'}>
         <div className="hero-copy">
           <p className="eyebrow">{artist.profession}</p>
+          <div className="hero-contact-area">{contactPage&&<Link className="button hero-contact-button" href={'/'+contactPage.slug}>{siteConfig.contactAction.label}<span aria-hidden="true"> →</span></Link>}</div>
           <h1>{artist.nameParts.map((part, index) => <Fragment key={index}>{index > 0 && ' '}<span className={index === 0 ? 'name-first' : 'name-last'}>{part}{index === artist.nameParts.length - 1 && <span className="period">.</span>}</span></Fragment>)}</h1>
           
           {cta && <Link className="button hero-bio-link" href={'/' + cta.slug}>Biography</Link>}<a className="hero-scroll" href="#biography-preview" aria-label={labels.scrollToBio}><span className="hero-scroll-text">{labels.scrollToBio}</span><span className="hero-arrow" aria-hidden="true">↓</span></a>
-          {artist.contactLinks.length > 0 && <div style={{display:"flex",gap:".65rem",flexWrap:"wrap",marginTop:"1rem"}}>{artist.contactLinks.map(link=><a className="button" key={link.url} href={link.url}>{link.label}</a>)}</div>}
+          {artist.contactLinks.length > 0 && <div className="hero-direct-links">{artist.contactLinks.map(link=><a className="button" key={link.url} href={link.url}>{link.label}</a>)}</div>}
           {!siteReady && <p className="preview-note">{labels.draftSite}</p>}
         </div>
         {hero && <Picture image={hero} priority sizes={siteConfig.imageSizes.home} />}
@@ -32,7 +34,7 @@ function renderSection(section: HomeSection, artist: Artist, pages: Page[]) {
       const excerpt = artist.homeIntro || bio.intro || bio.blocks.flatMap(b=>b.type==='text'?b.paragraphs:[]).slice(0,2).join('\n\n') || artist.description;
       return <section key={section.id} data-home-section={section.id} className="biography-preview shell" id={section.id}>
         <div className="biography-overview">{image&&<Picture image={image} sizes="(max-width: 720px) 100vw, 50vw"/>}</div>
-        <div className="biography-excerpt"><h2>{section.heading}</h2>{excerpt.split(/\n\n+/).filter(Boolean).map((p,i)=><p key={i}>{p}</p>)}<Link className="button" href={'/'+bio.slug}>{section.linkLabel}</Link></div>
+        <div className="biography-excerpt"><h2>{section.heading}</h2>{excerpt.split(/\n\n+/).filter(Boolean).map((p,i)=><p key={i}>{p}</p>)}<div className="biography-actions"><Link className="button" href={'/'+bio.slug}>{section.linkLabel}</Link>{contactPage&&<Link className="button biography-contact-button" href={'/'+contactPage.slug}>{siteConfig.contactAction.label}</Link>}</div></div>
       </section>;
     }
     case 'schedulePreview': {

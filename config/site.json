@@ -139,5 +139,10 @@
     "previousLabel": "Previous photos",
     "nextLabel": "Next photos",
     "previewLabel": "Preview photos — photographer credits to confirm"
+  },
+  "contactAction": {
+    "page": "contact",
+    "label": "Contact Lauren",
+    "context": "Bookings and professional enquiries"
   }
 }
