@@ -28,7 +28,7 @@ export type HomeSection =
   | { id: string; type: 'pageLinks'; label: string; links: { page: string; role?: string }[] }
   | { id: string; type: 'featuredQuote'; sourcePage: string }
   | { id: string; type: 'blocks'; blocks: Block[] }
-  | { id: string; type: 'biographyPreview' | 'schedulePreview'; sourcePage: string; heading: string; linkLabel: string }
+  | { id: string; type: 'biographyPreview' | 'schedulePreview'; sourcePage: string; heading: string; linkLabel: string; imageSourcePage?: string }
   | { id: string; type: 'pageGallery'; sourcePage: string; heading: string; linkLabel: string };
 
 type SiteConfig = {
@@ -42,8 +42,9 @@ type SiteConfig = {
   labels: {
     skip: string; navigation: string; home: string; draftSite: string; draftTitle: string;
     draftText: string; returnHome: string; notFoundTitle: string; notFoundText: string;
-    photographyCredit: string; performanceDetails: string; imageReview: string;
+    photographyCredit: string; performanceDetails: string; imageReview: string; scrollToBio: string;
   };
+  instagramCarousel: { sourcePage: string; profileUrl: string; handle: string; heading: string; profileLabel: string; pauseLabel: string; playLabel: string; previousLabel: string; nextLabel: string; previewLabel: string };
   home: { seo: { title?: string; description?: string }; sections: HomeSection[] };
   pageDefaults: { sections: PageSection[]; contentSections: ContentSection[] };
 };

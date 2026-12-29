@@ -17,7 +17,7 @@ function renderSection(section: HomeSection, artist: Artist, pages: Page[]) {
           <p className="eyebrow">{artist.profession}</p>
           <h1>{artist.nameParts.map((part, index) => <Fragment key={index}>{index > 0 && ' '}<span className={index === 0 ? 'name-first' : 'name-last'}>{part}{index === artist.nameParts.length - 1 && <span className="period">.</span>}</span></Fragment>)}</h1>
           
-          {cta && <Link className="button hero-bio-link" href={'/' + cta.slug}>Biography</Link>}<a className="hero-scroll" href="#biography-preview">Discover more <span aria-hidden="true">↓</span></a>
+          {cta && <Link className="button hero-bio-link" href={'/' + cta.slug}>Biography</Link>}<a className="hero-scroll" href="#biography-preview" aria-label={labels.scrollToBio}><span className="hero-scroll-text">{labels.scrollToBio}</span><span className="hero-arrow" aria-hidden="true">↓</span></a>
           {artist.contactLinks.length > 0 && <div style={{display:"flex",gap:".65rem",flexWrap:"wrap",marginTop:"1rem"}}>{artist.contactLinks.map(link=><a className="button" key={link.url} href={link.url}>{link.label}</a>)}</div>}
           {!siteReady && <p className="preview-note">{labels.draftSite}</p>}
         </div>
@@ -27,10 +27,12 @@ function renderSection(section: HomeSection, artist: Artist, pages: Page[]) {
     case 'biographyPreview': {
       const bio = pages.find(p=>p.slug===section.sourcePage);
       if (!bio) return null;
+      const imagePage=pages.find(p=>p.slug===section.imageSourcePage);
+      const image=imagePage?.blocks.flatMap(b=>b.type==='photo'?[b.image]:b.type==='gallery'?b.images:[]).find(p=>visiblePhoto(p));
       const excerpt = artist.homeIntro || bio.intro || bio.blocks.flatMap(b=>b.type==='text'?b.paragraphs:[]).slice(0,2).join('\n\n') || artist.description;
       return <section key={section.id} data-home-section={section.id} className="biography-preview shell" id={section.id}>
-        <div className="biography-overview"><p className="eyebrow">{artist.profession}</p><h2>{section.heading}</h2></div>
-        <div className="biography-excerpt">{excerpt.split(/\n\n+/).filter(Boolean).map((p,i)=><p key={i}>{p}</p>)}<Link className="button" href={'/'+bio.slug}>{section.linkLabel}</Link></div>
+        <div className="biography-overview">{image&&<Picture image={image} sizes="(max-width: 720px) 100vw, 50vw"/>}</div>
+        <div className="biography-excerpt"><h2>{section.heading}</h2>{excerpt.split(/\n\n+/).filter(Boolean).map((p,i)=><p key={i}>{p}</p>)}<Link className="button" href={'/'+bio.slug}>{section.linkLabel}</Link></div>
       </section>;
     }
     case 'schedulePreview': {

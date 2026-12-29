@@ -13,7 +13,7 @@
       "width": 512,
       "height": 640,
       "sourceUrl": "https://www.instagram.com/laurenbagge/p/DNvE7Qw2And/",
-      "sourceLabel": "@laurenbagge \u00b7 Instagram",
+      "sourceLabel": "@laurenbagge · Instagram",
       "reviewOnly": true
     },
     "socialImage": null,
@@ -40,7 +40,8 @@
     "notFoundText": "This page may have moved or is not yet published.",
     "photographyCredit": "Photography:",
     "performanceDetails": "Performance details",
-    "imageReview": "Preview image \u00b7 photographer credit to confirm"
+    "imageReview": "Preview image · photographer credit to confirm",
+    "scrollToBio": "Scroll to biography"
   },
   "home": {
     "seo": {},
@@ -55,7 +56,8 @@
         "type": "biographyPreview",
         "sourcePage": "biography",
         "heading": "Meet Lauren",
-        "linkLabel": "Read biography"
+        "linkLabel": "Read biography",
+        "imageSourcePage": "photos"
       },
       {
         "id": "schedule-preview",
@@ -125,5 +127,17 @@
     "foreground": "#E6B3C0",
     "accent": "#77202F",
     "fontFamily": "Georgia,serif"
+  },
+  "instagramCarousel": {
+    "sourcePage": "photos",
+    "profileUrl": "https://www.instagram.com/laurenbagge/",
+    "handle": "@laurenbagge",
+    "heading": "On Instagram",
+    "profileLabel": "Follow on Instagram",
+    "pauseLabel": "Pause carousel",
+    "playLabel": "Play carousel",
+    "previousLabel": "Previous photos",
+    "nextLabel": "Next photos",
+    "previewLabel": "Preview photos — photographer credits to confirm"
   }
 }

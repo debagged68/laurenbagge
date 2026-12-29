@@ -3,7 +3,7 @@
     "defaultDesign": "lauren-woodbine",
     "showPicker": true,
     "pickerLabel": "Design preview",
-    "storageKey": "laurenbagge-design-v2"
+    "storageKey": "laurenbagge-design-v3"
   },
   "shared": {
     "tokens": {
@@ -994,6 +994,179 @@
           "justify-self": "start"
         },
         "media": "(max-width: 700px)"
+      },
+      {
+        "selector": ".instagram-section",
+        "declarations": {
+          "padding": "clamp(2rem,5vw,5rem) 0",
+          "background": "var(--paper)",
+          "border-top": "1px solid var(--line)"
+        }
+      },
+      {
+        "selector": ".instagram-heading",
+        "declarations": {
+          "display": "flex",
+          "justify-content": "space-between",
+          "align-items": "flex-end",
+          "gap": "1rem",
+          "margin-bottom": "1.4rem",
+          "flex-wrap": "wrap"
+        }
+      },
+      {
+        "selector": ".instagram-heading h2",
+        "declarations": {
+          "margin": "0",
+          "font-size": "clamp(1.8rem,3.5vw,3.25rem)"
+        }
+      },
+      {
+        "selector": ".instagram-controls",
+        "declarations": {
+          "display": "flex",
+          "gap": ".5rem",
+          "align-items": "center",
+          "flex-wrap": "wrap"
+        }
+      },
+      {
+        "selector": ".instagram-controls button",
+        "declarations": {
+          "font": "inherit",
+          "border": "1px solid var(--line)",
+          "background": "transparent",
+          "color": "var(--ink)",
+          "cursor": "pointer",
+          "padding": ".5rem .8rem",
+          "min-height": "44px"
+        }
+      },
+      {
+        "selector": ".instagram-controls button:focus-visible",
+        "declarations": {
+          "outline": "2px solid var(--accent)",
+          "outline-offset": "2px"
+        }
+      },
+      {
+        "selector": ".instagram-profile",
+        "declarations": {
+          "margin-left": ".5rem",
+          "font-size": ".9rem"
+        }
+      },
+      {
+        "selector": ".instagram-viewport",
+        "declarations": {
+          "overflow-x": "auto",
+          "scrollbar-width": "thin",
+          "overscroll-behavior-x": "contain",
+          "max-width": "1160px"
+        }
+      },
+      {
+        "selector": ".instagram-track",
+        "declarations": {
+          "display": "flex",
+          "width": "max-content"
+        }
+      },
+      {
+        "selector": ".instagram-group",
+        "declarations": {
+          "display": "flex",
+          "gap": "12px",
+          "padding-right": "12px",
+          "flex": "none"
+        }
+      },
+      {
+        "selector": ".instagram-tile",
+        "declarations": {
+          "width": "clamp(186px,32vw,320px)",
+          "margin": "0",
+          "flex": "none"
+        }
+      },
+      {
+        "selector": ".instagram-tile a",
+        "declarations": {
+          "display": "block",
+          "overflow": "hidden",
+          "background": "var(--paper)"
+        }
+      },
+      {
+        "selector": ".instagram-tile img",
+        "declarations": {
+          "width": "100%",
+          "aspect-ratio": "1 / 1",
+          "height": "auto",
+          "object-fit": "cover",
+          "display": "block"
+        }
+      },
+      {
+        "selector": ".instagram-tile figcaption,.instagram-preview",
+        "declarations": {
+          "font-size": ".75rem",
+          "color": "var(--muted)",
+          "margin-top": ".4rem"
+        }
+      },
+      {
+        "selector": ".instagram-tile",
+        "declarations": {
+          "width": "min(56vw,260px)"
+        },
+        "media": "(max-width: 650px)"
+      },
+      {
+        "selector": ".hero-scroll",
+        "declarations": {
+          "display": "inline-flex",
+          "align-items": "center",
+          "gap": ".8rem"
+        }
+      },
+      {
+        "selector": ".hero-arrow",
+        "declarations": {
+          "font-size": "1.8rem",
+          "line-height": "1"
+        }
+      },
+      {
+        "selector": ".hero-scroll-text",
+        "declarations": {
+          "font-size": ".85rem"
+        }
+      },
+      {
+        "selector": ".biography-overview .picture",
+        "declarations": {
+          "margin": "0"
+        }
+      },
+      {
+        "selector": ".biography-excerpt h2",
+        "declarations": {
+          "margin": "0 0 1rem"
+        }
+      },
+      {
+        "selector": "html",
+        "declarations": {
+          "scroll-behavior": "smooth"
+        }
+      },
+      {
+        "selector": "html",
+        "declarations": {
+          "scroll-behavior": "auto"
+        },
+        "media": "(prefers-reduced-motion: reduce)"
       }
     ]
   },
@@ -2752,7 +2925,7 @@
         "--rhubarb": "#77202F",
         "--fairy": "#E6B3C0",
         "--fairy-pale": "#faedf0",
-        "--portrait-stage": "#0b100e",
+        "--portrait-stage": "#080b09",
         "--serif": "Georgia, \"Times New Roman\", serif",
         "--sans": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
       },
@@ -3167,6 +3340,342 @@
           "declarations": {
             "width": "calc(100% - 1.5rem)",
             "padding": "1.35rem"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": "body:has(.home-layout) .header",
+          "declarations": {
+            "position": "sticky",
+            "top": "0",
+            "height": "94px",
+            "margin-bottom": "-94px",
+            "z-index": "20",
+            "background": "color-mix(in srgb,var(--portrait-stage) 84%,transparent)",
+            "border": "0",
+            "backdrop-filter": "blur(8px)"
+          }
+        },
+        {
+          "selector": "body:has(.home-layout) .header-inner",
+          "declarations": {
+            "height": "100%",
+            "padding": "0 clamp(1.5rem,6vw,6rem)"
+          }
+        },
+        {
+          "selector": "body:has(.home-layout) .brand,body:has(.home-layout) .navigation a",
+          "declarations": {
+            "color": "var(--fairy-pale)"
+          }
+        },
+        {
+          "selector": ".hero,.hero-with-image",
+          "declarations": {
+            "display": "block",
+            "min-height": "100svh",
+            "height": "auto",
+            "padding": "0",
+            "overflow": "visible",
+            "isolation": "isolate",
+            "background": "var(--portrait-stage)"
+          }
+        },
+        {
+          "selector": ".hero .picture",
+          "declarations": {
+            "position": "absolute",
+            "inset": "0 3vw 0 auto",
+            "width": "min(66%,850px)",
+            "height": "100%",
+            "margin": "0",
+            "display": "flex",
+            "flex-direction": "column",
+            "justify-content": "center",
+            "z-index": "-1"
+          }
+        },
+        {
+          "selector": ".hero .picture img",
+          "declarations": {
+            "height": "100%",
+            "width": "100%",
+            "object-fit": "contain",
+            "object-position": "right center",
+            "background": "transparent"
+          }
+        },
+        {
+          "selector": ".hero .picture figcaption",
+          "declarations": {
+            "position": "absolute",
+            "right": "0",
+            "bottom": "1rem",
+            "background": "var(--portrait-stage)",
+            "padding": ".4rem .65rem",
+            "font-size": ".65rem"
+          }
+        },
+        {
+          "selector": ".hero-copy",
+          "declarations": {
+            "position": "relative",
+            "width": "min(62%,800px)",
+            "max-width": "none",
+            "min-height": "100svh",
+            "display": "flex",
+            "flex-direction": "column",
+            "justify-content": "flex-end",
+            "align-items": "flex-start",
+            "padding": "clamp(7rem,14vh,10rem) 0 clamp(7rem,14vh,10rem) clamp(1.6rem,7vw,7rem)",
+            "margin": "0",
+            "background": "transparent",
+            "color": "var(--fairy-pale)"
+          }
+        },
+        {
+          "selector": ".hero h1",
+          "declarations": {
+            "font-size": "clamp(4.3rem,10vw,10.5rem)",
+            "line-height": ".82",
+            "font-weight": "400",
+            "margin": "0",
+            "letter-spacing": "-.065em",
+            "color": "var(--fairy-pale)",
+            "text-shadow": "0 2px 24px rgba(0,0,0,.45)"
+          }
+        },
+        {
+          "selector": ".hero h1 .name-first,.hero h1 .name-last",
+          "declarations": {
+            "display": "block"
+          }
+        },
+        {
+          "selector": ".hero h1 .period",
+          "declarations": {
+            "display": "none"
+          }
+        },
+        {
+          "selector": ".hero .eyebrow",
+          "declarations": {
+            "color": "var(--fairy)",
+            "margin": "0 0 1.2rem",
+            "font-size": ".85rem",
+            "letter-spacing": ".16em"
+          }
+        },
+        {
+          "selector": ".hero .hero-bio-link",
+          "declarations": {
+            "display": "none"
+          }
+        },
+        {
+          "selector": ".hero .preview-note",
+          "declarations": {
+            "display": "none"
+          }
+        },
+        {
+          "selector": ".hero-scroll",
+          "declarations": {
+            "position": "absolute",
+            "left": "min(50vw,640px)",
+            "bottom": "1.35rem",
+            "transform": "translateX(-50%)",
+            "width": "clamp(72px,8vw,108px)",
+            "height": "clamp(72px,8vw,108px)",
+            "border": "1px solid var(--fairy)",
+            "border-radius": "50%",
+            "color": "var(--fairy-pale)",
+            "display": "grid",
+            "place-items": "center",
+            "text-decoration": "none",
+            "background": "color-mix(in srgb,var(--portrait-stage) 55%,transparent)"
+          }
+        },
+        {
+          "selector": ".hero-scroll:hover",
+          "declarations": {
+            "color": "var(--portrait-stage)",
+            "background": "var(--fairy)"
+          }
+        },
+        {
+          "selector": ".hero-scroll-text",
+          "declarations": {
+            "position": "absolute",
+            "width": "1px",
+            "height": "1px",
+            "overflow": "hidden",
+            "clip-path": "inset(50%)"
+          }
+        },
+        {
+          "selector": ".hero-arrow",
+          "declarations": {
+            "font-size": "clamp(2.6rem,4vw,4rem)",
+            "font-weight": "200",
+            "line-height": "1"
+          }
+        },
+        {
+          "selector": ".biography-preview",
+          "declarations": {
+            "width": "100%",
+            "max-width": "none",
+            "margin": "0",
+            "padding": "clamp(3rem,8vw,8rem) clamp(1.5rem,6vw,6rem)",
+            "background": "var(--woodbine)",
+            "display": "grid",
+            "grid-template-columns": "minmax(0,1fr) minmax(0,1fr)",
+            "gap": "clamp(2.5rem,5vw,6rem)",
+            "align-items": "center",
+            "scroll-margin-top": "94px"
+          }
+        },
+        {
+          "selector": ".biography-overview .picture img",
+          "declarations": {
+            "width": "100%",
+            "max-height": "640px",
+            "object-fit": "contain",
+            "object-position": "center"
+          }
+        },
+        {
+          "selector": ".biography-overview .picture figcaption",
+          "declarations": {
+            "color": "var(--fairy-pale)"
+          }
+        },
+        {
+          "selector": ".biography-excerpt",
+          "declarations": {
+            "padding": "clamp(1.7rem,4vw,4rem)",
+            "background": "var(--fairy-pale)",
+            "color": "var(--ink)"
+          }
+        },
+        {
+          "selector": ".biography-excerpt h2",
+          "declarations": {
+            "font-size": "clamp(2.4rem,4.5vw,4.5rem)",
+            "line-height": "1.05",
+            "color": "var(--rhubarb)"
+          }
+        },
+        {
+          "selector": ".biography-excerpt p:first-of-type",
+          "declarations": {
+            "font-size": "clamp(1.2rem,2.2vw,1.8rem)",
+            "line-height": "1.5"
+          }
+        },
+        {
+          "selector": ".biography-preview .button",
+          "declarations": {
+            "border-radius": "99px",
+            "background": "transparent",
+            "color": "var(--rhubarb)"
+          }
+        },
+        {
+          "selector": ".biography-preview .button:hover",
+          "declarations": {
+            "background": "var(--rhubarb)",
+            "color": "var(--fairy-pale)"
+          }
+        },
+        {
+          "selector": ".instagram-section",
+          "declarations": {
+            "background": "var(--fairy-pale)",
+            "color": "var(--ink)"
+          }
+        },
+        {
+          "selector": ".instagram-heading h2",
+          "declarations": {
+            "color": "var(--rhubarb)"
+          }
+        },
+        {
+          "selector": "body:has(.home-layout) .header",
+          "declarations": {
+            "height": "104px",
+            "margin-bottom": "-104px"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": "body:has(.home-layout) .header-inner",
+          "declarations": {
+            "padding": ".6rem 1.1rem",
+            "gap": ".3rem"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".hero .picture",
+          "declarations": {
+            "inset": "104px 0 auto 0",
+            "width": "100%",
+            "height": "calc(100svh - 180px)"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".hero .picture img",
+          "declarations": {
+            "object-position": "center top",
+            "height": "100%"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".hero .picture figcaption",
+          "declarations": {
+            "bottom": "0",
+            "right": "0",
+            "font-size": ".6rem"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".hero-copy",
+          "declarations": {
+            "width": "100%",
+            "padding": "0 1.25rem 6.9rem",
+            "min-height": "100svh"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".hero h1",
+          "declarations": {
+            "font-size": "clamp(3.5rem,13vw,6rem)"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".hero-scroll",
+          "declarations": {
+            "left": "50%",
+            "bottom": "1rem"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".biography-preview",
+          "declarations": {
+            "grid-template-columns": "1fr",
+            "padding": "2rem 1.2rem",
+            "gap": "1.4rem",
+            "scroll-margin-top": "104px",
+            "width": "100%"
           },
           "media": "(max-width: 720px)"
         }
