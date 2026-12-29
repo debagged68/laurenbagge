@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
-import { pages } from '../content/site';
+import { publicContent } from '../lib/cms/public';
 import { siteReady, pageUrl } from '../lib/site';
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = 'force-dynamic';
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!siteReady) return [];
-  return ['/', ...pages.filter(page => page.published).map(page => '/' + page.slug)]
-    .map(path => ({ url: pageUrl(path)! }));
+  const { pages } = await publicContent();
+  return ['/', ...pages.filter(page => page.published).map(page => '/' + page.slug)].map(path => ({ url: pageUrl(path)! }));
 }

@@ -7,7 +7,7 @@ frontend:
         - npm ci
     build:
       commands:
-        - printf 'SITE_URL=%s\nSITE_READY=%s\n' "${SITE_URL:-}" "${SITE_READY:-false}" > .env.production
+        - printf 'SITE_URL=%s\nSITE_READY=%s\nCMS_AWS_REGION=%s\nCMS_TABLE=%s\nCMS_BUCKET=%s\nCMS_OWNER_ENABLED=%s\nCMS_OWNER_SECRET_ARN=%s\nCMS_ANALYTICS_ENABLED=%s\nCMS_PUBLIC_URL=%s\n' "${SITE_URL:-}" "${SITE_READY:-false}" "${CMS_AWS_REGION:-eu-west-2}" "${CMS_TABLE:-}" "${CMS_BUCKET:-}" "${CMS_OWNER_ENABLED:-false}" "${CMS_OWNER_SECRET_ARN:-}" "${CMS_ANALYTICS_ENABLED:-false}" "${CMS_PUBLIC_URL:-}" > .env.production
         - npm run typecheck
         - npm run build
   artifacts:

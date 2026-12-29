@@ -13,12 +13,18 @@
     "generate:designs": "node scripts/generate-designs.mjs",
     "predev": "npm run generate:designs",
     "prebuild": "npm run generate:designs",
-    "pretypecheck": "npm run generate:designs"
+    "pretypecheck": "npm run generate:designs",
+    "test": "node --test scripts/test-config.mjs scripts/test-cms.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1198.0",
+    "@aws-sdk/client-s3": "3.1198.0",
+    "@aws-sdk/client-secrets-manager": "3.1198.0",
+    "@aws-sdk/lib-dynamodb": "3.1198.0",
     "next": "15.5.31",
     "react": "19.2.9",
-    "react-dom": "19.2.9"
+    "react-dom": "19.2.9",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@types/node": "^22",

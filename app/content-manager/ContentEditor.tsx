@@ -1,0 +1,106 @@
+'use client';
+import { useState, type ReactNode } from 'react';
+import type { Block, Photo } from '../../content/site';
+import type { ContentRecord, EditableContent, HomeContent, PageContent, LinkItem } from '../../lib/cms/model';
+
+type FieldProps={label:string;value:string;onChange:(v:string)=>void;long?:boolean;placeholder?:string;type?:string};
+function Field({label,value,onChange,long,placeholder,type='text'}:FieldProps) {
+  return <label className="studio-field">{label}{long?<textarea rows={5} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder}/>:<input type={type} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder}/>}</label>;
+}
+function Section({title,children}:{title:string;children:ReactNode}) {return <section className="studio-panel"><h2>{title}</h2>{children}</section>;}
+function PhotoEditor({value,onChange,title}:{value:Photo|null;onChange:(p:Photo|null)=>void;title:string}) {
+  const [busy,setBusy]=useState(false),[error,setError]=useState('');
+  const update=(field:Partial<Photo>)=>value&&onChange({...value,...field});
+  return <div className="studio-photo"><h3>{title}</h3>
+    {value&&<div className="studio-photo-grid"><img src={value.src} alt={value.alt||'Image preview'}/><div>
+      <Field label="Alternative text" value={value.alt} onChange={alt=>update({alt})}/>
+      <Field label="Photographer credit / rights statement" value={value.credit??''} onChange={credit=>update({credit})}/>
+      <Field label="Source link (optional)" value={value.sourceUrl??''} onChange={sourceUrl=>update({sourceUrl})}/>
+      <Field label="Source label (optional)" value={value.sourceLabel??''} onChange={sourceLabel=>update({sourceLabel})}/>
+      <label className="studio-check"><input type="checkbox" checked={!value.reviewOnly} onChange={e=>update({reviewOnly:!e.target.checked})}/> I have approval to publish this image and its credit.</label>
+      <button type="button" className="studio-danger" onClick={()=>onChange(null)}>Remove photo</button>
+    </div></div>}
+    <label className="studio-field">{busy?'Uploading…':value?'Replace image (JPG, PNG or WebP, up to 4 MB)':'Upload image (JPG, PNG or WebP, up to 4 MB)'}<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={async e=>{
+      const file=e.target.files?.[0];if(!file)return;setError('');setBusy(true);
+      try{const form=new FormData();form.append('photo',file);const r=await fetch('/api/studio/upload',{method:'POST',body:form});const data=await r.json();if(!r.ok)throw new Error(data.error);onChange(data);}catch(e){setError(e instanceof Error?e.message:'Upload failed.');}finally{setBusy(false);}
+    }}/></label>{error&&<p role="alert" className="studio-error">{error}</p>}
+  </div>;
+}
+function LinksEditor({items,onChange,description=false}:{items:{label:string;url:string;description?:string}[];onChange:(items:{label:string;url:string;description?:string}[])=>void;description?:boolean}){
+  const edit=(i:number,next:Partial<{label:string;url:string;description:string}>)=>onChange(items.map((x,j)=>i===j?{...x,...next}:x));
+  return <>{items.map((item,i)=><div className="studio-repeat" key={i}>
+    <Field label="Link label" value={item.label} onChange={label=>edit(i,{label})}/>
+    <Field label="Destination URL or mailto: address" value={item.url} onChange={url=>edit(i,{url})} placeholder="https://…"/>
+    {description&&<Field label="Description" value={item.description??''} onChange={description=>edit(i,{description})}/>}
+    <button type="button" className="studio-danger" onClick={()=>onChange(items.filter((_,j)=>i!==j))}>Remove link</button>
+  </div>)}<button type="button" className="studio-secondary" onClick={()=>onChange([...items,{label:'',url:''}])}>+ Add link</button></>;
+}
+function BlockEditor({block,onChange}:{block:Block;onChange:(b:Block)=>void}){
+  switch(block.type){
+    case 'text':return <><Field label="Heading (optional)" value={block.heading??''} onChange={heading=>onChange({...block,heading})}/><Field label="Paragraphs (blank line separates paragraphs)" long value={block.paragraphs.join('\n\n')} onChange={value=>onChange({...block,paragraphs:value.split('\n\n')})}/></>;
+    case 'quote':return <><Field label="Verified quotation" long value={block.quote} onChange={quote=>onChange({...block,quote})}/><Field label="Attribution" value={block.attribution} onChange={attribution=>onChange({...block,attribution})}/><Field label="Source URL" value={block.url??''} onChange={url=>onChange({...block,url})}/></>;
+    case 'links':return <><Field label="Heading" value={block.heading??''} onChange={heading=>onChange({...block,heading})}/><LinksEditor items={block.items} description onChange={items=>onChange({...block,items})}/></>;
+    case 'photo':return <><PhotoEditor title="Photo" value={block.image.src?block.image:null} onChange={image=>onChange({...block,image:image??{src:'',alt:'',width:1,height:1,reviewOnly:true}})}/><Field label="Caption" value={block.caption??''} onChange={caption=>onChange({...block,caption})}/></>;
+    case 'gallery':return <>{block.images.map((p,i)=><PhotoEditor key={i} title={'Gallery image '+(i+1)} value={p} onChange={image=>onChange({...block,images:image?block.images.map((x,j)=>i===j?image:x):block.images.filter((_,j)=>j!==i)})}/>)}<PhotoEditor title="Add gallery image" value={null} onChange={image=>image&&onChange({...block,images:[...block.images,image]})}/></>;
+    case 'events':return <><Field label="Heading" value={block.heading??''} onChange={heading=>onChange({...block,heading})}/>{block.items.map((item,i)=><div className="studio-repeat" key={i}>
+      {(['title','date','dateLabel','endDate','venue','location','role','url'] as const).map(key=><Field key={key} label={{title:'Event title',date:'Date',dateLabel:'Display date',endDate:'End date (optional)',venue:'Venue',location:'Location',role:'Role',url:'Booking or information URL'}[key]} type={key==='date'||key==='endDate'?'date':'text'} value={item[key]??''} onChange={value=>onChange({...block,items:block.items.map((x,j)=>j===i?{...x,[key]:value}:x)})}/>)}
+      <button type="button" className="studio-danger" onClick={()=>onChange({...block,items:block.items.filter((_,j)=>i!==j)})}>Remove event</button>
+    </div>)}<button type="button" className="studio-secondary" onClick={()=>onChange({...block,items:[...block.items,{title:'',date:'',dateLabel:'',venue:'',location:''}]})}>+ Add engagement</button></>;
+  }
+}
+const newBlock=(type:Block['type']):Block=>{
+  switch(type){
+    case 'text':return {type,heading:'',paragraphs:['']};
+    case 'quote':return {type,quote:'',attribution:''};
+    case 'links':return {type,heading:'',items:[]};
+    case 'photo':return {type,image:{src:'',alt:'',width:1,height:1,reviewOnly:true}};
+    case 'gallery':return {type,images:[]};
+    case 'events':return {type,heading:'',items:[]};
+  }
+};
+const blockLabels:Record<Block['type'],string>={text:'Text',quote:'Review / quote',links:'Links / media',photo:'Photo',gallery:'Photo gallery',events:'Engagements'};
+function PageEditor({value,onChange}:{value:PageContent;onChange:(v:PageContent)=>void}){
+  const [type,setType]=useState<Block['type']>('text');
+  const setBlocks=(blocks:Block[])=>onChange({...value,blocks});
+  function move(i:number,d:number){const copy=[...value.blocks];[copy[i],copy[i+d]]=[copy[i+d],copy[i]];setBlocks(copy);}
+  return <>
+    <Section title="Page introduction"><Field label="Search description" value={value.description} onChange={description=>onChange({...value,description})}/><Field label="Introduction" long value={value.intro} onChange={intro=>onChange({...value,intro})}/><PhotoEditor title="Page header photo" value={value.image} onChange={image=>onChange({...value,image})}/></Section>
+    <Section title="Page content">{value.blocks.map((block,i)=><div className="studio-block" key={i}>
+      <div className="studio-block-head"><strong>{blockLabels[block.type]}</strong><div className="studio-actions"><button type="button" className="studio-secondary" disabled={!i} aria-label="Move block up" onClick={()=>move(i,-1)}>↑</button><button type="button" className="studio-secondary" disabled={i===value.blocks.length-1} aria-label="Move block down" onClick={()=>move(i,1)}>↓</button><button type="button" className="studio-danger" onClick={()=>setBlocks(value.blocks.filter((_,j)=>i!==j))}>Remove</button></div></div>
+      <BlockEditor block={block} onChange={b=>setBlocks(value.blocks.map((x,j)=>i===j?b:x))}/>
+    </div>)}
+    <div className="studio-actions"><label>Content type <select value={type} onChange={e=>setType(e.target.value as Block['type'])}>{Object.entries(blockLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><button type="button" className="studio-secondary" onClick={()=>setBlocks([...value.blocks,newBlock(type)])}>+ Add content</button></div></Section>
+  </>;
+}
+function HomeEditor({value,onChange}:{value:HomeContent;onChange:(v:HomeContent)=>void}){
+  return <>
+    <Section title="Homepage copy"><Field label="Search description" value={value.description} onChange={description=>onChange({...value,description})}/><Field label="Introduction" long value={value.homeIntro} onChange={homeIntro=>onChange({...value,homeIntro})}/></Section>
+    <Section title="Photography"><PhotoEditor title="Main portrait" value={value.hero} onChange={hero=>onChange({...value,hero})}/><PhotoEditor title="Social sharing image" value={value.socialImage} onChange={socialImage=>onChange({...value,socialImage})}/></Section>
+    <Section title="Contact actions"><p>Add professional email, WhatsApp and social destinations. These links appear on the home page, Contact page and footer. Only add contact details approved for public use.</p><LinksEditor items={value.contactLinks} onChange={items=>onChange({...value,contactLinks:items as LinkItem[]})}/></Section>
+    <Section title="Social profiles"><LinksEditor items={value.links} onChange={items=>onChange({...value,links:items as LinkItem[]})}/></Section>
+  </>;
+}
+export default function ContentEditor({records,labels}:{records:ContentRecord[];labels:Record<string,string>}){
+  const [all,setAll]=useState(records),[key,setKey]=useState('home'),[value,setValue]=useState<EditableContent>(structuredClone(records[0].draft)),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState(false);
+  const current=all.find(r=>r.key===key)!;
+  const dirty=JSON.stringify(value)!==JSON.stringify(current.draft);
+  function choose(k:string){if(k===key)return;if(dirty&&!window.confirm('Discard unsaved changes?'))return;setKey(k);setValue(structuredClone(all.find(r=>r.key===k)!.draft));setMessage('');}
+  async function save(action:'save'|'publish'|'unpublish'){
+    if(action==='publish'&&!window.confirm('Publish this content to the public site now?'))return;
+    if(action==='unpublish'&&!window.confirm('Remove this page’s published content? The navigation stays unchanged.'))return;
+    setBusy(true);setMessage('');setError(false);
+    try{
+      const r=await fetch('/api/studio/content',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,version:current.version,action,content:value})});
+      const data=await r.json();if(!r.ok)throw new Error(data.error);
+      setAll(all.map(x=>x.key===key?data:x));setValue(structuredClone(data.draft));setMessage(action==='publish'?'Published to public site.':action==='unpublish'?'Published content removed.':'Draft saved privately.');
+    }catch(e){setError(true);setMessage(e instanceof Error?e.message:'Save failed.');}finally{setBusy(false);}
+  }
+  return <div className="studio-editor"><aside className="studio-page-list" aria-label="Pages">
+    {all.map(r=><button type="button" key={r.key} className={r.key===key?'selected':''} disabled={busy} onClick={()=>choose(r.key)}>{labels[r.key]}<span>{r.publishedAt?'Published':r.published?'Initial content':'Draft only'}</span></button>)}
+  </aside><div className="studio-edit-body" key={key}>
+    <div className="studio-edit-title"><div><h1>{labels[key]}</h1><p>{dirty?'Unsaved changes':current.updatedAt?'Last saved '+new Date(current.updatedAt).toLocaleString('en-GB'):'Initial content'}{current.publishedAt?' · Published '+new Date(current.publishedAt).toLocaleDateString('en-GB'):''}</p></div></div>
+    {key==='home'?<HomeEditor value={value as HomeContent} onChange={setValue}/>:<PageEditor value={value as PageContent} onChange={setValue}/>}
+    <div className="studio-save"><div className="studio-actions"><button disabled={busy} className="studio-secondary" onClick={()=>save('save')}>Save draft</button><button disabled={busy} className="studio-primary" onClick={()=>save('publish')}>Publish</button>{key!=='home'&&current.published&&<button disabled={busy} className="studio-danger" onClick={()=>save('unpublish')}>Unpublish</button>}</div>
+      {message&&<p role={error?'alert':'status'} className={error?'studio-error':'studio-success'}>{message}</p>}</div>
+  </div></div>;
+}

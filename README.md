@@ -1,6 +1,6 @@
 # Lauren Bagge — artist website
 
-A lightweight, original artist website for AWS Amplify Hosting. Next.js 15 App Router, React, TypeScript and plain CSS. No database, CMS subscription, client-side application shell, third-party trackers, or placeholder biographies.
+A lightweight, original artist website for AWS Amplify Hosting. Next.js 15 App Router, React, TypeScript and plain CSS. An AWS-backed private owner studio manages content and first-party visitor analytics; no CMS subscription or third-party trackers.
 
 ## Run locally
 
@@ -13,13 +13,13 @@ npm run dev
 
 Open http://localhost:3000. For the production build, run `npm run typecheck && npm run build`, then `npm start`.
 
-## Editorial workflow (Codex as CMS)
+## Editorial workflow (owner studio + fixed code registry)
 
-- `config/site.json` is the artist and global settings source (name, photos, links, homepage composition, labels and metadata). `config/pages.json` is the page registry and editorial source (routes, navigation, metadata, blocks and publication flags). The TypeScript adapter only defines reusable data types.
+- `config/site.json` contains the fixed artist identity, homepage composition, labels and initial content seed. `config/pages.json` is the fixed public page registry (routes, navigation, titles) and initial content seed. Live editorial updates are stored in the owner studio. The TypeScript adapter only defines reusable data types.
 - `public/images/` is for approved photographs. Include original dimensions, descriptive alt text and photographer credit; use optimized originals. Never use an unapproved portrait.
 - `public/downloads/` is for approved downloadable biographies, headshots, repertoire or press packs.
 - Suggest new pages by adding a registry entry. Existing routes use a shared template with accessible text, quotes, schedules, media/download links and photo galleries. Add new block types only when needed. Home can get dedicated editorial sections once the content is confirmed.
-- Draft sections are visible in the review build, clearly labelled, and noindexed. In the launch build, unpublished sections disappear from navigation and return 404 directly. Review builds are public unless separately protected by Amplify access controls.
+- Draft sections are visible in the review build, clearly labelled, and noindexed. In the launch build, fixed navigation and page URLs remain, but unpublished pages contain no private draft content and are noindexed. Review builds are public unless separately protected by Amplify access controls.
 - Proposed pages: Biography, Schedule, Repertoire, Media, Photos, Press, Contact. These are suggestions, not a final navigation commitment.
 - Do not invent voice type, roles, affiliations, dates, reviews, recordings, representation, contact details, social profiles or image credits.
 
@@ -42,14 +42,14 @@ Prioritise the casting journey: a concise biography, current engagements, repert
 1. In Amplify, create an app and connect GitHub repository `debagged68/laurenbagge`, branch `main`.
 2. Confirm Next.js SSR/Hosting Compute, with a suitable service role and the Node.js 22 build runtime. Amplify reads `amplify.yml` from root; output is `.next` (not `out`).
 3. Deploy the review site. Keep `SITE_READY=false` (default); leave `SITE_URL` empty until a domain is confirmed. The site emits noindex and an empty sitemap during review.
-4. Once final domain and approved content are ready, configure `SITE_URL=https://your-domain` and `SITE_READY=true` in Amplify environment variables, publish only completed sections in `config/pages.json`, and redeploy. Environment values are copied into the build's production environment by amplify.yml. Use Amplify's branch access control if review material must be private.
+4. Once final domain and approved content are ready, configure `SITE_URL=https://your-domain` and `SITE_READY=true` in Amplify environment variables, publish only completed sections in the owner studio, and redeploy. Environment values are copied into the build's production environment by amplify.yml. Use Amplify's branch access control if review material must be private.
 5. Verify the final canonical domain, HTTPS, page metadata, sitemap, structured data, crawler accessibility, real image quality and accessibility. Run Lighthouse on the live site on mobile and desktop; performance and rankings depend on actual content and hosting.
 
 No AWS credentials are needed in the repository. Never commit secrets.
 
 ## Working with Codex
 
-Ask Codex to add/edit a page, supply real text and assets, and specify whether to publish it. Changes become Git commits; Amplify can auto-deploy from the connected branch. Review a preview branch before publishing substantial changes.
+Use the owner studio to edit and publish the content of existing pages immediately. Ask Codex for changes to the fixed page registry, layouts or design options; those changes become Git commits. Amplify can auto-deploy from the connected branch. Review a preview branch before publishing substantial changes.
 
 ## Design review
 
@@ -78,3 +78,43 @@ Our goal is an exceptional, art-directed opera artist's site, not a generic perf
 
 ### Photography source and review
 The current preview uses three unaltered, compressed public Instagram photographs from Lauren's account (the headshot dated 24 August 2025 and stage images dated 2 August and 23 April 2026). Each asset has an individual post source in the content configuration. Captions/full-size files were behind sign-in, so photography rights and credits are not yet verified. These are review-only: the renderer suppresses them on the launch build until approved original files and appropriate photographer credits replace them, or their review-only flag is removed after explicit approval. The source files are present in the Git repository for design review; do not assume noindex or the review-only flag makes repository files private. No invented likeness or performance images have been used.
+
+## Owner content manager and traffic analytics
+
+The fixed public route registry, page titles, navigation, and layout are maintained in `config/pages.json`, `config/site.json` and `config/designs.json`. All editable artist descriptions, page paragraphs, engagements, reviews, links and photo metadata are now managed in the owner studio. The JSON content is initial seed/fallback only. Once saved in the shared database, draft and published copies are versioned separately; editing or saving a draft does not change published content. Pages, including empty pages, retain their fixed URL and navigation; unpublished inner pages are noindexed and show no draft content on the live build. The owner route never appears in public navigation.
+
+### AWS setup (one time)
+
+This is deliberately a separate database and private image bucket, not the TrumpThatQuote production data. Both branches share these resources. Deploy the provided `infrastructure/owner-studio.yml` CloudFormation stack in your chosen AWS region. It creates a retained, encrypted on-demand DynamoDB table with TTL and point-in-time recovery, private encrypted S3 photo bucket, and separate Amplify SSR compute roles (public read/analytics, owner editing/analytics/auth). AWS resources may incur charges; configure a budget and retention review. Do not reuse the game table or game owner credentials.
+
+1. Create a strong, unique owner password. In a local shell with AWS CLI already authenticated, use:
+   ```bash
+   read -rs -p "Owner password (16+ characters): " OWNER_PASSWORD; echo
+   printf '%s' "$OWNER_PASSWORD" | node scripts/create-owner-secret.mjs | aws secretsmanager create-secret --name laurenbagge-owner --secret-string file:///dev/stdin --region eu-west-2
+   unset OWNER_PASSWORD
+   ```
+   Use the returned secret ARN as the CloudFormation `OwnerSecretArn` parameter. Alternatively run the helper locally and save its JSON in Secrets Manager through AWS Console. Never put the password, session secret or AWS access keys in GitHub, Amplify build variables, or browser code. Secret rotation requires a new hash/session secret; existing sessions revalidate against the latest secret within one minute.
+2. Create the CloudFormation stack, acknowledge IAM resource creation, and note the four outputs. Attach the public compute role to the production `main` branch in Amplify Hosting; attach the owner compute role to the `content-manager` branch. Use the branch-level SSR compute role setting, not just the build/service role. The roles intentionally do not grant public writes to content or reads of the owner secret.
+3. In Amplify, connect/deploy `content-manager` as a second branch of the same app. Set these branch environment overrides:
+
+   | Variable | main | content-manager |
+   |---|---|---|
+   | CMS_TABLE | stack table output | same |
+   | CMS_BUCKET | stack bucket output | same |
+   | CMS_AWS_REGION | stack region | same |
+   | CMS_OWNER_ENABLED | false | true |
+   | CMS_OWNER_SECRET_ARN | leave empty | secret ARN |
+   | CMS_ANALYTICS_ENABLED | true | false |
+   | CMS_PUBLIC_URL | optional | HTTPS public domain |
+   | SITE_READY | existing launch decision | false |
+   | SITE_URL | canonical public domain | optional |
+
+   The build spec passes only named resource identifiers and flags to Next.js. The compute role supplies temporary AWS credentials at runtime. No secrets are written into deployment artifacts. The owner branch redirects its public page routes to `/content-manager`; the public branch returns 404 for that route and denies owner API access. The owner site uses an eight-hour signed, secure, HttpOnly, SameSite cookie, server-side checks on every owner request, and a shared login-attempt threshold. You may additionally enable Amplify branch access control; it does not replace application authentication.
+4. Redeploy both branches. Open the owner branch URL, enter the owner password and check Overview and Edit content. Save a draft and verify it does not change the public site; publish it and reload the public page. Upload and approve a photograph with its actual credit, test that a draft-only upload cannot be read on the public branch. Verify the title/navigation are consistent across the four styles.
+5. On the public branch, open a URL with `?utm_source=instagram&utm_campaign=launch`, navigate to Contact, and click an approved contact link. Verify the owner dashboard records the source, pages, and click channel. Do not fabricate WhatsApp or email details: the owner supplies only approved professional destinations. Use `https://wa.me/<international-number-without-plus>`, `mailto:name@example.com`, or real HTTPS social-profile URLs. If no contact destinations are configured, they are not rendered. Roll the content-manager branch forward with main after future changes.
+
+### Attribution and interpretation
+
+The tracker is first-party with no analytics cookies or persistent browser identifiers. One randomly identified in-memory browser document is one observed visit; client navigations retain its source. Reloads/new tabs can be counted separately, and tracking is best effort for visitors with JavaScript enabled; Do Not Track/Global Privacy Control and common bot user agents are excluded. Direct/unknown is used where referrers or campaign tags are absent. Only a validated domain/tag is stored, not full URLs, IP addresses or form contents. Use campaign URLs in social bios/posts, press coverage and outreach to distinguish them (for example `?utm_source=instagram&utm_campaign=recital`). The dashboard shows site visits, page views, Contact page counts, email/WhatsApp/social clicks, rates, source, campaign, landing pages and pages by source over 7, 30 or 90 days. Clicks indicate intent, not actual messages or bookings. Events are deduplicated by random event ID, expire after 90 days (DynamoDB TTL deletion is asynchronous), and analytics is disabled on the owner branch. Use Amplify/WAF rate rules if public event abuse or bot traffic becomes significant. Review the privacy/analytics notice and hosting log retention before launch. The aggregation uses UTC days and counts visits observed during the selected calendar-day window.
+
+When AWS settings are absent, the existing review site continues with seed JSON and analytics disabled; a missing configured backend is an error, not a fabricated zero count. No actual cloud resources have been created by the code itself.

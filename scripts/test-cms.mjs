@@ -1,0 +1,45 @@
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createRequire } from 'node:module';
+import { spawnSync } from 'node:child_process';
+const dir=mkdtempSync(join(tmpdir(),'lauren-cms-'));
+after(()=>rmSync(dir,{recursive:true,force:true}));
+const result=spawnSync(process.execPath,['node_modules/typescript/bin/tsc','--module','commonjs','--moduleResolution','node','--resolveJsonModule','--esModuleInterop','--skipLibCheck','--target','es2020','--outDir',dir,'lib/cms/model.ts','lib/cms/traffic-model.ts'],{encoding:'utf8'});
+assert.equal(result.status,0,result.stdout+result.stderr);
+const require=createRequire(import.meta.url);
+const model=require(join(dir,'lib/cms/model.js'));
+const traffic=require(join(dir,'lib/cms/traffic-model.js'));
+test('fixed registry is not editable, initial photography stays draft',()=>{
+  const h=model.seedRecord('home');
+  assert.equal(h.version,0); assert.equal(h.published.hero,null);
+  assert.equal(model.canPublish(h.draft),false);
+  assert.throws(()=>model.validateContent('page-not-in-registry',{}));
+  const validated=model.validateContent('biography',{...model.seedPage('biography'),title:'Changed',slug:'new',navigation:false});
+  assert.ok(!('title' in validated));assert.ok(!('slug' in validated));assert.ok(!('navigation' in validated));
+});
+test('owner content validation prevents unsafe link schemes and unapproved media',()=>{
+  const home={...model.seedHome,hero:null,socialImage:null,contactLinks:[{label:'Email',url:'mailto:artist@example.com'},{label:'WhatsApp',url:'https://wa.me/441234567890'}]};
+  assert.equal(model.validateContent('home',home).contactLinks.length,2);
+  assert.throws(()=>model.validateContent('home',{...home,contactLinks:[{label:'Unsafe',url:'javascript:alert(1)'}]}));
+  assert.throws(()=>model.validateContent('home',{...home,hero:{src:'/api/media/not-a-photo',alt:'Portrait',width:100,height:100,credit:'Approved'}}));
+  assert.throws(()=>model.validateContent('home',{...home,hero:{src:'/images/portrait.jpg',alt:'Portrait',width:100,height:100,reviewOnly:false}}));
+  assert.equal(model.canPublish({...home,hero:{...model.seedHome.hero,reviewOnly:true}}),false);
+});
+test('referral attribution prioritises valid tags and strips full referrer paths',()=>{
+  assert.deepEqual(traffic.sourceFor('https://www.google.com/search?q=private','https://lauren.example','instagram','recital'),{source:'instagram',campaign:'recital'});
+  assert.deepEqual(traffic.sourceFor('https://www.google.com/search?q=private','https://lauren.example',null,null),{source:'google.com',campaign:''});
+  assert.equal(traffic.sourceFor('https://lauren.example/biography','https://lauren.example',null,null).source,'direct-unknown');
+  assert.equal(traffic.channelFor('https://wa.me/441234567890'),'whatsapp');assert.equal(traffic.channelFor('mailto:artist@example.com'),'email');assert.equal(traffic.channelFor('https://www.instagram.com/artist/'),'social');assert.equal(traffic.channelFor('https://instagram.com.evil.example/'),null);
+});
+test('funnel deduplicates events, distinguishes views from visits and attributes pages by source',()=>{
+  const id1='11111111-1111-1111-1111-111111111111',id2='22222222-2222-2222-2222-222222222222';
+  const e=(id,visit,kind,path,source,at)=>({id,visit,kind,path,source,campaign:'',at});
+  const rows=[e('a',id1,'page','/','instagram','2026-01-01T00:00:00Z'),e('b',id1,'page','/contact','instagram','2026-01-01T00:00:01Z'),e('c',id1,'email','/contact','instagram','2026-01-01T00:00:02Z'),e('d',id1,'whatsapp','/contact','instagram','2026-01-01T00:00:03Z'),e('e',id2,'page','/biography','google.com','2026-01-01T00:00:04Z')];
+  const stats=traffic.summarize([...rows,rows[0]]);
+  assert.equal(stats.visits,2);assert.equal(stats.views,3);assert.equal(stats.contactVisits,1);assert.equal(stats.convertedVisits,1);assert.equal(stats.conversionRate,.5);
+  assert.deepEqual(stats.channels,{email:1,whatsapp:1,social:0});assert.equal(stats.breakdown.find(x=>x.label==='instagram').rate,1);assert.equal(stats.pagesBySource.find(x=>x.source==='instagram').pages.length,2);
+  assert.equal(traffic.validateTraffic({id:id1,visit:id2,kind:'page',path:'/content-manager',source:'direct'},['/']),null);
+});
