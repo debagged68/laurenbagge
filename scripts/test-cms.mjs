@@ -46,3 +46,20 @@ test('funnel deduplicates events, distinguishes views from visits and attributes
 
 const enquiry=require(join(dir,"lib/cms/enquiry-model.js"));
 test("enquiry form validates and rejects bot trap",()=>{const ok={name:"Visitor",email:"visitor@example.com",subject:"Booking",message:"Hello"};assert.deepEqual(enquiry.validateEnquiry(ok),ok);assert.equal(enquiry.validateEnquiry({...ok,email:"bad"}),null);assert.equal(enquiry.validateEnquiry({...ok,website:"bot"}),null);});
+
+test('homepage text publishing preserves approved images and never exposes new draft photos',()=>{
+  const initial=model.seedRecord('home');
+  const edited={...initial.draft,homeIntro:'Updated introduction'};
+  const result=model.publishHome(edited,initial.published);
+  assert.equal(result.published.homeIntro,'Updated introduction');
+  assert.equal(result.published.hero,null);
+  assert.equal(result.previewSeedHero,true);
+  const approved={...initial.draft.hero,reviewOnly:false,credit:'Photographer'};
+  const old={...initial.published,hero:approved};
+  const newPhoto={...initial.draft.hero,src:'/api/media/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.webp'};
+  const deferred=model.publishHome({...edited,hero:newPhoto},old);
+  assert.deepEqual(deferred.published.hero,approved);
+  assert.equal(deferred.previewSeedHero,false);
+  assert.equal(model.publishHome({...edited,hero:null},old).published.hero,null);
+  assert.equal(model.publishHome({...edited,hero:approved},old).published.hero,approved);
+});

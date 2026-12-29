@@ -7,7 +7,7 @@ export type HomeContent = {
 };
 export type PageContent = { description: string; intro: string; image: Photo | null; blocks: Block[] };
 export type EditableContent = HomeContent | PageContent;
-export type ContentRecord = { key: string; version: number; draft: EditableContent; published: EditableContent | null; updatedAt?: string; publishedAt?: string };
+export type ContentRecord = { key: string; version: number; draft: EditableContent; published: EditableContent | null; updatedAt?: string; publishedAt?: string; previewSeedHero?: boolean };
 export const contentKeys = ['home', ...pages.map(p => p.slug)];
 export const isContentKey = (key: string) => contentKeys.includes(key);
 export const seedHome: HomeContent = {
@@ -102,3 +102,15 @@ export function contentPhotos(c: EditableContent): Photo[] {
   return [...(c.image ? [c.image] : []), ...c.blocks.flatMap(b => b.type === 'photo' ? [b.image] : b.type === 'gallery' ? b.images : [])];
 }
 export const canPublish = (c: EditableContent) => !contentPhotos(c).some(p => p.reviewOnly);
+
+// Home copy can be published without promoting unapproved photographs.
+export function publishHome(draft: HomeContent, previous: HomeContent | null) {
+  const retainApproved = (photo: Photo | null, old?: Photo | null) =>
+    photo?.reviewOnly ? (old && !old.reviewOnly ? old : null) : photo;
+  const hero = retainApproved(draft.hero, previous?.hero);
+  const socialImage = retainApproved(draft.socialImage, previous?.socialImage);
+  return {
+    published: { ...draft, hero, socialImage },
+    previewSeedHero: !hero && !!draft.hero?.reviewOnly && draft.hero.src === seedHome.hero?.src
+  };
+}

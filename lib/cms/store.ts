@@ -1,7 +1,7 @@
 import 'server-only';
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { DynamoDBDocumentClient, GetCommand, PutCommand, QueryCommand, UpdateCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
-import { contentKeys, seedRecord, type ContentRecord, type EditableContent } from './model';
+import { contentKeys, seedRecord, publishHome, type HomeContent, type ContentRecord, type EditableContent } from './model';
 
 export const tableName = process.env.CMS_TABLE?.trim();
 export const region = process.env.CMS_AWS_REGION || 'eu-west-2';
@@ -39,7 +39,7 @@ export async function saveContent(key: string, draft: EditableContent, version: 
   const now = new Date().toISOString();
   const next: ContentRecord = {
     ...current, draft, version: version + 1, updatedAt: now,
-    ...(action === 'publish' ? { published: draft, publishedAt: now } : action === 'unpublish' ? { published: null, publishedAt: undefined } : {})
+    ...(action === 'publish' ? { ...(key === 'home' ? publishHome(draft as HomeContent, current.published as HomeContent | null) : { published: draft }), publishedAt: now } : action === 'unpublish' ? { published: null, publishedAt: undefined } : {})
   };
   try {
     const edit = { TableName: table, Item: { pk: 'CONTENT', sk: key, version: next.version, record: next },
@@ -50,7 +50,7 @@ export async function saveContent(key: string, draft: EditableContent, version: 
     else await db.send(new TransactWriteCommand({ TransactItems: [
       { Put: edit },
       { Put: { TableName: table, Item: { pk: 'PUBLIC', sk: key,
-        record: { key, version: next.version, published: next.published, publishedAt: next.publishedAt } } } }
+        record: { key, version: next.version, published: next.published, publishedAt: next.publishedAt, previewSeedHero: next.previewSeedHero } } } }
     ] }));
     return next;
   } catch (error) { if (['ConditionalCheckFailedException','TransactionCanceledException'].includes((error as Error).name)) return null; throw error; }

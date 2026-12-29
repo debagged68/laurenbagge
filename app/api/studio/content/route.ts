@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     if (typeof key !== 'string' || !isContentKey(key) || !Number.isSafeInteger(version) || version < 0 || !['save','publish','unpublish'].includes(action)) throw new Error('Invalid edit.');
     if (key === 'home' && action === 'unpublish') throw new Error('The home page cannot be unpublished.');
     const draft = validateContent(key, content);
-    if (action === 'publish' && !canPublish(draft)) throw new Error('Approve or remove all review-only photos before publishing.');
+    if (action === 'publish' && key !== 'home' && !canPublish(draft)) throw new Error('Approve or remove all review-only photos before publishing.');
     const result = await saveContent(key, draft, version, action);
     if (!result) return NextResponse.json({ error: 'Another edit was saved. Reload before continuing.' }, { status: 409 });
     return NextResponse.json(result);

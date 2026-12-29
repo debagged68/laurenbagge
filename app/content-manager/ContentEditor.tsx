@@ -1,7 +1,7 @@
 'use client';
 import { useState, type ReactNode } from 'react';
 import type { Block, Photo } from '../../content/site';
-import type { ContentRecord, EditableContent, HomeContent, PageContent, LinkItem } from '../../lib/cms/model';
+import { canPublish, type ContentRecord, type EditableContent, type HomeContent, type PageContent, type LinkItem } from '../../lib/cms/model';
 
 type FieldProps={label:string;value:string;onChange:(v:string)=>void;long?:boolean;placeholder?:string;type?:string};
 function Field({label,value,onChange,long,placeholder,type='text'}:FieldProps) {
@@ -92,13 +92,14 @@ export default function ContentEditor({records,labels}:{records:ContentRecord[];
     try{
       const r=await fetch('/api/studio/content',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,version:current.version,action,content:value})});
       const data=await r.json();if(!r.ok)throw new Error(data.error);
-      setAll(all.map(x=>x.key===key?data:x));setValue(structuredClone(data.draft));setMessage(action==='publish'?'Published to public site.':action==='unpublish'?'Published content removed.':'Draft saved privately.');
+      setAll(all.map(x=>x.key===key?data:x));setValue(structuredClone(data.draft));setMessage(action==='publish'?(key==='home'&&!canPublish(data.draft)?'Homepage text published. Unapproved photos remain in draft; existing approved photos are unchanged.':'Published to public site.'):action==='unpublish'?'Published content removed.':'Draft saved privately.');
     }catch(e){setError(true);setMessage(e instanceof Error?e.message:'Save failed.');}finally{setBusy(false);}
   }
   return <div className="studio-editor"><aside className="studio-page-list" aria-label="Pages">
-    {all.map(r=><button type="button" key={r.key} className={r.key===key?'selected':''} disabled={busy} onClick={()=>choose(r.key)}>{labels[r.key]}<span>{r.publishedAt?'Published':r.published?'Initial content':'Draft only'}</span></button>)}
+    {all.map(r=><button type="button" key={r.key} className={r.key===key?'selected':''} disabled={busy} onClick={()=>choose(r.key)}>{labels[r.key]}<span>{r.publishedAt?(r.updatedAt!==r.publishedAt?'Draft changes':'Published'):r.updatedAt?'Draft changes':r.published?'Initial content':'Draft only'}</span></button>)}
   </aside><div className="studio-edit-body" key={key}>
     <div className="studio-edit-title"><div><h1>{labels[key]}</h1><p>{dirty?'Unsaved changes':current.updatedAt?'Last saved '+new Date(current.updatedAt).toLocaleString('en-GB'):'Initial content'}{current.publishedAt?' · Published '+new Date(current.publishedAt).toLocaleDateString('en-GB'):''}</p></div></div>
+    {key==='home'&&<p className="studio-note">Publish updates the homepage text and approved photos. Unapproved photos stay in draft. Save draft does not change the public site.</p>}
     {key==='home'?<HomeEditor value={value as HomeContent} onChange={setValue}/>:<PageEditor value={value as PageContent} onChange={setValue}/>}
     <div className="studio-save"><div className="studio-actions"><button disabled={busy} className="studio-secondary" onClick={()=>save('save')}>Save draft</button><button disabled={busy} className="studio-primary" onClick={()=>save('publish')}>Publish</button>{key!=='home'&&current.published&&<button disabled={busy} className="studio-danger" onClick={()=>save('unpublish')}>Unpublish</button>}</div>
       {message&&<p role={error?'alert':'status'} className={error?'studio-error':'studio-success'}>{message}</p>}</div>

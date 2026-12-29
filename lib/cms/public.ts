@@ -12,7 +12,7 @@ export const publicContent = cache(async () => {
   const home = (h.version === 0 && !siteReady ? h.draft : h.published) as HomeContent | null;
   const homeData = home ?? { ...seedHome, homeIntro: '', hero: null, socialImage: null, contactLinks: [], links: [] };
   return {
-    artist: { ...artist, ...homeData, contactEmail: homeData.contactEmail ?? seedHome.contactEmail },
+    artist: { ...artist, ...homeData, hero: !siteReady && h.previewSeedHero && !homeData.hero ? seedHome.hero : homeData.hero, contactEmail: homeData.contactEmail ?? seedHome.contactEmail },
     pages: pages.map(p => {
       const r = all.find(r => r.key === p.slug)!;
       const c = (r.version === 0 && !siteReady ? r.draft : r.published) as PageContent | null;
