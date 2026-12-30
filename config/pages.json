@@ -3,6 +3,7 @@
     "slug": "biography",
     "label": "Bio",
     "title": "Biography",
+    "layout": "biography",
     "description": "Biography of Lauren Bagge.",
     "published": false,
     "navigation": true,

@@ -17,8 +17,8 @@ export type GalleryBlock = { type: 'gallery'; images: Photo[] };
 export type Block = TextBlock | PhotoBlock | LinkBlock | EventBlock | QuoteBlock | GalleryBlock;
 export type Page = {
   slug: string; label: string; title: string; description: string;
-  published: boolean; navigation?: boolean; intro?: string; image?: Photo; blocks: Block[];
-  sections?: PageSection[]; contentSections?: ContentSection[]; showHeaderPhoto?: boolean; hideMediaBlocks?: boolean; layout?: "diary" | "mediaCarousel";
+  published: boolean; navigation?: boolean; subtitle?: string; intro?: string; image?: Photo; blocks: Block[];
+  sections?: PageSection[]; contentSections?: ContentSection[]; showHeaderPhoto?: boolean; hideMediaBlocks?: boolean; layout?: "diary" | "mediaCarousel" | "biography";
 };
 
 export type PageSection = 'heading' | 'content';

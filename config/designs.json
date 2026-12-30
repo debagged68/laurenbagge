@@ -1436,6 +1436,65 @@
         "declarations": {
           "grid-template-columns": "minmax(0,1fr)"
         }
+      },
+      {
+        "selector": ".editorial-copy",
+        "declarations": {
+          "white-space": "pre-wrap",
+          "overflow-wrap": "anywhere"
+        }
+      },
+      {
+        "selector": "article.biography-page-layout",
+        "declarations": {
+          "display": "grid",
+          "grid-template-columns": "minmax(0,1fr)",
+          "align-items": "start",
+          "gap": "clamp(1.5rem,4vw,4rem)"
+        }
+      },
+      {
+        "selector": "article.biography-page-layout.biography-page-with-photo",
+        "declarations": {
+          "grid-template-columns": "minmax(0,1.3fr) minmax(0,1fr)"
+        }
+      },
+      {
+        "selector": ".biography-page-copy",
+        "declarations": {
+          "min-width": "0"
+        }
+      },
+      {
+        "selector": ".biography-page-photo",
+        "declarations": {
+          "min-width": "0",
+          "align-self": "start"
+        }
+      },
+      {
+        "selector": ".biography-page-photo .picture img",
+        "declarations": {
+          "width": "100%",
+          "height": "auto",
+          "object-fit": "contain"
+        }
+      },
+      {
+        "selector": ".page-subtitle",
+        "declarations": {
+          "margin": "0 0 1.25rem",
+          "font-size": "clamp(1.6rem,3vw,2.6rem)",
+          "line-height": "1.15",
+          "color": "var(--accent)"
+        }
+      },
+      {
+        "selector": "article.biography-page-layout.biography-page-with-photo",
+        "declarations": {
+          "grid-template-columns": "minmax(0,1fr)"
+        },
+        "media": "(max-width: 760px)"
       }
     ]
   },

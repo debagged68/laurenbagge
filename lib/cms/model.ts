@@ -5,7 +5,7 @@ export type HomeContent = {
   description: string; homeIntro: string; hero: Photo | null; socialImage: Photo | null; biographyPhoto?: Photo | null;
   links: LinkItem[]; contactLinks: LinkItem[]; contactEmail: string;
 };
-export type PageContent = { description: string; intro: string; image: Photo | null; blocks: Block[] };
+export type PageContent = { description: string; subtitle?: string; intro: string; image: Photo | null; blocks: Block[] };
 export type EditableContent = HomeContent | PageContent;
 export type ContentRecord = { key: string; version: number; draft: EditableContent; published: EditableContent | null; updatedAt?: string; publishedAt?: string; previewSeedHero?: boolean };
 export const contentKeys = ['home', ...pages.map(p => p.slug)];
@@ -16,7 +16,7 @@ export const seedHome: HomeContent = {
 export const seedPage = (key: string): PageContent => {
   const p = pages.find(p => p.slug === key);
   if (!p) throw new Error('Unknown page');
-  return { description: p.description, intro: p.intro ?? '', image: p.image ?? null, blocks: p.blocks };
+  return { description: p.description, subtitle: p.subtitle, intro: p.intro ?? '', image: p.image ?? null, blocks: p.blocks };
 };
 export function seedRecord(key: string): ContentRecord {
   const draft = key === 'home' ? seedHome : seedPage(key);
@@ -34,6 +34,10 @@ const obj = (v: unknown): Record<string, unknown> => {
 const string = (v: unknown, max = 2000): string => {
   if (typeof v !== 'string' || v.length > max) throw new Error('Invalid or excessively long text.');
   return v.trim();
+};
+const multiline = (v: unknown, max: number): string => {
+  if (typeof v !== 'string' || v.length > max) throw new Error('Invalid or excessively long text.');
+  return v.replace(/\r\n?/g, '\n');
 };
 const opt = (v: unknown, max = 2000) => v === undefined || v === null || v === '' ? undefined : string(v, max);
 const list = <T>(v: unknown, max: number, parse: (v: unknown) => T): T[] => {
@@ -77,7 +81,7 @@ export function mediaPhotos(c: { image?: Photo | null; blocks: Block[] }): Photo
 function block(v: unknown): Block {
   const a = obj(v);
   switch (a.type) {
-    case 'text': return { type: 'text', heading: opt(a.heading, 150), paragraphs: list(a.paragraphs, 30, p => string(p, 12000)) };
+    case 'text': return { type: 'text', heading: opt(a.heading, 150), paragraphs: list(a.paragraphs, 30, p => multiline(p, 12000)) };
     case 'photo': return { type: 'photo', image: photo(a.image), caption: opt(a.caption, 1000) };
     case 'gallery': return { type: 'gallery', images: list(a.images, 30, photo) };
     case 'quote': return { type: 'quote', quote: string(a.quote, 3000), attribution: string(a.attribution, 300), url: a.url ? safeLink(a.url) : undefined };
@@ -101,7 +105,7 @@ export function validateContent(key: string, value: unknown): EditableContent {
     biographyPhoto: a.biographyPhoto === undefined ? undefined : a.biographyPhoto === null ? null : photo(a.biographyPhoto),
     links: links(a.links), contactLinks: links(a.contactLinks, true), contactEmail: a.contactEmail === undefined ? seedHome.contactEmail : validateEmail(a.contactEmail)
   } : {
-    description: string(a.description, 500), intro: string(a.intro, 12000),
+    description: string(a.description, 500), subtitle: opt(a.subtitle, 150), intro: multiline(a.intro, 12000),
     image: a.image ? photo(a.image) : null, blocks: list(a.blocks, 40, block)
   };
   if (pages.find(p=>p.slug===key)?.layout === 'mediaCarousel' && !('hero' in result) && contentPhotos(result).length > MEDIA_LIMIT) throw new Error('Media can contain a maximum of 30 photographs.');

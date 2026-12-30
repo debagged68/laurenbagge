@@ -10,12 +10,13 @@ import { Diary, diaryItems, upcoming } from './Diary';
 export function PageSections({ page }: { page: Page }) {
   const sections = page.sections ?? siteConfig.pageDefaults.sections;
   const contentSections = page.contentSections ?? siteConfig.pageDefaults.contentSections;
-  return <article className={'shell inner-page page-'+page.slug}>
-    <h1 className="visually-hidden">{page.title}</h1>
-    {sections.map(section => {
-      if (section === 'heading' && (page.intro || (page.layout!=='mediaCarousel' && page.showHeaderPhoto!==false && visiblePhoto(page.image)))) return <header key={section} className="page-heading" data-page-section={section}>
-        {page.intro && <p className="intro">{page.intro}</p>}
-        {page.layout !== 'mediaCarousel' && page.showHeaderPhoto !== false && page.image && <Picture image={page.image} priority sizes={siteConfig.imageSizes.pageHeading} />}
+  const biography = page.layout === 'biography';
+  const portrait = biography ? visiblePhoto(page.image) : undefined;
+  const renderedSections = sections.map(section => {
+      if (section === 'heading' && (page.subtitle || page.intro || (page.layout!=='mediaCarousel' && page.showHeaderPhoto!==false && visiblePhoto(page.image)))) return <header key={section} className="page-heading" data-page-section={section}>
+        {page.subtitle && <h2 className="page-subtitle">{page.subtitle}</h2>}
+        {page.intro && <p className="intro editorial-copy">{page.intro}</p>}
+        {!biography && page.layout !== 'mediaCarousel' && page.showHeaderPhoto !== false && page.image && <Picture image={page.image} priority sizes={siteConfig.imageSizes.pageHeading} />}
       </header>;
       if (section === 'content') return <div key={section} className="page-content" data-page-section={section}>
         {contentSections.map(content => {
@@ -33,6 +34,9 @@ export function PageSections({ page }: { page: Page }) {
         })}
       </div>;
       return null;
-    })}
+    });
+  return <article className={'shell inner-page page-'+page.slug+(biography?' biography-page-layout':'')+(portrait?' biography-page-with-photo':'')}>
+    <h1 className="visually-hidden">{page.title}</h1>
+    {biography?<><div className="biography-page-copy">{renderedSections}</div>{portrait&&<aside className="biography-page-photo" aria-label="Biography photograph"><Picture image={portrait} priority sizes="(max-width: 760px) 100vw, 40vw"/></aside>}</>:renderedSections}
   </article>;
 }

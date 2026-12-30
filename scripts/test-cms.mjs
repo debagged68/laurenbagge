@@ -123,3 +123,16 @@ test('home biography photo can be selected, removed or left on automatic without
   assert.equal(model.publishHome({...draft,biographyPhoto:null},approved).published.biographyPhoto,null);
   assert.equal(model.publishHome({...draft,biographyPhoto:undefined},approved).published.biographyPhoto,undefined);
 });
+
+test('biography preserves entered paragraph spacing, subheading and approved side photograph',()=>{
+  const intro='First paragraph.\n\nSecond paragraph.\n\n\n  Indented line.\nLast line.';
+  const paragraphs=['First line\nSecond line','\n  Next paragraph  ',''];
+  const photo={src:'/api/media/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.webp',alt:'Biography photograph',width:640,height:480,credit:'Photographer',reviewOnly:false};
+  const result=model.validateContent('biography',{...model.seedPage('biography'),subtitle:'About Lauren',intro,image:photo,blocks:[{type:'text',paragraphs}]});
+  assert.equal(result.subtitle,'About Lauren');
+  assert.equal(result.intro,intro);
+  assert.deepEqual(result.blocks[0].paragraphs,paragraphs);
+  assert.equal(model.contentPhotos(result)[0].src,photo.src);
+  assert.equal(model.canPublish(result),true);
+  assert.equal(model.validateContent('biography',model.seedPage('biography')).subtitle,undefined);
+});

@@ -6,7 +6,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
   return <div className="blocks">{blocks.map((block, i) => {
     switch (block.type) {
       case 'text':
-        return <section className="prose" key={i}>{block.heading && <h2>{block.heading}</h2>}{block.paragraphs.map((p, j) => <p key={j}>{p}</p>)}</section>;
+        return <section className="prose" key={i}>{block.heading && <h2>{block.heading}</h2>}<p className="editorial-copy">{block.paragraphs.join('\n\n')}</p></section>;
       case 'photo':
         return <section key={i}><Picture image={block.image} sizes={siteConfig.imageSizes.photo} />{block.caption && <p className="muted">{block.caption}</p>}</section>;
       case 'links':

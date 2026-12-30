@@ -128,11 +128,11 @@ const newBlock=(type:Block['type']):Block=>{
   }
 };
 const blockLabels:Record<Block['type'],string>={text:'Text',quote:'Review / quote',links:'Links / media',photo:'Photo',gallery:'Photo gallery',events:'Engagements'};
-function PageEditor({value,onChange,pageKey}:{value:PageContent;onChange:(v:PageContent)=>void;pageKey:string}){
+function PageEditor({value,onChange,pageKey,availablePhotos}:{value:PageContent;onChange:(v:PageContent)=>void;pageKey:string;availablePhotos:Photo[]}){
   const [type,setType]=useState<Block['type']>('text');
   const setBlocks=(blocks:Block[])=>onChange({...value,blocks});
   const layout=pages.find(p=>p.slug===pageKey)?.layout;
-  const media=layout==='mediaCarousel', schedule=layout==='diary';
+  const media=layout==='mediaCarousel', schedule=layout==='diary', biography=layout==='biography';
   const photos=media?mediaPhotos(value):[];
   const setPhotos=(images:Photo[])=>onChange({...value,image:null,blocks:[...value.blocks.filter(b=>b.type!=='photo'&&b.type!=='gallery'),...(images.length?[{type:'gallery' as const,images}]:[])]});
   const otherBlocks=value.blocks.map((block,i)=>({block,i})).filter(({block})=>!(media&&(block.type==='photo'||block.type==='gallery'))&&!(schedule&&block.type==='events'));
@@ -141,7 +141,8 @@ function PageEditor({value,onChange,pageKey}:{value:PageContent;onChange:(v:Page
 
   function move(i:number,d:number){const copy=[...value.blocks];[copy[i],copy[i+d]]=[copy[i+d],copy[i]];setBlocks(copy);}
   return <>
-    <Section title="Page introduction"><Field label="Search description" value={value.description} onChange={description=>onChange({...value,description})}/><Field label="Introduction" long value={value.intro} onChange={intro=>onChange({...value,intro})}/>{!media&&<PhotoEditor title="Page header photo" value={value.image} onChange={image=>onChange({...value,image})}/>}</Section>
+    <Section title="Page introduction"><Field label="Search description" value={value.description} onChange={description=>onChange({...value,description})}/>{biography&&<Field label="Bio subheading (optional)" value={value.subtitle??''} onChange={subtitle=>onChange({...value,subtitle})}/>}<Field label="Introduction" long value={value.intro} onChange={intro=>onChange({...value,intro})}/>{!media&&<PhotoEditor title={biography?'Biography photo (beside the text)':'Page header photo'} value={value.image} onChange={image=>onChange({...value,image})}/>}
+    {biography&&<label className="studio-field">Choose an existing CMS photograph<select value="" onChange={e=>{const chosen=availablePhotos[Number(e.target.value)];if(e.target.value!==''&&chosen)onChange({...value,image:{...chosen}});}}><option value="">Choose an existing photo…</option>{availablePhotos.map((p,i)=><option key={p.src} value={i}>{p.alt||p.src.split('/').pop()}</option>)}</select></label>}</Section>
     {media&&<Section title={`Media carousel — ${photos.length} of ${MEDIA_LIMIT} photos`}><p>Upload, credit, caption and arrange the photographs. Only published photos appear on the public site.</p>{photos.map((photo,i)=><div className="studio-repeat" key={i}><div className="studio-actions"><button type="button" className="studio-secondary" disabled={i===0} onClick={()=>{const next=[...photos];[next[i-1],next[i]]=[next[i],next[i-1]];setPhotos(next);}}>↑ Move earlier</button><button type="button" className="studio-secondary" disabled={i===photos.length-1} onClick={()=>{const next=[...photos];[next[i],next[i+1]]=[next[i+1],next[i]];setPhotos(next);}}>↓ Move later</button></div><PhotoEditor title={`Photo ${i+1}`} value={photo} caption onChange={p=>setPhotos(p?photos.map((x,j)=>j===i?p:x):photos.filter((_,j)=>i!==j))}/></div>)}{photos.length<MEDIA_LIMIT&&<PhotoEditor title="Add a photograph" value={null} onChange={p=>p&&setPhotos([...photos,p])}/>}</Section>}
     {schedule&&<Section title="Schedule engagements">{eventBlocks.map(({block,i})=><BlockEditor key={i} block={block} onChange={b=>setBlocks(value.blocks.map((x,j)=>j===i?b:x))}/>)}{eventBlocks.length===0&&<button type="button" className="studio-secondary" onClick={()=>setBlocks([...value.blocks,{type:"events",items:[{title:"",date:"",dateLabel:"",venue:"",location:""}]}])}>+ Add engagement</button>}</Section>}
     <Section title="Page content">{otherBlocks.map(({block,i})=><div className="studio-block" key={i}>
@@ -180,8 +181,9 @@ export default function ContentEditor({records,labels}:{records:ContentRecord[];
     <div className="studio-edit-title"><div><h1>{labels[key]}</h1><p>{dirty?'Unsaved changes':current.updatedAt?'Last saved '+new Date(current.updatedAt).toLocaleString('en-GB'):'Initial content'}{current.publishedAt?' · Published '+new Date(current.publishedAt).toLocaleDateString('en-GB'):''}</p></div></div>
     {key==='home'&&<p className="studio-note">Publish updates the homepage text and approved photos. Unapproved photos stay in draft. Save draft does not change the public site.</p>}
     {key==='photos'&&<p>Images in this page’s photo gallery with an Instagram post link also appear in the Instagram carousel across the public site. Publish approved photos to update the carousel.</p>}
-    {key==='home'?<HomeEditor value={value as HomeContent} onChange={setValue} availablePhotos={Array.from(new Map(all.flatMap(r=>contentPhotos(r.draft)).filter(p=>p.src).map(p=>[p.src,p])).values())}/>:<PageEditor pageKey={key} value={value as PageContent} onChange={setValue}/>}
+    {key==='home'?<HomeEditor value={value as HomeContent} onChange={setValue} availablePhotos={Array.from(new Map(all.flatMap(r=>contentPhotos(r.draft)).filter(p=>p.src).map(p=>[p.src,p])).values())}/>:<PageEditor pageKey={key} value={value as PageContent} onChange={setValue} availablePhotos={Array.from(new Map(all.flatMap(r=>contentPhotos(r.draft)).filter(p=>p.src).map(p=>[p.src,p])).values())}/>}
     <div className="studio-save"><div className="studio-actions"><button disabled={busy} className="studio-secondary" onClick={()=>save('save')}>Save draft</button><button disabled={busy} className="studio-primary" onClick={()=>save('publish')}>Publish</button>{key!=='home'&&current.published&&<button disabled={busy} className="studio-danger" onClick={()=>save('unpublish')}>Unpublish</button>}</div>
       {message&&<p role={error?'alert':'status'} className={error?'studio-error':'studio-success'}>{message}</p>}</div>
   </div></div>;
 }
+
