@@ -8,8 +8,66 @@ function Field({label,value,onChange,long,placeholder,type='text'}:FieldProps) {
   return <label className="studio-field">{label}{long?<textarea rows={5} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder}/>:<input type={type} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder}/>}</label>;
 }
 function Section({title,children}:{title:string;children:ReactNode}) {return <section className="studio-panel"><h2>{title}</h2>{children}</section>;}
+const MAX_ORIGINAL_BYTES = 10 * 1024 * 1024;
+// Leave headroom for multipart headers and managed hosting request limits.
+const MAX_UPLOAD_BYTES = 900 * 1024;
+const MAX_PHOTO_EDGE = 2500;
+const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+async function preparePhoto(file: File): Promise<Blob> {
+  if (!PHOTO_TYPES.includes(file.type)) throw new Error('Choose a JPEG, PNG or WebP photograph.');
+  if (!file.size || file.size > MAX_ORIGINAL_BYTES) throw new Error('Choose a photograph up to 10 MB.');
+  const url = URL.createObjectURL(file);
+  const image = new Image();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error('This photograph could not be opened. Try another JPEG, PNG or WebP file.'));
+      image.src = url;
+    });
+    const { naturalWidth: width, naturalHeight: height } = image;
+    if (!width || !height) throw new Error('This photograph has invalid dimensions.');
+    if (file.size <= MAX_UPLOAD_BYTES && Math.max(width, height) <= MAX_PHOTO_EDGE) return file;
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Your browser could not prepare the photograph. Try a different browser.');
+    const initialScale = Math.min(1, MAX_PHOTO_EDGE / Math.max(width, height));
+    // Prefer high-quality encoding; reduce dimensions only when necessary.
+    for (let attempt = 0; attempt < 7; attempt++) {
+      const scale = initialScale * Math.pow(0.82, attempt);
+      canvas.width = Math.max(1, Math.round(width * scale));
+      canvas.height = Math.max(1, Math.round(height * scale));
+      context.imageSmoothingEnabled = true;
+      context.imageSmoothingQuality = 'high';
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      for (const quality of [0.93, 0.88, 0.82, 0.76]) {
+        const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/webp', quality));
+        if (blob && PHOTO_TYPES.includes(blob.type) && blob.size > 0 && blob.size <= MAX_UPLOAD_BYTES) return blob;
+      }
+    }
+    throw new Error('This photograph could not be reduced enough for upload. Try a smaller image.');
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function uploadResponse(response: Response): Promise<Photo> {
+  const body = await response.text();
+  let data: Partial<Photo> & {error?: string} | null = null;
+  try { data = body ? JSON.parse(body) : null; } catch { /* a hosting error may not contain JSON */ }
+  if (!response.ok) {
+    if (response.status === 413) throw new Error('The upload was too large for the hosting service. Try again with a smaller image.');
+    if (response.status === 401 || response.status === 403) throw new Error('Upload not authorised. Sign in again and retry.');
+    throw new Error(data?.error || ('Upload failed (HTTP ' + response.status + '). Please try again.'));
+  }
+  if (!data || typeof data.src !== 'string' || !data.src.startsWith('/api/media/') || typeof data.width !== 'number' || typeof data.height !== 'number' || data.width <= 0 || data.height <= 0) {
+    throw new Error('The server did not confirm the upload. Please try again.');
+  }
+  return data as Photo;
+}
+
 function PhotoEditor({value,onChange,title,caption=false}:{value:Photo|null;onChange:(p:Photo|null)=>void;title:string;caption?:boolean}) {
-  const [busy,setBusy]=useState(false),[error,setError]=useState('');
+  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[status,setStatus]=useState('');
   const update=(field:Partial<Photo>)=>value&&onChange({...value,...field});
   return <div className="studio-photo"><h3>{title}</h3>
     {value&&<div className="studio-photo-grid"><img src={value.src} alt={value.alt||'Image preview'}/><div>
@@ -21,10 +79,19 @@ function PhotoEditor({value,onChange,title,caption=false}:{value:Photo|null;onCh
       <label className="studio-check"><input type="checkbox" checked={!value.reviewOnly} onChange={e=>update({reviewOnly:!e.target.checked})}/> I have approval to publish this image and its credit.</label>
       <button type="button" className="studio-danger" onClick={()=>onChange(null)}>Remove photo</button>
     </div></div>}
-    <label className="studio-field">{busy?'Uploading…':value?'Replace image (JPG, PNG or WebP, up to 4 MB)':'Upload image (JPG, PNG or WebP, up to 4 MB)'}<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={async e=>{
-      const file=e.target.files?.[0];if(!file)return;setError('');setBusy(true);
-      try{const form=new FormData();form.append('photo',file);const r=await fetch('/api/studio/upload',{method:'POST',body:form});const data=await r.json();if(!r.ok)throw new Error(data.error);onChange(value?{...data,caption:value.caption}:data);}catch(e){setError(e instanceof Error?e.message:'Upload failed.');}finally{setBusy(false);}
-    }}/></label>{error&&<p role="alert" className="studio-error">{error}</p>}
+    <label className="studio-field">{value?'Replace image (JPG, PNG or WebP, up to 10 MB)':'Upload image (JPG, PNG or WebP, up to 10 MB)'}<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={async e=>{
+      const file=e.target.files?.[0];if(!file)return;e.target.value='';setError('');setStatus('Preparing photograph…');setBusy(true);
+      try{
+        const photo=await preparePhoto(file);
+        setStatus('Uploading photograph…');
+        const form=new FormData();
+        form.append('photo',photo,photo.type==='image/png'?'photo.png':photo.type==='image/jpeg'?'photo.jpg':'photo.webp');
+        const result=await uploadResponse(await fetch('/api/studio/upload',{method:'POST',body:form}));
+        onChange(value?{...result,caption:value.caption}:result);
+        setStatus('Photograph uploaded. Add its credit and approval, then publish the page.');
+      }catch(e){setStatus('');setError(e instanceof Error?e.message:'Upload failed. Please try again.');}
+      finally{setBusy(false);}
+    }}/></label>{status&&<p role="status" aria-live="polite">{status}</p>}{error&&<p role="alert" className="studio-error">{error}</p>}
   </div>;
 }
 function LinksEditor({items,onChange,description=false}:{items:{label:string;url:string;description?:string}[];onChange:(items:{label:string;url:string;description?:string}[])=>void;description?:boolean}){
