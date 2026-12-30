@@ -1,18 +1,20 @@
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 import { isVenuePhoto } from '../lib/venue-photos';
 import { visiblePhoto } from '../lib/site';
 import { instagramPostUrl } from '../lib/instagram';
 import { labels, siteConfig, type Photo } from '../content/site';
 
-export function Picture({ image, priority = false, sizes = siteConfig.imageSizes.default, displayTreatment }: { image: Photo; priority?: boolean; sizes?: string; displayTreatment?: string }) {
+export function Picture({ image, priority = false, sizes = siteConfig.imageSizes.default, displayTreatment, figureClassName, frameClassName, overlay }: { image: Photo; priority?: boolean; sizes?: string; displayTreatment?: string; figureClassName?: string; frameClassName?: string; overlay?: ReactNode }) {
   if (!visiblePhoto(image)) return null;
   const instagram=instagramPostUrl(image.sourceUrl);
   const imageElement=<Image src={image.src} alt={image.alt} width={image.width} height={image.height} priority={priority} sizes={sizes} unoptimized={image.src.startsWith('/api/media/') || isVenuePhoto(image)} />;
   const licenseLabel=image.licenseLabel ?? image.licenseUrl;
   const displayLicenseLabel=displayTreatment ? licenseLabel?.replace(/\s*·\s*unmodified$/i, '') : licenseLabel;
   const hideCredit=instagram||image.src.startsWith('/images/instagram/');
-  return <figure className="picture">
-    {instagram?<a className="picture-instagram-source" href={image.sourceUrl} aria-label={image.alt+' — '+labels.instagramPhotoLink} data-no-analytics>{imageElement}</a>:imageElement}
+  const visual=instagram?<a className="picture-instagram-source" href={image.sourceUrl} aria-label={image.alt+' — '+labels.instagramPhotoLink} data-no-analytics>{imageElement}</a>:imageElement;
+  return <figure className={'picture'+(figureClassName?' '+figureClassName:'')}>
+    {frameClassName?<div className={frameClassName}>{visual}{overlay}</div>:visual}
     {(image.subjectTitle||(!hideCredit&&(image.credit || image.sourceUrl || image.licenseUrl || image.reviewOnly))) && <figcaption>
       {image.subjectTitle&&<strong className="photo-subject">{image.subjectTitle}</strong>}
       {!hideCredit&&<>

@@ -106,7 +106,7 @@ test('Woodbine intro and diary date colours match the compact gallery layout',()
 
 test('all schedule photographs use a uniform monochrome frame without changing the date overlay',()=>{
   const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
-  const rule=registry.shared.rules.find(r=>r.selector==='.diary-card-photo .picture img');
+  const rule=registry.shared.rules.find(r=>r.selector==='.diary-card-photo img');
   assert.equal(rule.declarations.width,'100%');
   assert.equal(rule.declarations['aspect-ratio'],'4 / 3');
   assert.equal(rule.declarations['object-fit'],'cover');
@@ -120,14 +120,14 @@ test('all schedule photographs use a uniform monochrome frame without changing t
 test('schedule labels are subdued and readable; date badges are slightly enlarged',()=>{
   const {shared}=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
   const rule=(selector)=>shared.rules.find(r=>r.selector===selector).declarations;
-  const caption=rule('.diary-card-photo .picture figcaption');
+  const caption=rule('.diary-card-figure figcaption');
   assert.equal(caption.color,'#fff');
   assert.equal(caption.background,'transparent');
   assert.equal(caption['text-shadow'],'none');
   assert.equal(caption['font-size'],'.6875rem');
   assert.equal(caption['font-weight'],'400');
-  assert.equal(rule('.diary-card-photo .picture figcaption .photo-subject')['font-weight'],'400');
-  assert.equal(rule('.diary-card-photo .picture figcaption a').color,'inherit');
+  assert.equal(rule('.diary-card-figure figcaption .photo-subject')['font-weight'],'400');
+  assert.equal(rule('.diary-card-figure figcaption a').color,'inherit');
   const date=rule('.diary-card-photo .diary-card-date');
   assert.equal(date.padding,'.55rem .72rem');
   assert.equal(date['font-size'],'.85rem');
@@ -165,4 +165,18 @@ test('Woodbine biography portrait overlaps the panel edge safely without losing 
   const mobile=rule('article.inner-page.biography-page-layout','(max-width: 720px)');
   assert.equal(mobile['--bio-panel-padding'],'1.35rem');
   assert.equal(mobile['--bio-photo-bleed'],'.35rem');
+});
+
+test('schedule credits are a separate grid row and homepage button is centered in the header',()=>{
+  const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
+  const rule=(rules,selector,media)=>rules.find(r=>r.selector===selector&&r.media===media).declarations;
+  const card=rule(registry.shared.rules,'.diary-card-with-photo');
+  assert.equal(card['grid-template-areas'],'"photo details" "credit details"');
+  assert.equal(card['grid-template-rows'],'min-content auto');
+  assert.equal(rule(registry.shared.rules,'.diary-card-figure figcaption')['grid-area'],'credit');
+  assert.equal(rule(registry.shared.rules,'.diary-card-photo')['grid-area'],'photo');
+  const woodbine=registry.themes.find(t=>t.id==='lauren-woodbine');
+  assert.equal(rule(woodbine.rules,'.schedule-preview.shell')['padding-top'],'0');
+  assert.equal(rule(woodbine.rules,'.schedule-preview .section-heading')['align-items'],'center');
+  assert.equal(rule(woodbine.rules,'.schedule-preview .section-heading')['padding-block'],'clamp(1.25rem,2.5vw,2.25rem)');
 });
