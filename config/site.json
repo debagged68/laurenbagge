@@ -41,6 +41,7 @@
     "photographyCredit": "Photography:",
     "performanceDetails": "Performance details",
     "imageReview": "Preview image · photographer credit to confirm",
+    "instagramPhotoLink": "View original on Instagram",
     "scrollToBio": "Scroll to biography"
   },
   "home": {
@@ -49,13 +50,15 @@
       {
         "id": "hero",
         "type": "artistHero",
-        "ctaPage": "biography"
+        "ctaPage": "biography",
+        "showContactAction": false
       },
       {
         "id": "biography-preview",
         "type": "biographyPreview",
         "sourcePage": "biography",
-        "heading": "Meet Lauren",
+        "heading": "",
+        "showContactAction": false,
         "linkLabel": "Read biography",
         "imageSourcePage": "photos"
       },
@@ -117,7 +120,7 @@
   },
   "imageSizes": {
     "default": "(max-width: 760px) 100vw, 50vw",
-    "home": "(max-width: 650px) 100vw, (max-width: 1100px) 60vw, 720px",
+    "home": "100vw",
     "pageHeading": "(max-width: 760px) 100vw, 1160px",
     "photo": "(max-width: 780px) 100vw, 900px",
     "gallery": "(max-width: 760px) 100vw, 33vw"
@@ -136,6 +139,9 @@
     "liveUnavailableLabel": "Instagram photos are currently unavailable.",
     "profileLabel": "Follow @laurenbagge",
     "widgetCookiesDisabled": false,
+    "autoScrollMs": 4000,
+    "pauseLabel": "Pause",
+    "playLabel": "Play",
     "enableLiveLabel": "Load Instagram photos (uses cookies)",
     "enableCookieFreeLabel": "Enable Instagram photos",
     "disableLiveLabel": "Disable Instagram feed",

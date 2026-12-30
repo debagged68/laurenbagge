@@ -23,6 +23,7 @@ export function InstagramPrivacyControl({config}:{config:Config}){
 export function InstagramCarousel({config}:{config:Config}){
   const container=useRef<HTMLDivElement>(null);
   const [enabled,setEnabled]=useState(false),[ready,setReady]=useState(false),[failed,setFailed]=useState(false);
+  const [paused,setPaused]=useState(false),[reducedMotion,setReducedMotion]=useState(false);
   const widgetId=config.widgetId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(config.widgetId)?config.widgetId:undefined;
   useEffect(()=>{
     const preference=readPreference();
@@ -60,11 +61,40 @@ export function InstagramCarousel({config}:{config:Config}){
     check();
     return()=>{observer.disconnect();element.removeEventListener('load',check,true);window.clearInterval(interval);};
   },[widgetId,enabled,ready,config.widgetCss]);
+  useEffect(()=>{
+    const media=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update=()=>setReducedMotion(media.matches);
+    update();media.addEventListener('change',update);
+    return()=>media.removeEventListener('change',update);
+  },[]);
+  useEffect(()=>{
+    const element=container.current;
+    if(!element||!ready||paused||reducedMotion||!config.autoScrollMs)return;
+    let visible=false, direction:'next'|'previous'='next';
+    const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{threshold:.25});
+    observer.observe(element);
+    const pauseForInteraction=()=>setPaused(true);
+    element.addEventListener('pointerdown',pauseForInteraction);
+    // Advance the widget via its actual visible navigation controls, not
+    // by duplicating slides. Reverse at either end of the finite carousel.
+    const timer=window.setInterval(()=>{
+      if(!visible||document.hidden||element.matches(':hover')||element.contains(document.activeElement))return;
+      const root=element.querySelector('.es-embed-root')?.shadowRoot;
+      if(!root)return;
+      const find=(side:'next'|'previous')=>root.querySelector<HTMLElement>('.es-carousel-arrow-control-container-'+side);
+      const available=(button:HTMLElement|null)=>button?.getAttribute('aria-disabled')==='false'&&getComputedStyle(button).visibility!=='hidden';
+      let button=find(direction);
+      if(!available(button)){direction=direction==='next'?'previous':'next';button=find(direction);}
+      if(available(button))button?.click();
+    },Math.max(3000,config.autoScrollMs));
+    return()=>{observer.disconnect();window.clearInterval(timer);element.removeEventListener('pointerdown',pauseForInteraction);};
+  },[ready,paused,reducedMotion,config.autoScrollMs]);
   return <section className="instagram-section" aria-label={config.heading}>
     <div className="instagram-heading shell">
       <h2>{config.heading}</h2>
       <div className="instagram-controls">
         {widgetId&&!enabled&&<button type="button" onClick={enable}>{config.widgetCookiesDisabled?config.enableCookieFreeLabel:config.enableLiveLabel}</button>}
+        {ready&&config.autoScrollMs>0&&!reducedMotion&&<button type="button" onClick={()=>setPaused(value=>!value)}>{paused?config.playLabel:config.pauseLabel}</button>}
         <a href={config.profileUrl} className="instagram-profile">{config.profileLabel} ↗</a>
       </div>
     </div>

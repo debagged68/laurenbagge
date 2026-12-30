@@ -1,12 +1,16 @@
 import Image from 'next/image';
 import { visiblePhoto } from '../lib/site';
+import { instagramPostUrl } from '../lib/instagram';
 import { labels, siteConfig, type Photo } from '../content/site';
 
 export function Picture({ image, priority = false, sizes = siteConfig.imageSizes.default }: { image: Photo; priority?: boolean; sizes?: string }) {
   if (!visiblePhoto(image)) return null;
+  const instagram=instagramPostUrl(image.sourceUrl);
+  const imageElement=<Image src={image.src} alt={image.alt} width={image.width} height={image.height} priority={priority} sizes={sizes} unoptimized={image.src.startsWith('/api/media/')} />;
+  const hideCredit=instagram||image.src.startsWith('/images/instagram/');
   return <figure className="picture">
-    <Image src={image.src} alt={image.alt} width={image.width} height={image.height} priority={priority} sizes={sizes} unoptimized={image.src.startsWith('/api/media/')} />
-    {(image.credit || image.sourceUrl || image.reviewOnly) && <figcaption>
+    {instagram?<a className="picture-instagram-source" href={image.sourceUrl} aria-label={image.alt+' — '+labels.instagramPhotoLink} data-no-analytics>{imageElement}</a>:imageElement}
+    {!hideCredit&&(image.credit || image.sourceUrl || image.reviewOnly) && <figcaption>
       {image.credit && <span>{labels.photographyCredit} {image.credit} </span>}
       {image.sourceUrl && <a href={image.sourceUrl} data-no-analytics>{image.sourceLabel ?? image.sourceUrl}</a>}
       {image.reviewOnly && <span className="image-review">{labels.imageReview}</span>}

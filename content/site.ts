@@ -24,11 +24,11 @@ export type Page = {
 export type PageSection = 'heading' | 'content';
 export type ContentSection = 'draft' | 'blocks';
 export type HomeSection =
-  | { id: string; type: 'artistHero'; ctaPage?: string }
+  | { id: string; type: 'artistHero'; ctaPage?: string; showContactAction?: boolean }
   | { id: string; type: 'pageLinks'; label: string; links: { page: string; role?: string }[] }
   | { id: string; type: 'featuredQuote'; sourcePage: string }
   | { id: string; type: 'blocks'; blocks: Block[] }
-  | { id: string; type: 'biographyPreview' | 'schedulePreview'; sourcePage: string; heading: string; linkLabel: string; imageSourcePage?: string }
+  | { id: string; type: 'biographyPreview' | 'schedulePreview'; sourcePage: string; heading: string; linkLabel: string; imageSourcePage?: string; showContactAction?: boolean }
   | { id: string; type: 'pageGallery'; sourcePage: string; heading: string; linkLabel: string };
 
 type SiteConfig = {
@@ -42,10 +42,10 @@ type SiteConfig = {
   labels: {
     skip: string; navigation: string; home: string; draftSite: string; draftTitle: string;
     draftText: string; returnHome: string; notFoundTitle: string; notFoundText: string;
-    photographyCredit: string; performanceDetails: string; imageReview: string; scrollToBio: string;
+    photographyCredit: string; performanceDetails: string; imageReview: string; instagramPhotoLink: string; scrollToBio: string;
   };
   contactAction: { page: string; label: string; context: string };
-  instagramCarousel: { profileUrl: string; heading: string; profileLabel: string; widgetId?: string; widgetCookiesDisabled: boolean; widgetCss: string[]; enableLiveLabel: string; enableCookieFreeLabel: string; disableLiveLabel: string; liveLoadingLabel: string; liveUnavailableLabel: string };
+  instagramCarousel: { profileUrl: string; heading: string; profileLabel: string; widgetId?: string; widgetCookiesDisabled: boolean; autoScrollMs: number; pauseLabel: string; playLabel: string; widgetCss: string[]; enableLiveLabel: string; enableCookieFreeLabel: string; disableLiveLabel: string; liveLoadingLabel: string; liveUnavailableLabel: string };
   home: { seo: { title?: string; description?: string }; sections: HomeSection[] };
   pageDefaults: { sections: PageSection[]; contentSections: ContentSection[] };
 };
