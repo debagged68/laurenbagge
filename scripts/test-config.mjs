@@ -137,7 +137,7 @@ test('homepage performance headings are smaller without changing full schedule t
   const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
   const woodbine=registry.themes.find(t=>t.id==='lauren-woodbine');
   const size=(rules,selector)=>rules.find(r=>r.selector===selector).declarations['font-size'];
-  assert.equal(size(woodbine.rules,'.schedule-preview .section-heading h2'),'clamp(1.75rem,3.8vw,3.4rem)');
+  assert.equal(size(woodbine.rules,'.schedule-preview .section-heading h2'),'clamp(1.5rem,2.65vw,2.35rem)');
   assert.equal(size(registry.shared.rules,'.schedule-preview .diary-compact .diary-details h3'),'clamp(1.15rem,2vw,1.7rem)');
   assert.equal(size(registry.shared.rules,'.diary-details h3'),'clamp(1.3rem,2.4vw,2rem)');
 });

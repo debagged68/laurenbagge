@@ -879,7 +879,7 @@
       {
         "selector": ".schedule-preview .section-heading h2",
         "declarations": {
-          "font-size": "clamp(1.75rem,3.8vw,3.4rem)"
+          "font-size": "clamp(1.5rem,2.65vw,2.35rem)"
         }
       },
       {
@@ -3707,7 +3707,7 @@
         {
           "selector": ".schedule-preview .section-heading h2",
           "declarations": {
-            "font-size": "clamp(1.75rem,3.8vw,3.4rem)"
+            "font-size": "clamp(1.5rem,2.65vw,2.35rem)"
           }
         },
         {
