@@ -4236,7 +4236,7 @@
             "margin": "0",
             "transform": "translateY(50%)",
             "letter-spacing": "-.055em",
-            "color": "var(--rhubarb)",
+            "color": "var(--fairy-pale)",
             "text-shadow": "none",
             "white-space": "nowrap",
             "z-index": "2"
@@ -4261,7 +4261,7 @@
             "left": "clamp(1.2rem,7vw,7rem)",
             "bottom": "calc(var(--hero-name-size) * .9 + 1rem)",
             "margin": "0",
-            "color": "var(--fairy-pale)",
+            "color": "var(--rhubarb)",
             "text-shadow": "0 1px 8px rgba(0,0,0,.7)"
           }
         },

@@ -37,7 +37,8 @@ test('Woodbine hero title splits at the portrait boundary and the arrow stays ce
   const theme=registry.themes.find(t=>t.id==='lauren-woodbine');
   const last=(selector,media)=>theme.rules.filter(r=>r.selector===selector&&r.media===media).at(-1).declarations;
   assert.equal(last('.hero h1').transform,'translateY(50%)');
-  assert.equal(last('.hero h1').color,'var(--rhubarb)');
+  assert.equal(last('.hero h1').color,'var(--fairy-pale)');
+  assert.equal(last('.hero .eyebrow').color,'var(--rhubarb)');
   assert.equal(last('.hero-scroll').left,'50%');
   assert.equal(last('.hero-scroll','(max-width: 720px)').left,'50%');
 });
