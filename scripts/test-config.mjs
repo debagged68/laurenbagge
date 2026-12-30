@@ -39,6 +39,14 @@ test('Woodbine hero title splits at the portrait boundary and the arrow stays ce
   assert.equal(last('.hero h1').transform,'translateY(50%)');
   assert.equal(last('.hero h1').color,'var(--fairy-pale)');
   assert.equal(last('.hero .eyebrow').color,'var(--rhubarb)');
+  assert.equal(last('.hero .eyebrow')['font-size'],'1.7rem');
+  assert.equal(theme.tokens['--portrait-stage'],'var(--ink)');
+  assert.equal(theme.tokens['--ink'],'#3D2D2E');
+  assert.ok(!theme.rules.some(rule=>Object.values(rule.declarations).some(value=>/rgba\(0,0,0,/.test(value))));
+  assert.equal(last('.hero .picture img')['object-position'],'70% top');
+  assert.equal(last('.hero .picture img','(max-width: 720px)')['object-position'],'76% top');
+  assert.equal(last('body:has(.home-layout) .header')['margin-bottom'],'0');
+  assert.equal(last('body:has(.home-layout) .header','(max-width: 720px)')['margin-bottom'],'0');
   assert.equal(last('.hero-scroll').left,'50%');
   assert.equal(last('.hero-scroll','(max-width: 720px)').left,'50%');
 });

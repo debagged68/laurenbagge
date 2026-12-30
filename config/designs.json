@@ -3194,7 +3194,7 @@
         "--rhubarb": "#77202F",
         "--fairy": "#E6B3C0",
         "--fairy-pale": "#faedf0",
-        "--portrait-stage": "#080b09",
+        "--portrait-stage": "var(--ink)",
         "--serif": "Georgia, \"Times New Roman\", serif",
         "--sans": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
         "--name-overlap": "clamp(2.25rem,5vw,4.75rem)",
@@ -3621,7 +3621,7 @@
             "position": "sticky",
             "top": "0",
             "height": "94px",
-            "margin-bottom": "-94px",
+            "margin-bottom": "0",
             "z-index": "20",
             "background": "color-mix(in srgb,var(--portrait-stage) 84%,transparent)",
             "border": "0",
@@ -3714,7 +3714,7 @@
             "margin": "0",
             "letter-spacing": "-.065em",
             "color": "var(--fairy-pale)",
-            "text-shadow": "0 2px 24px rgba(0,0,0,.45)"
+            "text-shadow": "0 2px 24px color-mix(in srgb,var(--ink) 45%,transparent)"
           }
         },
         {
@@ -3878,7 +3878,7 @@
           "selector": "body:has(.home-layout) .header",
           "declarations": {
             "height": "104px",
-            "margin-bottom": "-104px"
+            "margin-bottom": "0"
           },
           "media": "(max-width: 720px)"
         },
@@ -4007,7 +4007,7 @@
             "padding": ".8rem 1.55rem",
             "min-height": "48px",
             "font-size": "1rem",
-            "box-shadow": "0 6px 24px rgba(0,0,0,.3)"
+            "box-shadow": "0 6px 24px color-mix(in srgb,var(--ink) 30%,transparent)"
           }
         },
         {
@@ -4190,7 +4190,7 @@
             "height": "100%",
             "width": "100%",
             "object-fit": "cover",
-            "object-position": "70% center",
+            "object-position": "70% top",
             "background": "transparent"
           }
         },
@@ -4262,7 +4262,7 @@
             "bottom": "calc(var(--hero-name-size) * .9 + 1rem)",
             "margin": "0",
             "color": "var(--rhubarb)",
-            "text-shadow": "0 1px 8px rgba(0,0,0,.7)",
+            "text-shadow": "0 1px 8px color-mix(in srgb,var(--ink) 70%,transparent)",
             "font-size": "1.7rem"
           }
         },
@@ -4326,7 +4326,7 @@
         {
           "selector": ".hero .picture img",
           "declarations": {
-            "object-position": "76% center"
+            "object-position": "76% top"
           },
           "media": "(max-width: 720px)"
         },
