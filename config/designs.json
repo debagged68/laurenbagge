@@ -1482,7 +1482,7 @@
           "line-height": "1.25",
           "color": "#fff",
           "background": "transparent",
-          "text-shadow": "0 0 1px var(--ink), 0 1px 2px var(--ink)",
+          "text-shadow": "none",
           "margin-top": "0",
           "padding": ".25rem 0",
           "overflow-wrap": "anywhere"
@@ -3740,6 +3740,28 @@
             "line-height": "1",
             "letter-spacing": "-.055em"
           }
+        },
+        {
+          "selector": "article.inner-page.biography-page-layout",
+          "declarations": {
+            "--bio-panel-padding": "clamp(2rem,5vw,5rem)",
+            "--bio-photo-bleed": "clamp(.7rem,1.5vw,1.4rem)",
+            "padding": "var(--bio-panel-padding)"
+          }
+        },
+        {
+          "selector": ".biography-page-photo",
+          "declarations": {
+            "margin-left": "calc(0px - var(--bio-panel-padding) - var(--bio-photo-bleed))"
+          }
+        },
+        {
+          "selector": "article.inner-page.biography-page-layout",
+          "declarations": {
+            "--bio-panel-padding": "1.35rem",
+            "--bio-photo-bleed": ".35rem"
+          },
+          "media": "(max-width: 720px)"
         },
         {
           "selector": ".page-biography .page-content",
