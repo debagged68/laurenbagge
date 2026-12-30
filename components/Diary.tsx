@@ -1,4 +1,4 @@
-import { labels, type EventBlock } from '../content/site';
+import { type EventBlock } from '../content/site';
 import { visiblePhoto } from '../lib/site';
 import { formatEventDate, isPast, upcoming } from '../lib/diary';
 import { Picture } from './Picture';
@@ -27,7 +27,7 @@ export function Diary({items, emptyLabel, compact=false}:{items:EventBlock['item
     </div>;
     return compact ? <li className="diary-event" key={event.title+event.date+i}>
       <time dateTime={event.date} className="diary-date"><span>{month}</span><strong>{day}</strong><span>{year}</span></time>
-      {details}{event.url&&<a className="diary-link button" href={event.url}>{labels.performanceDetails}</a>}
+      {details}
     </li> : <li className={'diary-card'+(image?' diary-card-with-photo':'')} key={event.title+event.date+i}>
       {image?<div className="diary-card-photo"><Picture image={image} sizes="(max-width: 720px) 100vw, 45vw"/>{badge}</div>:badge}
       {details}

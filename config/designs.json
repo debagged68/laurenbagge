@@ -3199,7 +3199,10 @@
         "--sans": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
         "--name-overlap": "clamp(2.25rem,5vw,4.75rem)",
         "--hero-name-size": "clamp(3.4rem, 10.5vw, 10.5rem)",
-        "--hero-arrow-size": "clamp(64px, 7vw, 92px)"
+        "--hero-arrow-size": "clamp(64px, 7vw, 92px)",
+        "--portrait-crown-y": ".238",
+        "--portrait-headroom": "1rem",
+        "--hero-eyebrow-span": "18rem"
       },
       "rules": [
         {
@@ -4389,6 +4392,57 @@
             "width": "min(100%, 780px)",
             "margin-inline": "auto"
           }
+        },
+        {
+          "selector": ".hero[data-portrait-landscape=\"true\"] .picture",
+          "declarations": {
+            "container-type": "size",
+            "overflow": "hidden"
+          },
+          "media": "(min-width: 721px)"
+        },
+        {
+          "selector": ".hero[data-portrait-landscape=\"true\"] .picture img",
+          "declarations": {
+            "--portrait-cover-width": "max(100cqw, calc(100cqh * var(--portrait-aspect)))",
+            "--portrait-crop-width": "max(var(--portrait-cover-width), min(calc(var(--portrait-cover-width) * 1.12), calc((100cqh - var(--portrait-headroom)) * var(--portrait-aspect) / (1 - var(--portrait-crown-y)))))",
+            "--portrait-crop-height": "calc(var(--portrait-crop-width) / var(--portrait-aspect))",
+            "width": "var(--portrait-crop-width)",
+            "height": "100%",
+            "max-width": "none",
+            "margin-left": "calc((100cqw - var(--portrait-crop-width)) * .7)",
+            "object-position": "70% min(0px, max(calc(100cqh - var(--portrait-crop-height)), calc(var(--portrait-headroom) - var(--portrait-crop-height) * var(--portrait-crown-y))))"
+          },
+          "media": "(min-width: 721px)"
+        },
+        {
+          "selector": ".hero h1 .name-last",
+          "declarations": {
+            "position": "relative",
+            "width": "max-content",
+            "left": "calc(25vw - clamp(1.2rem,7vw,7rem) / 2 + var(--hero-eyebrow-span) / 4)",
+            "transform": "translateX(-50%)"
+          }
+        },
+        {
+          "selector": ".hero h1 .name-last",
+          "declarations": {
+            "left": "calc(25vw - .6rem + min(var(--hero-eyebrow-span), calc(100vw - 2.4rem)) / 4)"
+          },
+          "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".diary-compact .diary-event",
+          "declarations": {
+            "grid-template-columns": "minmax(80px,110px) minmax(0,1fr)"
+          }
+        },
+        {
+          "selector": ".diary-compact .diary-event",
+          "declarations": {
+            "grid-template-columns": "64px minmax(0,1fr)"
+          },
+          "media": "(max-width: 700px)"
         }
       ],
       "home": {

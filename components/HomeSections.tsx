@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Fragment } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 import { labels, siteConfig, type HomeSection, type Page, type Photo } from '../content/site';
 import { siteReady, visiblePhoto } from '../lib/site';
 import { Picture } from './Picture';
@@ -13,7 +13,7 @@ function renderSection(section: HomeSection, artist: Artist, pages: Page[]) {
     case 'artistHero': {
       const hero = visiblePhoto(artist.hero);
       const cta = pages.find(page => page.slug === section.ctaPage);
-      return <section key={section.id} data-home-section={section.id} className={hero ? 'hero hero-with-image' : 'hero'}>
+      return <section key={section.id} data-home-section={section.id} className={hero ? 'hero hero-with-image' : 'hero'} data-portrait-landscape={hero && hero.width/hero.height>=1.35 ? 'true' : undefined} style={hero ? {'--portrait-aspect':hero.width/hero.height} as CSSProperties : undefined}>
         <div className="hero-copy">
           <p className="eyebrow">{artist.profession}</p>
           {section.showContactAction!==false&&contactPage&&<div className="hero-contact-area"><Link className="button hero-contact-button" href={'/'+contactPage.slug}>{siteConfig.contactAction.label}<span aria-hidden="true"> →</span></Link></div>}
