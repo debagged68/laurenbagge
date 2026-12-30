@@ -66,3 +66,18 @@ test('biography portrait floats within the text, with a stacked mobile layout an
   const pages=JSON.parse(readFileSync(new URL('../config/pages.json',import.meta.url),'utf8'));
   assert.equal(pages.find(p=>p.layout==='biography').subtitle,'About Lauren');
 });
+
+test('Woodbine intro and diary date colours match the compact gallery layout',()=>{
+  const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
+  const woodbine=registry.themes.find(t=>t.id==='lauren-woodbine');
+  const rule=(rules,selector,media)=>rules.find(r=>r.selector===selector&&r.media===media).declarations;
+  assert.equal(rule(woodbine.rules,'.biography-excerpt > p')['font-size'],'clamp(.875rem,1.1vw,.9rem)');
+  assert.equal(rule(woodbine.rules,'.diary-card-date').background,'var(--fairy)');
+  assert.equal(rule(woodbine.rules,'.diary-card-date').color,'var(--ink)');
+  assert.equal(rule(registry.shared.rules,'.media-carousel')['--media-tile-width'],'clamp(230px, 37cqw, 430px)');
+  assert.equal(rule(registry.shared.rules,'.media-slide').flex,'0 0 var(--media-tile-width)');
+  assert.equal(rule(registry.shared.rules,'.media-photo-link')['aspect-ratio'],'1 / 1');
+  assert.equal(rule(registry.shared.rules,'.media-carousel','(max-width: 600px)')['--media-tile-width'],'clamp(160px, 78cqw, 320px)');
+  const site=JSON.parse(readFileSync(new URL('../config/site.json',import.meta.url),'utf8'));
+  assert.equal(site.mediaCarousel.autoScrollMs,site.instagramCarousel.autoScrollMs);
+});

@@ -1231,7 +1231,11 @@
         "selector": ".media-carousel",
         "declarations": {
           "margin": "0 auto 2.5rem",
-          "max-width": "960px"
+          "max-width": "none",
+          "min-width": "0",
+          "position": "relative",
+          "container-type": "inline-size",
+          "--media-tile-width": "clamp(230px, 37cqw, 430px)"
         }
       },
       {
@@ -1241,8 +1245,9 @@
           "overflow-x": "auto",
           "scroll-snap-type": "x mandatory",
           "scrollbar-width": "none",
-          "gap": "0",
-          "overscroll-behavior-x": "contain"
+          "gap": "clamp(.65rem,1.4vw,1.25rem)",
+          "overscroll-behavior-x": "contain",
+          "position": "relative"
         }
       },
       {
@@ -1254,22 +1259,32 @@
       {
         "selector": ".media-slide",
         "declarations": {
-          "flex": "0 0 100%",
+          "flex": "0 0 var(--media-tile-width)",
           "min-width": "0",
           "margin": "0",
           "scroll-snap-align": "start",
           "display": "flex",
           "flex-direction": "column",
-          "align-items": "center",
-          "gap": ".7rem"
+          "gap": ".45rem"
+        }
+      },
+      {
+        "selector": ".media-photo-link",
+        "declarations": {
+          "display": "block",
+          "width": "100%",
+          "aspect-ratio": "1 / 1",
+          "overflow": "hidden",
+          "background": "var(--paper)"
         }
       },
       {
         "selector": ".media-slide img",
         "declarations": {
           "width": "100%",
-          "height": "clamp(240px, 62vw, 630px)",
-          "object-fit": "contain",
+          "height": "100%",
+          "object-fit": "cover",
+          "object-position": "center 35%",
           "display": "block"
         }
       },
@@ -1277,14 +1292,14 @@
         "selector": ".media-slide figcaption",
         "declarations": {
           "text-align": "center",
-          "padding": ".5rem 1rem",
-          "max-width": "70ch"
+          "padding": ".25rem .35rem",
+          "overflow-wrap": "anywhere"
         }
       },
       {
         "selector": ".media-slide figcaption p",
         "declarations": {
-          "margin": "0 0 .4rem",
+          "margin": "0 0 .25rem",
           "white-space": "pre-wrap"
         }
       },
@@ -1295,30 +1310,94 @@
         }
       },
       {
+        "selector": ".media-arrow",
+        "declarations": {
+          "position": "absolute",
+          "top": "calc(var(--media-tile-width) / 2)",
+          "transform": "translateY(-50%)",
+          "display": "grid",
+          "place-items": "center",
+          "width": "2.5rem",
+          "height": "2.5rem",
+          "border-radius": "50%",
+          "border": "1px solid var(--line)",
+          "background": "var(--paper)",
+          "color": "var(--ink)",
+          "font-size": "1.65rem",
+          "line-height": "1",
+          "cursor": "pointer",
+          "z-index": "2"
+        }
+      },
+      {
+        "selector": ".media-previous",
+        "declarations": {
+          "left": "-.75rem"
+        }
+      },
+      {
+        "selector": ".media-next",
+        "declarations": {
+          "right": "-.75rem"
+        }
+      },
+      {
+        "selector": ".media-arrow:disabled",
+        "declarations": {
+          "opacity": ".45",
+          "cursor": "default"
+        }
+      },
+      {
         "selector": ".media-controls",
         "declarations": {
           "display": "flex",
           "justify-content": "center",
-          "align-items": "center",
-          "gap": "1.2rem",
-          "margin-top": "1rem"
+          "margin-top": ".45rem"
         }
       },
       {
-        "selector": ".media-controls button",
+        "selector": ".media-motion",
         "declarations": {
-          "font": "inherit",
+          "display": "grid",
+          "place-items": "center",
           "border": "0",
-          "cursor": "pointer",
-          "min-width": "48px"
+          "background": "transparent",
+          "color": "var(--ink)",
+          "font-size": ".9rem",
+          "border-radius": "99px",
+          "width": "2.75rem",
+          "height": "2.75rem",
+          "cursor": "pointer"
         }
       },
       {
-        "selector": ".media-controls button:disabled",
+        "selector": ".media-carousel",
         "declarations": {
-          "opacity": ".4",
-          "cursor": "default"
-        }
+          "--media-tile-width": "clamp(200px, 44cqw, 380px)"
+        },
+        "media": "(max-width: 920px)"
+      },
+      {
+        "selector": ".media-carousel",
+        "declarations": {
+          "--media-tile-width": "clamp(160px, 78cqw, 320px)"
+        },
+        "media": "(max-width: 600px)"
+      },
+      {
+        "selector": ".media-previous",
+        "declarations": {
+          "left": "0"
+        },
+        "media": "(max-width: 600px)"
+      },
+      {
+        "selector": ".media-next",
+        "declarations": {
+          "right": "0"
+        },
+        "media": "(max-width: 600px)"
       },
       {
         "selector": ".diary-cards",
@@ -3619,6 +3698,13 @@
           }
         },
         {
+          "selector": ".diary-card-date",
+          "declarations": {
+            "background": "var(--fairy)",
+            "color": "var(--ink)"
+          }
+        },
+        {
           "selector": ".diary-event",
           "declarations": {
             "border-color": "var(--line)"
@@ -3964,10 +4050,10 @@
           }
         },
         {
-          "selector": ".biography-excerpt p:first-of-type",
+          "selector": ".biography-excerpt > p",
           "declarations": {
-            "font-size": "clamp(1.2rem,2.2vw,1.8rem)",
-            "line-height": "1.5"
+            "font-size": "clamp(.875rem,1.1vw,.9rem)",
+            "line-height": "1.6"
           }
         },
         {

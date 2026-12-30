@@ -156,6 +156,17 @@
       "@media (prefers-reduced-motion: reduce) { .es-carousel-layout-container .swiper-wrapper { transition-duration: 0ms !important; } }"
     ]
   },
+  "mediaCarousel": {
+    "heading": "Media photographs",
+    "trackLabel": "Scrollable photo gallery",
+    "viewPhotoLabel": "View full photograph",
+    "previousLabel": "Previous photo",
+    "nextLabel": "Next photo",
+    "pauseLabel": "Pause automatic scrolling",
+    "playLabel": "Resume automatic scrolling",
+    "imageSizes": "(max-width: 600px) 80vw, (max-width: 920px) 45vw, 37vw",
+    "autoScrollMs": 4000
+  },
   "contactAction": {
     "page": "contact",
     "label": "Contact Lauren",
