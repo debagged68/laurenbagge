@@ -4420,14 +4420,14 @@
           "declarations": {
             "position": "relative",
             "width": "max-content",
-            "left": "calc(25vw - clamp(1.2rem,7vw,7rem) / 2 + var(--hero-eyebrow-span) / 4)",
+            "left": "calc(25vw - clamp(1.2rem,7vw,7rem) / 2 + var(--hero-eyebrow-span) / 4 - 1cm)",
             "transform": "translateX(-50%)"
           }
         },
         {
           "selector": ".hero h1 .name-last",
           "declarations": {
-            "left": "calc(25vw - .6rem + min(var(--hero-eyebrow-span), calc(100vw - 2.4rem)) / 4)"
+            "left": "calc(25vw - .6rem + min(var(--hero-eyebrow-span), calc(100vw - 2.4rem)) / 4 - 1cm)"
           },
           "media": "(max-width: 720px)"
         },
