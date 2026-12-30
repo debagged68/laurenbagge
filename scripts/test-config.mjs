@@ -116,3 +116,27 @@ test('all schedule photographs use a uniform monochrome frame without changing t
   assert.equal(date.declarations.position,'absolute');
   assert.equal(date.declarations.filter,undefined);
 });
+
+test('schedule labels are subdued and readable; date badges are slightly enlarged',()=>{
+  const {shared}=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
+  const rule=(selector)=>shared.rules.find(r=>r.selector===selector).declarations;
+  const caption=rule('.diary-card-photo .picture figcaption');
+  assert.equal(caption.color,'#fff');
+  assert.equal(caption.background,'var(--ink)');
+  assert.equal(caption['font-size'],'.6875rem');
+  assert.equal(caption['font-weight'],'400');
+  assert.equal(rule('.diary-card-photo .picture figcaption .photo-subject')['font-weight'],'400');
+  assert.equal(rule('.diary-card-photo .picture figcaption a').color,'inherit');
+  const date=rule('.diary-card-photo .diary-card-date');
+  assert.equal(date.padding,'.55rem .72rem');
+  assert.equal(date['font-size'],'.85rem');
+});
+
+test('homepage performance headings are smaller without changing full schedule typography',()=>{
+  const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
+  const woodbine=registry.themes.find(t=>t.id==='lauren-woodbine');
+  const size=(rules,selector)=>rules.find(r=>r.selector===selector).declarations['font-size'];
+  assert.equal(size(woodbine.rules,'.schedule-preview .section-heading h2'),'clamp(1.75rem,3.8vw,3.4rem)');
+  assert.equal(size(registry.shared.rules,'.schedule-preview .diary-compact .diary-details h3'),'clamp(1.15rem,2vw,1.7rem)');
+  assert.equal(size(registry.shared.rules,'.diary-details h3'),'clamp(1.3rem,2.4vw,2rem)');
+});

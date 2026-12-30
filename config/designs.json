@@ -876,6 +876,18 @@
         }
       },
       {
+        "selector": ".schedule-preview .section-heading h2",
+        "declarations": {
+          "font-size": "clamp(1.75rem,3.8vw,3.4rem)"
+        }
+      },
+      {
+        "selector": ".schedule-preview .diary-compact .diary-details h3",
+        "declarations": {
+          "font-size": "clamp(1.15rem,2vw,1.7rem)"
+        }
+      },
+      {
         "selector": ".diary-details p",
         "declarations": {
           "margin": ".25rem 0"
@@ -1462,6 +1474,36 @@
         }
       },
       {
+        "selector": ".diary-card-photo .picture figcaption",
+        "declarations": {
+          "font-size": ".6875rem",
+          "font-weight": "400",
+          "line-height": "1.25",
+          "color": "#fff",
+          "background": "var(--ink)",
+          "margin-top": "0",
+          "padding": ".25rem .35rem",
+          "overflow-wrap": "anywhere"
+        }
+      },
+      {
+        "selector": ".diary-card-photo .picture figcaption .photo-subject",
+        "declarations": {
+          "font-size": "inherit",
+          "font-weight": "400",
+          "line-height": "inherit",
+          "margin-bottom": "0"
+        }
+      },
+      {
+        "selector": ".diary-card-photo .picture figcaption a",
+        "declarations": {
+          "color": "inherit",
+          "font-size": "inherit",
+          "font-weight": "400"
+        }
+      },
+      {
         "selector": ".diary-card-date",
         "declarations": {
           "width": "fit-content",
@@ -1481,8 +1523,8 @@
           "left": ".5rem",
           "top": ".5rem",
           "z-index": "1",
-          "padding": ".45rem .6rem",
-          "font-size": ".8rem",
+          "padding": ".55rem .72rem",
+          "font-size": ".85rem",
           "max-width": "calc(100% - 1rem)"
         }
       },
@@ -3658,6 +3700,12 @@
           "declarations": {
             "font-size": "clamp(2rem,4.5vw,4rem)",
             "margin-bottom": "1.3rem"
+          }
+        },
+        {
+          "selector": ".schedule-preview .section-heading h2",
+          "declarations": {
+            "font-size": "clamp(1.75rem,3.8vw,3.4rem)"
           }
         },
         {
