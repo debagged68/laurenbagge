@@ -116,6 +116,7 @@
         "declarations": {
           "display": "flex",
           "flex-wrap": "wrap",
+          "align-items": "center",
           "gap": ".55rem clamp(.85rem, 2vw, 2rem)"
         }
       },
@@ -3462,7 +3463,12 @@
             "color": "var(--ink)",
             "font-size": ".88rem",
             "font-weight": "600",
-            "letter-spacing": ".045em"
+            "letter-spacing": ".045em",
+            "display": "inline-flex",
+            "align-items": "center",
+            "justify-content": "center",
+            "min-height": "44px",
+            "line-height": "1.2"
           }
         },
         {
@@ -4430,7 +4436,7 @@
           "declarations": {
             "bottom": "clamp(2.8rem,5vw,4.5rem)",
             "right": "clamp(1.2rem,5vw,5rem)",
-            "background": "color-mix(in srgb,var(--portrait-stage) 72%,transparent)",
+            "background": "transparent",
             "color": "var(--fairy-pale)"
           }
         },
@@ -4675,6 +4681,19 @@
           "selector": ".page-subtitle,.schedule-preview .section-heading h2,.diary > h2,.contact-address > h2",
           "declarations": {
             "color": "var(--rhubarb)"
+          }
+        },
+        {
+          "selector": ".page-media .page-heading",
+          "declarations": {
+            "border": "0",
+            "padding-bottom": "1.25rem"
+          }
+        },
+        {
+          "selector": ".page-media .page-heading .page-subtitle",
+          "declarations": {
+            "margin-bottom": ".5rem"
           }
         },
         {

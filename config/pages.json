@@ -37,6 +37,7 @@
     "title": "Media",
     "description": "Performance photography and recordings.",
     "layout": "mediaCarousel",
+    "subtitle": "Photography",
     "published": false,
     "navigation": true,
     "blocks": []

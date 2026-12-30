@@ -83,6 +83,8 @@ test('owner can publish only registered designs; Woodbine is the default',()=>{
 test('media carousel preserves captions and rejects more than 30 images across blocks',()=>{
   const photo={src:'/images/portrait.jpg',alt:'Portrait',width:640,height:480,credit:'Photographer',caption:'Recital'};
   const base=model.seedPage('media');
+  assert.equal(base.subtitle,'Photography');
+  assert.equal(model.validateContent('media',{...base,subtitle:'Performance photographs'}).subtitle,'Performance photographs');
   const data=model.validateContent('media',{...base,blocks:[{type:'gallery',images:Array.from({length:30},()=>photo)}]});
   assert.equal(model.mediaPhotos(data).length,30);
   assert.equal(model.mediaPhotos(data)[0].caption,'Recital');

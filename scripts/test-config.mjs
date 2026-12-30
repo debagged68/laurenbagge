@@ -56,6 +56,12 @@ test('Woodbine hero title splits at the portrait boundary and the arrow stays ce
   assert.equal(last('body:has(.home-layout) .header','(max-width: 720px)')['margin-bottom'],'0');
   assert.equal(last('.hero-scroll').left,'50%');
   assert.equal(last('.hero-scroll','(max-width: 720px)').left,'50%');
+  assert.equal(registry.shared.rules.find(r=>r.selector==='.navigation'&&!r.media).declarations['align-items'],'center');
+  assert.equal(last('.navigation a')['align-items'],'center');
+  assert.equal(last('.navigation a')['min-height'],'44px');
+  assert.equal(last('.navigation a[data-nav-contact]')['align-items'],'center');
+  assert.equal(last('.hero .picture figcaption').background,'transparent');
+  assert.equal(last('.hero .picture figcaption').color,'var(--fairy-pale)');
 });
 
 test('biography portrait floats within the text, with a stacked mobile layout and default subheading',()=>{
