@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { artist, siteConfig } from '../content/site';
 import { siteReady, siteUrl } from '../lib/site';
-import { designInitScript, designSettings } from '../content/design';
+import { designSettings } from '../content/design';
+import { getSiteDesign } from '../lib/cms/design';
+import { connection } from 'next/server';
 import './generated-designs.css';
 const isOwnerBranch = process.env.CMS_OWNER_ENABLED === 'true';
 
@@ -11,9 +13,11 @@ export const metadata: Metadata = {
   description: artist.description,
   robots: { index: siteReady, follow: siteReady }
 };
-export default function RootLayout({ children }: Readonly<{children: React.ReactNode}>) {
-  return <html lang={siteConfig.language} data-design={isOwnerBranch ? "studio" : designSettings.defaultDesign} suppressHydrationWarning>
-    <head>{!isOwnerBranch && designSettings.showPicker && <script dangerouslySetInnerHTML={{ __html: designInitScript }} />}</head>
+export default async function RootLayout({ children }: Readonly<{children: React.ReactNode}>) {
+  // Read the globally published design on each public request, never browser storage.
+  if(!isOwnerBranch)await connection();
+  const design=isOwnerBranch?"studio":await getSiteDesign().catch(()=>designSettings.defaultDesign);
+  return <html lang={siteConfig.language} data-design={design}>
     <body>{children}</body>
   </html>;
 }

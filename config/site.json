@@ -129,22 +129,26 @@
     "fontFamily": "Georgia,serif"
   },
   "instagramCarousel": {
-    "sourcePage": "photos",
     "profileUrl": "https://www.instagram.com/laurenbagge/",
-    "handle": "@laurenbagge",
     "heading": "On Instagram",
-    "profileLabel": "Follow on Instagram",
-    "pauseLabel": "Pause carousel",
-    "playLabel": "Play carousel",
-    "previousLabel": "Previous photos",
-    "nextLabel": "Next photos",
-    "previewLabel": "Preview photos — photographer credits to confirm",
     "widgetId": "5b6e2a56-c004-45bd-bb18-94daf0a95397",
-    "enableLiveLabel": "Load live Instagram feed",
-    "disableLiveLabel": "Disable live feed",
-    "liveNotice": "Live feed provided by Elfsight, which may use cookies.",
     "liveLoadingLabel": "Loading the latest Instagram posts…",
-    "liveUnavailableLabel": "Live feed unavailable. You can still visit Instagram or browse the photos below."
+    "liveUnavailableLabel": "Instagram photos are currently unavailable.",
+    "profileLabel": "Follow @laurenbagge",
+    "widgetCookiesDisabled": false,
+    "enableLiveLabel": "Load Instagram photos (uses cookies)",
+    "enableCookieFreeLabel": "Enable Instagram photos",
+    "disableLiveLabel": "Disable Instagram feed",
+    "widgetCss": [
+      ".es-widget-background-content .es-header-container { display: none !important; }",
+      ".es-carousel-layout-container .es-card-6-user, .es-carousel-layout-container .es-card-6-footer, .es-carousel-layout-container .es-card-user-container-with-source-icon { display: none !important; }",
+      ".es-carousel-layout-container .es-card-container { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }",
+      ".es-carousel-layout-container .es-card-media { aspect-ratio: 1 / 1 !important; padding: 0 !important; height: auto !important; }",
+      ".es-carousel-layout-container .es-media-container-inner, .es-carousel-layout-container .es-media-image-container { width: 100% !important; height: 100% !important; }",
+      ".es-carousel-layout-container .es-media-image { width: 100% !important; height: 100% !important; object-fit: cover !important; }",
+      ".es-carousel-arrow-control { background: var(--paper, #fff) !important; color: var(--ink, #222) !important; border: 1px solid var(--line, #ddd) !important; box-shadow: none !important; }",
+      "@media (prefers-reduced-motion: reduce) { .es-carousel-layout-container .swiper-wrapper { transition-duration: 0ms !important; } }"
+    ]
   },
   "contactAction": {
     "page": "contact",

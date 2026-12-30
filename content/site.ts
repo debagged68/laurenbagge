@@ -45,7 +45,7 @@ type SiteConfig = {
     photographyCredit: string; performanceDetails: string; imageReview: string; scrollToBio: string;
   };
   contactAction: { page: string; label: string; context: string };
-  instagramCarousel: { sourcePage: string; profileUrl: string; handle: string; heading: string; profileLabel: string; pauseLabel: string; playLabel: string; previousLabel: string; nextLabel: string; previewLabel: string; widgetId?: string; enableLiveLabel: string; disableLiveLabel: string; liveNotice: string; liveLoadingLabel: string; liveUnavailableLabel: string };
+  instagramCarousel: { profileUrl: string; heading: string; profileLabel: string; widgetId?: string; widgetCookiesDisabled: boolean; widgetCss: string[]; enableLiveLabel: string; enableCookieFreeLabel: string; disableLiveLabel: string; liveLoadingLabel: string; liveUnavailableLabel: string };
   home: { seo: { title?: string; description?: string }; sections: HomeSection[] };
   pageDefaults: { sections: PageSection[]; contentSections: ContentSection[] };
 };

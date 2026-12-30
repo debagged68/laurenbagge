@@ -1,8 +1,8 @@
 {
   "settings": {
     "defaultDesign": "lauren-woodbine",
-    "showPicker": true,
-    "pickerLabel": "Design preview",
+    "showPicker": false,
+    "pickerLabel": "Public site design",
     "storageKey": "laurenbagge-design-v3"
   },
   "shared": {

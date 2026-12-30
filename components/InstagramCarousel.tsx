@@ -1,97 +1,77 @@
 'use client';
-import Image from 'next/image';
 import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
-import type { Photo, siteConfig } from '../content/site';
+import type { siteConfig } from '../content/site';
 
 type Config=typeof siteConfig.instagramCarousel;
-export function InstagramCarousel({photos,config}:{photos:Photo[];config:Config}){
-  const viewport=useRef<HTMLDivElement>(null),group=useRef<HTMLDivElement>(null);
-  const [paused,setPaused]=useState(false),[hover,setHover]=useState(false),[focused,setFocused]=useState(false),[visible,setVisible]=useState(false),[reduced,setReduced]=useState(false);
-  const liveContainer=useRef<HTMLDivElement>(null);
-  const [liveEnabled,setLiveEnabled]=useState(false),[liveReady,setLiveReady]=useState(false),[liveFailed,setLiveFailed]=useState(false);
+const preferenceKey='instagram-feed-enabled';
+
+function readPreference(){
+  try {const saved=localStorage.getItem(preferenceKey);if(saved==='yes'||saved==='no')return saved;}catch { /* Storage may be blocked. */ }
+  try {return sessionStorage.getItem(preferenceKey);}catch {return null;}
+}
+function savePreference(value:'yes'|'no'){
+  try {localStorage.setItem(preferenceKey,value);}catch { /* Storage may be blocked. */ }
+  try {sessionStorage.setItem(preferenceKey,value);}catch { /* Storage may be blocked. */ }
+}
+
+// Store only the visitor's choice, not an analytics identifier.
+export function InstagramPrivacyControl({config}:{config:Config}){
+  return <button type="button" onClick={()=>{savePreference('no');window.location.reload();}}>{config.disableLiveLabel}</button>;
+}
+
+export function InstagramCarousel({config}:{config:Config}){
+  const container=useRef<HTMLDivElement>(null);
+  const [enabled,setEnabled]=useState(false),[ready,setReady]=useState(false),[failed,setFailed]=useState(false);
   const widgetId=config.widgetId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(config.widgetId)?config.widgetId:undefined;
-  const preferenceKey='instagram-feed-enabled';
   useEffect(()=>{
-    try {setLiveEnabled(sessionStorage.getItem(preferenceKey)==='yes');}catch { /* Storage may be blocked. */ }
-  },[]);
-  const enableLive=()=>{
-    try {sessionStorage.setItem(preferenceKey,'yes');}catch { /* Consent remains valid for this page. */ }
-    setLiveEnabled(true);
-  };
-  const disableLive=()=>{
-    try {sessionStorage.removeItem(preferenceKey);}catch { /* Storage may be blocked. */ }
-    // Reload to remove the already-executed third-party platform script.
-    window.location.reload();
-  };
+    const preference=readPreference();
+    setEnabled(preference==='yes'||(preference!=='no'&&config.widgetCookiesDisabled));
+  },[config.widgetCookiesDisabled]);
+  const enable=()=>{savePreference('yes');setEnabled(true);};
   useEffect(()=>{
-    const element=liveContainer.current;
-    if(!widgetId||!liveEnabled||liveReady||!element)return;
-    const check=()=>{
-      // Wait for visible feed media rather than treating the platform script itself as a successful load.
-      const large=(node:Element)=>{const rect=node.getBoundingClientRect();return rect.width>=80&&rect.height>=80;};
-      const containsMedia=(root:Element|ShadowRoot):boolean=>{
-        if(Array.from(root.querySelectorAll('img')).some(img=>img.complete&&img.naturalWidth>0&&large(img))
-          ||Array.from(root.querySelectorAll('iframe')).some(large)
-          ||Array.from(root.querySelectorAll<HTMLElement>('[style*="background-image"]')).some(node=>large(node)&&node.style.backgroundImage.includes('url(')))return true;
-        // Elfsight renders its live posts inside an open shadow root. Ordinary DOM queries miss them.
-        return Array.from(root.querySelectorAll('*')).some(node=>node.shadowRoot!==null&&containsMedia(node.shadowRoot));
-      };
-      const hasMedia=containsMedia(element);
-      if(hasMedia){setLiveReady(true);setLiveFailed(false);}
+    const element=container.current;
+    if(!widgetId||!enabled||ready||!element)return;
+    const inspect=(root:Element|ShadowRoot):boolean=>{
+      // Elfsight encapsulates its feed in an open shadow root. Style the
+      // actual widget in place, without copying or intercepting its content.
+      if(root instanceof ShadowRoot&&!root.querySelector('style[data-lauren-feed-style]')){
+        const style=document.createElement('style');
+        style.dataset.laurenFeedStyle='';
+        style.textContent=config.widgetCss.join('\n');
+        root.append(style);
+      }
+      const media=Array.from(root.querySelectorAll('img')).some(img=>{
+        const r=img.getBoundingClientRect();
+        return img.complete&&img.naturalWidth>0&&r.width>=80&&r.height>=80;
+      });
+      return Array.from(root.querySelectorAll('*')).reduce((found,node)=>{
+        const nested=node.shadowRoot?inspect(node.shadowRoot):false;
+        return found||nested;
+      },media);
     };
+    const check=()=>{if(inspect(element)){setReady(true);setFailed(false);}};
     const observer=new MutationObserver(check);
-    observer.observe(element,{childList:true,subtree:true,attributes:true});
+    observer.observe(element,{childList:true,subtree:true});
+    // Mutations and image load events inside shadow roots do not necessarily
+    // reach the host; poll only while the widget is being initialised.
     element.addEventListener('load',check,true);
-    const timer=window.setInterval(check,1000);
+    const interval=window.setInterval(check,500);
     check();
-    return()=>{observer.disconnect();element.removeEventListener('load',check,true);window.clearInterval(timer);};
-  },[widgetId,liveEnabled,liveReady]);
-  const moving=photos.length>1&&!liveReady;
-  useEffect(()=>{
-    const m=window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update=()=>{setReduced(m.matches);if(m.matches)setPaused(true);};
-    update();m.addEventListener('change',update);
-    const el=viewport.current;
-    const observer=el?new IntersectionObserver(entries=>setVisible(entries[0].isIntersecting)):null;
-    if(el&&observer)observer.observe(el);
-    return()=>{m.removeEventListener('change',update);observer?.disconnect();};
-  },[]);
-  useEffect(()=>{
-    if(!moving||paused||hover||focused||!visible||reduced)return;
-    const timer=window.setInterval(()=>{
-      const el=viewport.current,g=group.current;if(!el||!g)return;
-      const w=g.getBoundingClientRect().width;
-      if(w>0&&el.scrollWidth>el.clientWidth)el.scrollLeft=el.scrollLeft>=w?el.scrollLeft-w:el.scrollLeft+1;
-    },32);
-    return()=>window.clearInterval(timer);
-  },[moving,paused,hover,focused,visible,reduced]);
-  const step=(direction:number)=>{
-    setPaused(true);
-    const el=viewport.current,g=group.current;
-    if(!el||!g)return;
-    const card=g.firstElementChild?.getBoundingClientRect().width??240;
-    if(!reduced&&direction<0&&el.scrollLeft<card)el.scrollLeft+=g.getBoundingClientRect().width;
-    if(!reduced&&direction>0&&el.scrollLeft>=g.getBoundingClientRect().width)el.scrollLeft-=g.getBoundingClientRect().width;
-    el.scrollBy({left:direction*(card+12),behavior:reduced?'instant':'smooth'});
-  };
+    return()=>{observer.disconnect();element.removeEventListener('load',check,true);window.clearInterval(interval);};
+  },[widgetId,enabled,ready,config.widgetCss]);
   return <section className="instagram-section" aria-label={config.heading}>
-    <div className="instagram-heading shell"><div><h2>{config.heading}</h2><a href={config.profileUrl}>{config.handle}</a></div><div className="instagram-controls">
-      {moving&&<><button type="button" onClick={()=>step(-1)} aria-label={config.previousLabel}>←</button>{!reduced&&<button type="button" onClick={()=>setPaused(p=>!p)}>{paused?config.playLabel:config.pauseLabel}</button>}<button type="button" onClick={()=>step(1)} aria-label={config.nextLabel}>→</button></>}
-      {widgetId&&<button type="button" onClick={liveEnabled?disableLive:enableLive}>{liveEnabled?config.disableLiveLabel:config.enableLiveLabel}</button>}
-      <a href={config.profileUrl} className="instagram-profile">{config.profileLabel} ↗</a>
-    </div></div>
-    {widgetId&&<p className="instagram-preview shell">{config.liveNotice}</p>}
-    {widgetId&&liveEnabled&&<div className="shell" ref={liveContainer}>
-      <Script id="elfsight-platform" src="https://elfsightcdn.com/platform.js" strategy="afterInteractive" onError={()=>setLiveFailed(true)}/>
+    <div className="instagram-heading shell">
+      <h2>{config.heading}</h2>
+      <div className="instagram-controls">
+        {widgetId&&!enabled&&<button type="button" onClick={enable}>{config.widgetCookiesDisabled?config.enableCookieFreeLabel:config.enableLiveLabel}</button>}
+        <a href={config.profileUrl} className="instagram-profile">{config.profileLabel} ↗</a>
+      </div>
+    </div>
+    {widgetId&&enabled&&<div className="shell" ref={container} aria-busy={!ready&&!failed}>
+      <Script id="elfsight-platform" src="https://elfsightcdn.com/platform.js" strategy="afterInteractive" onError={()=>setFailed(true)}/>
       <div className={`elfsight-app-${widgetId}`} data-elfsight-app-lazy="" />
-      {!liveReady&&<p role="status">{liveFailed?config.liveUnavailableLabel:config.liveLoadingLabel}</p>}
+      {!ready&&<p role="status" className="instagram-preview">{failed?config.liveUnavailableLabel:config.liveLoadingLabel}</p>}
     </div>}
-    {!liveReady&&photos.length>0&&<div className="instagram-viewport shell" ref={viewport} onPointerEnter={e=>{if(e.pointerType==='mouse')setHover(true);}} onPointerLeave={()=>setHover(false)} onPointerDown={()=>setPaused(true)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}} aria-label={config.heading+' photos'}>
-      <div className="instagram-track">{Array.from({length:moving&&!reduced?4:1},(_,copy)=><div className="instagram-group" key={copy} ref={copy===0?group:undefined} aria-hidden={copy!==0||undefined}>
-        {photos.map(photo=><figure key={photo.src} className="instagram-tile"><a href={photo.sourceUrl} tabIndex={copy===0?0:-1} aria-label={photo.alt+' — Instagram'}><Image src={photo.src} alt={copy===0?photo.alt:''} width={photo.width} height={photo.height} sizes="(max-width: 650px) 56vw, 320px" unoptimized={photo.src.startsWith('/api/media/')}/></a>{photo.credit&&<figcaption>{photo.credit}</figcaption>}</figure>)}
-      </div>)}</div>
-    </div>}
-    {!liveReady&&photos.some(p=>p.reviewOnly)&&<p className="instagram-preview shell">{config.previewLabel}</p>}
   </section>;
 }

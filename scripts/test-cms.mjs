@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 const dir=mkdtempSync(join(tmpdir(),'lauren-cms-'));
 after(()=>rmSync(dir,{recursive:true,force:true}));
-const result=spawnSync(process.execPath,['node_modules/typescript/bin/tsc','--module','commonjs','--moduleResolution','node','--resolveJsonModule','--esModuleInterop','--skipLibCheck','--target','es2020','--outDir',dir,'lib/cms/model.ts','lib/cms/traffic-model.ts','lib/cms/enquiry-model.ts','lib/instagram.ts'],{encoding:'utf8'});
+const result=spawnSync(process.execPath,['node_modules/typescript/bin/tsc','--module','commonjs','--moduleResolution','node','--resolveJsonModule','--esModuleInterop','--skipLibCheck','--target','es2020','--outDir',dir,'lib/cms/model.ts','lib/cms/traffic-model.ts','lib/cms/enquiry-model.ts','lib/instagram.ts','content/design.ts'],{encoding:'utf8'});
 assert.equal(result.status,0,result.stdout+result.stderr);
 const require=createRequire(import.meta.url);
 const model=require(join(dir,'lib/cms/model.js'));
@@ -69,4 +69,13 @@ test('Instagram carousel only includes valid post links and deduplicates images'
   const photo={src:'/images/a.jpg',alt:'A',width:300,height:300,sourceUrl:'https://www.instagram.com/laurenbagge/p/example/'};
   const page={slug:'photos',image:photo,blocks:[{type:'gallery',images:[photo,{...photo,src:'/images/b.jpg',sourceUrl:'https://instagram.com/p/another/'},{...photo,src:'/images/c.jpg',sourceUrl:'https://instagram.com.evil.test/p/no/'},{...photo,src:'/images/d.jpg',sourceUrl:'https://instagram.com/laurenbagge/'}]}]};
   assert.deepEqual(instagramPhotos([page],'photos').map(p=>p.src),['/images/a.jpg','/images/b.jpg']);
+});
+
+const design=require(join(dir,'content/design.js'));
+test('owner can publish only registered designs; Woodbine is the default',()=>{
+  assert.equal(design.designSettings.defaultDesign,'lauren-woodbine');
+  assert.equal(design.designSettings.showPicker,false);
+  assert.ok(design.designs.every(theme=>design.isDesignId(theme.id)));
+  assert.equal(design.isDesignId('unregistered'),false);
+  assert.equal(design.isDesignId({id:'lauren-woodbine'}),false);
 });

@@ -1,35 +1,34 @@
 'use client';
+import { useState } from 'react';
 
-import { useEffect, useState } from 'react';
-
-type Props = {
-  initialDesign: string;
-  options: { id: string; label: string }[];
-  storageKey: string;
-  label: string;
-};
-export function DesignPicker({ initialDesign, options, storageKey, label }: Props) {
-  const [selected, setSelected] = useState(initialDesign);
-  useEffect(() => {
-    const active = document.documentElement.dataset.design;
-    if (active && options.some(option => option.id === active)) setSelected(active);
-  }, [options]);
-
-  function changeDesign(value: string) {
-    if (!options.some(option => option.id === value)) return;
-    document.documentElement.dataset.design = value;
-    setSelected(value);
-    try { localStorage.setItem(storageKey, value); } catch {
-      // Switching still works if browser storage is blocked.
-    }
-  }
-
-  return <div className="design-preview">
-    <div className="design-preview-inner">
-      <label htmlFor="site-design">{label}</label>
-      <select id="site-design" value={selected} onChange={event => changeDesign(event.target.value)}>
-        {options.map(design => <option key={design.id} value={design.id}>{design.label}</option>)}
+type Props={initialDesign:string;options:{id:string;label:string}[];label:string;publicUrl?:string};
+export function DesignPicker({initialDesign,options,label,publicUrl}:Props){
+  const [saved,setSaved]=useState(initialDesign),[selected,setSelected]=useState(initialDesign);
+  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('');
+  const save=async()=>{
+    setBusy(true);setError('');setMessage('');
+    try{
+      const response=await fetch('/api/studio/design',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({designId:selected})});
+      const result=await response.json();
+      if(!response.ok)throw new Error(result.error||'Unable to save design.');
+      setSaved(result.designId);setMessage('Design published. Refresh the public website to see it.');
+    }catch(e){setError(e instanceof Error?e.message:'Unable to save design.');}
+    finally{setBusy(false);}
+  };
+  return <section className="studio-panel">
+    <h1>Website design</h1>
+    <p>Choose the design displayed to all visitors. Page content and navigation remain unchanged.</p>
+    <p>Current public design: <strong>{options.find(option=>option.id===saved)?.label}</strong></p>
+    <label className="studio-field" htmlFor="site-design">{label}
+      <select id="site-design" value={selected} disabled={busy} onChange={event=>{setSelected(event.target.value);setMessage('');setError('');}}>
+        {options.map(design=><option key={design.id} value={design.id}>{design.label}</option>)}
       </select>
+    </label>
+    <div className="studio-actions">
+      <button className="studio-primary" type="button" disabled={busy||selected===saved} onClick={save}>{busy?'Publishing…':'Publish design'}</button>
+      {publicUrl&&<a href={publicUrl} target="_blank" rel="noreferrer">View public site ↗</a>}
     </div>
-  </div>;
+    {error&&<p role="alert" className="studio-error">{error}</p>}
+    {message&&<p role="status" className="studio-success">{message}</p>}
+  </section>;
 }
