@@ -1,5 +1,6 @@
 'use client';
 import { useState, type ReactNode } from 'react';
+import { eventPhoto, suggestedVenuePhoto } from '../../lib/venue-photos';
 import { pages, type Block, type Photo } from '../../content/site';
 import { canPublish, contentPhotos, MEDIA_LIMIT, mediaPhotos, type ContentRecord, type EditableContent, type HomeContent, type PageContent, type LinkItem } from '../../lib/cms/model';
 
@@ -77,6 +78,8 @@ function PhotoEditor({value,onChange,title,caption=false}:{value:Photo|null;onCh
       {caption&&<Field label="Photo description / caption" long value={value.caption??''} onChange={caption=>update({caption})}/>}
       <Field label="Source link (optional)" value={value.sourceUrl??''} onChange={sourceUrl=>update({sourceUrl})}/>
       <Field label="Source label (optional)" value={value.sourceLabel??''} onChange={sourceLabel=>update({sourceLabel})}/>
+      <Field label="Licence link (optional)" value={value.licenseUrl??''} onChange={licenseUrl=>update({licenseUrl})}/>
+      <Field label="Licence label (optional)" value={value.licenseLabel??''} onChange={licenseLabel=>update({licenseLabel})}/>
       <label className="studio-check"><input type="checkbox" checked={!value.reviewOnly} onChange={e=>update({reviewOnly:!e.target.checked})}/> I have approval to publish this image and its credit.</label>
       <button type="button" className="studio-danger" onClick={()=>onChange(null)}>Remove photo</button>
     </div></div>}
@@ -114,7 +117,9 @@ function BlockEditor({block,onChange}:{block:Block;onChange:(b:Block)=>void}){
     case 'events':return <><Field label="Heading" value={block.heading??''} onChange={heading=>onChange({...block,heading})}/>{block.items.map((item,i)=><div className="studio-repeat" key={i}>
       {(['title','date','dateLabel','endDate','startTime','endTime','venue','location','role','description','url'] as const).map(key=><Field key={key} label={{title:'Event title',date:'Date',dateLabel:'Display date',endDate:'End date (optional)',startTime:'Start time (optional)',endTime:'End time (optional)',description:'Event details (optional)',venue:'Venue',location:'Location',role:'Role',url:'Booking or information URL'}[key]} type={key==='date'||key==='endDate'?'date':key==='startTime'||key==='endTime'?'time':'text'} long={key==='description'} value={item[key]??''} onChange={value=>onChange({...block,items:block.items.map((x,j)=>j===i?{...x,[key]:value}:x)})}/>)}
       <button type="button" className="studio-danger" onClick={()=>onChange({...block,items:block.items.filter((_,j)=>i!==j)})}>Remove event</button>
-      <PhotoEditor title="Event photograph" value={item.image??null} onChange={image=>onChange({...block,items:block.items.map((x,j)=>j===i?{...x,image:image??undefined}:x)})}/>
+      {!item.image&&item.useVenuePhoto!==false&&suggestedVenuePhoto(item)&&<p>Verified Wikimedia venue photograph — automatically shown unless replaced or removed.</p>}
+      <PhotoEditor title="Event photograph" value={eventPhoto(item)??null} onChange={image=>onChange({...block,items:block.items.map((x,j)=>j===i?{...x,image:image??undefined,useVenuePhoto:image?undefined:false}:x)})}/>
+      {item.useVenuePhoto===false&&!item.image&&suggestedVenuePhoto(item)&&<button type="button" className="studio-secondary" onClick={()=>onChange({...block,items:block.items.map((x,j)=>j===i?{...x,useVenuePhoto:undefined}:x)})}>Restore Wikimedia venue photograph</button>}
     </div>)}<button type="button" className="studio-secondary" disabled={block.items.length>=50} onClick={()=>onChange({...block,items:[...block.items,{title:'',date:'',dateLabel:'',venue:'',location:''}]})}>+ Add engagement</button></>;
   }
 }

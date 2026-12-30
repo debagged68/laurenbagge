@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 const dir=mkdtempSync(join(tmpdir(),'lauren-cms-'));
 after(()=>rmSync(dir,{recursive:true,force:true}));
-const result=spawnSync(process.execPath,['node_modules/typescript/bin/tsc','--module','commonjs','--moduleResolution','node','--resolveJsonModule','--esModuleInterop','--skipLibCheck','--target','es2020','--outDir',dir,'lib/cms/model.ts','lib/cms/traffic-model.ts','lib/cms/enquiry-model.ts','lib/instagram.ts','lib/diary.ts','lib/media-carousel.ts','content/design.ts'],{encoding:'utf8'});
+const result=spawnSync(process.execPath,['node_modules/typescript/bin/tsc','--module','commonjs','--moduleResolution','node','--resolveJsonModule','--esModuleInterop','--skipLibCheck','--target','es2020','--outDir',dir,'lib/cms/model.ts','lib/cms/traffic-model.ts','lib/cms/enquiry-model.ts','lib/instagram.ts','lib/diary.ts','lib/venue-photos.ts','lib/media-carousel.ts','content/design.ts'],{encoding:'utf8'});
 assert.equal(result.status,0,result.stdout+result.stderr);
 const require=createRequire(import.meta.url);
 const model=require(join(dir,'lib/cms/model.js'));
@@ -166,4 +166,21 @@ test('media navigation advances by actual variable-width slide positions and cla
   assert.equal(mediaScrollTarget(starts,1040,1100,1),1100);
   assert.equal(mediaScrollTarget(starts,1100,1100,-1),1040);
   assert.equal(mediaScrollTarget(starts,0,1100,-1),0);
+});
+
+test('venue photographs match verified venues, preserve owner overrides and can be removed',()=>{
+  const {eventPhoto,suggestedVenuePhoto,isVenuePhoto}=require(join(dir,'lib/venue-photos.js'));
+  const event={title:'Concert',date:'2027-01-01',dateLabel:'',venue:'Wigmore Hall',location:'London'};
+  const photo=eventPhoto(event);
+  assert.equal(photo.src,'/images/venues/wigmore-hall.jpg');
+  assert.equal(photo.licenseUrl,'https://creativecommons.org/licenses/by-sa/2.5/');
+  assert.ok(isVenuePhoto(photo));
+  assert.equal(suggestedVenuePhoto({...event,venue:'Company',location:'Royal College of Music, London'}).src,'/images/venues/royal-college-of-music.jpg');
+  assert.equal(eventPhoto({...event,venue:'Heritage Opera',location:'Burrington'}),undefined);
+  assert.equal(eventPhoto({...event,useVenuePhoto:false}),undefined);
+  const owner={...photo,src:'/images/owner.jpg'};
+  assert.equal(eventPhoto({...event,image:owner}),owner);
+  const data=model.validateContent('schedule',{...model.seedPage('schedule'),blocks:[{type:'events',items:[{...event,useVenuePhoto:false},{...event,image:photo}]}]});
+  assert.equal(data.blocks[0].items[0].useVenuePhoto,false);
+  assert.equal(data.blocks[0].items[1].image.licenseUrl,photo.licenseUrl);
 });

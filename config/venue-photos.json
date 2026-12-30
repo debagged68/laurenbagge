@@ -1,0 +1,30 @@
+[
+  {
+    "names": ["Royal College of Music", "Royal College of Music, London", "Royal College of Music London", "Royal College of Music, Kensington, London", "RCM"],
+    "photo": {
+      "src": "/images/venues/royal-college-of-music.jpg",
+      "alt": "The Royal College of Music building in Kensington, London",
+      "width": 2048,
+      "height": 1536,
+      "subjectTitle": "Royal College of Music",
+      "credit": "Jongleur100 · Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_College_of_Music,_Kensington,_London.jpg",
+      "sourceLabel": "Wikimedia Commons"
+    }
+  },
+  {
+    "names": ["Wigmore Hall", "Wigmore Hall, London", "Wigmore Hall London"],
+    "photo": {
+      "src": "/images/venues/wigmore-hall.jpg",
+      "alt": "The entrance to Wigmore Hall, London",
+      "width": 1610,
+      "height": 2000,
+      "subjectTitle": "Wigmore Hall",
+      "credit": "Russ London",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wigmore_Hall.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "licenseLabel": "CC BY-SA 2.5 · unmodified"
+    }
+  }
+]

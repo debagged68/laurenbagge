@@ -1460,6 +1460,12 @@
         }
       },
       {
+        "selector": ".diary-card-venue-photo .picture img",
+        "declarations": {
+          "object-fit": "contain"
+        }
+      },
+      {
         "selector": ".diary-card-date",
         "declarations": {
           "width": "fit-content",

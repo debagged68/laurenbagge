@@ -3,14 +3,14 @@
  * Only factual, approved copy and assets may be marked published.
  */
 export type Photo = {
-  src: string; alt: string; width: number; height: number; subjectTitle?: string; credit?: string; caption?: string; sourceUrl?: string; sourceLabel?: string; reviewOnly?: boolean;
+  src: string; alt: string; width: number; height: number; subjectTitle?: string; credit?: string; caption?: string; sourceUrl?: string; sourceLabel?: string; licenseUrl?: string; licenseLabel?: string; reviewOnly?: boolean;
 };
 export type TextBlock = { type: 'text'; heading?: string; paragraphs: string[] };
 export type PhotoBlock = { type: 'photo'; image: Photo; caption?: string };
 export type LinkBlock = { type: 'links'; heading?: string; items: { label: string; url: string; description?: string }[] };
 export type EventBlock = {
   type: 'events'; heading?: string;
-  items: { title: string; date: string; endDate?: string; dateLabel: string; venue: string; location: string; role?: string; url?: string; startTime?: string; endTime?: string; description?: string; image?: Photo }[];
+  items: { title: string; date: string; endDate?: string; dateLabel: string; venue: string; location: string; role?: string; url?: string; startTime?: string; endTime?: string; description?: string; image?: Photo; useVenuePhoto?: boolean }[];
 };
 export type QuoteBlock = { type: 'quote'; quote: string; attribution: string; url?: string };
 export type GalleryBlock = { type: 'gallery'; images: Photo[] };

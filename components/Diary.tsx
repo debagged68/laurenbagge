@@ -1,6 +1,7 @@
 import { type EventBlock } from '../content/site';
 import { visiblePhoto } from '../lib/site';
 import { formatEventDate, isPast, upcoming } from '../lib/diary';
+import { eventPhoto, isVenuePhoto } from '../lib/venue-photos';
 import { Picture } from './Picture';
 
 export { upcoming };
@@ -15,7 +16,7 @@ export function Diary({items, emptyLabel, compact=false}:{items:EventBlock['item
     const day = date.toLocaleDateString('en-GB',{day:'numeric',timeZone:'UTC'});
     const year = date.toLocaleDateString('en-GB',{year:'numeric',timeZone:'UTC'});
     const past = isPast(event);
-    const image = visiblePhoto(event.image);
+    const image = visiblePhoto(eventPhoto(event));
     const dateRange = <><time dateTime={event.date}>{formatEventDate(event.date)}</time>{event.endDate&&event.endDate!==event.date&&<> – <time dateTime={event.endDate}>{formatEventDate(event.endDate)}</time></>}</>;
     const badge = <div className={'diary-card-date'+(past?' diary-date-past':'')}>{past?<del>{dateRange}</del>:dateRange}</div>;
     const details = <div className="diary-details">
@@ -29,7 +30,7 @@ export function Diary({items, emptyLabel, compact=false}:{items:EventBlock['item
       <time dateTime={event.date} className="diary-date"><span>{month}</span><strong>{day}</strong><span>{year}</span></time>
       {details}
     </li> : <li className={'diary-card'+(image?' diary-card-with-photo':'')} key={event.title+event.date+i}>
-      {image?<div className="diary-card-photo"><Picture image={image} sizes="(max-width: 720px) 50vw, 23vw"/>{badge}</div>:badge}
+      {image?<div className={'diary-card-photo'+(isVenuePhoto(image)?' diary-card-venue-photo':'')}><Picture image={image} sizes="(max-width: 720px) 50vw, 23vw"/>{badge}</div>:badge}
       {details}
     </li>;
   })}</ol>;

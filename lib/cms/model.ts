@@ -69,7 +69,7 @@ function photo(v: unknown): Photo {
   const credit = opt(a.credit, 300), reviewOnly = a.reviewOnly === true;
   if (!reviewOnly && !credit) throw new Error('Approved images need a photographer credit (or an explicit rights/credit statement).');
   return { src, alt, width, height, subjectTitle: opt(a.subjectTitle, 150), credit, caption: opt(a.caption, 1000), reviewOnly,
-    sourceUrl: a.sourceUrl ? safeLink(a.sourceUrl) : undefined, sourceLabel: opt(a.sourceLabel, 100) };
+    sourceUrl: a.sourceUrl ? safeLink(a.sourceUrl) : undefined, sourceLabel: opt(a.sourceLabel, 100), licenseUrl: a.licenseUrl ? safeLink(a.licenseUrl) : undefined, licenseLabel: opt(a.licenseLabel, 100) };
 }
 function validDate(date: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0,10) === date;
@@ -91,7 +91,7 @@ function block(v: unknown): Block {
       if (!validDate(date)) throw new Error('Use a valid event date.');
       const endDate = opt(i.endDate, 20);
       if (endDate && (!validDate(endDate) || endDate < date)) throw new Error('End date must be a valid date on or after the event date.');
-      return { title: string(i.title, 200), date, endDate, dateLabel: string(i.dateLabel, 100), venue: string(i.venue, 200), location: string(i.location, 200), role: opt(i.role, 200), startTime: opt(i.startTime, 10), endTime: opt(i.endTime, 10), description: opt(i.description, 4000), image: i.image ? photo(i.image) : undefined, url: i.url ? safeLink(i.url) : undefined };
+      return { title: string(i.title, 200), date, endDate, dateLabel: string(i.dateLabel, 100), venue: string(i.venue, 200), location: string(i.location, 200), role: opt(i.role, 200), startTime: opt(i.startTime, 10), endTime: opt(i.endTime, 10), description: opt(i.description, 4000), image: i.image ? photo(i.image) : undefined, useVenuePhoto: i.useVenuePhoto === false ? false : undefined, url: i.url ? safeLink(i.url) : undefined };
     }) };
     default: throw new Error('Unknown content block.');
   }
