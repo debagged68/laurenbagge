@@ -138,7 +138,12 @@
     "playLabel": "Play carousel",
     "previousLabel": "Previous photos",
     "nextLabel": "Next photos",
-    "previewLabel": "Preview photos — photographer credits to confirm"
+    "previewLabel": "Preview photos — photographer credits to confirm",
+    "widgetId": "5b6e2a56-c004-45bd-bb18-94daf0a95397",
+    "enableLiveLabel": "Load live Instagram feed",
+    "disableLiveLabel": "Disable live feed",
+    "liveNotice": "Live feed provided by Elfsight, which may use cookies.",
+    "liveUnavailableLabel": "Live feed unavailable. You can still visit Instagram or browse the photos below."
   },
   "contactAction": {
     "page": "contact",
