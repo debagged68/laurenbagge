@@ -3,14 +3,14 @@
  * Only factual, approved copy and assets may be marked published.
  */
 export type Photo = {
-  src: string; alt: string; width: number; height: number; credit?: string; sourceUrl?: string; sourceLabel?: string; reviewOnly?: boolean;
+  src: string; alt: string; width: number; height: number; credit?: string; caption?: string; sourceUrl?: string; sourceLabel?: string; reviewOnly?: boolean;
 };
 export type TextBlock = { type: 'text'; heading?: string; paragraphs: string[] };
 export type PhotoBlock = { type: 'photo'; image: Photo; caption?: string };
 export type LinkBlock = { type: 'links'; heading?: string; items: { label: string; url: string; description?: string }[] };
 export type EventBlock = {
   type: 'events'; heading?: string;
-  items: { title: string; date: string; endDate?: string; dateLabel: string; venue: string; location: string; role?: string; url?: string; startTime?: string; endTime?: string; description?: string }[];
+  items: { title: string; date: string; endDate?: string; dateLabel: string; venue: string; location: string; role?: string; url?: string; startTime?: string; endTime?: string; description?: string; image?: Photo }[];
 };
 export type QuoteBlock = { type: 'quote'; quote: string; attribution: string; url?: string };
 export type GalleryBlock = { type: 'gallery'; images: Photo[] };
@@ -18,7 +18,7 @@ export type Block = TextBlock | PhotoBlock | LinkBlock | EventBlock | QuoteBlock
 export type Page = {
   slug: string; label: string; title: string; description: string;
   published: boolean; navigation?: boolean; intro?: string; image?: Photo; blocks: Block[];
-  sections?: PageSection[]; contentSections?: ContentSection[]; showHeaderPhoto?: boolean; hideMediaBlocks?: boolean; layout?: "diary";
+  sections?: PageSection[]; contentSections?: ContentSection[]; showHeaderPhoto?: boolean; hideMediaBlocks?: boolean; layout?: "diary" | "mediaCarousel";
 };
 
 export type PageSection = 'heading' | 'content';

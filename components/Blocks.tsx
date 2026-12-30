@@ -10,12 +10,12 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
       case 'photo':
         return <section key={i}><Picture image={block.image} sizes={siteConfig.imageSizes.photo} />{block.caption && <p className="muted">{block.caption}</p>}</section>;
       case 'links':
-        return <section className="link-block" key={i}>{block.heading && <h2>{block.heading}</h2>}<ul className="item-list">{block.items.map(item => <li key={item.url}><a href={item.url}>{item.label} <span aria-hidden="true">↗</span></a>{item.description && <p>{item.description}</p>}</li>)}</ul></section>;
+        return <section className="link-block" key={i}>{block.heading && <h2>{block.heading}</h2>}<ul className="item-list">{block.items.map(item => <li key={item.url}><a className="button" href={item.url}>{item.label} <span aria-hidden="true">↗</span></a>{item.description && <p>{item.description}</p>}</li>)}</ul></section>;
       case 'events':
         return <section className="event-block" key={i}>{block.heading && <h2>{block.heading}</h2>}<ul className="item-list">{block.items.map(event => <li key={event.title + event.date}>
           <time dateTime={event.date}>{event.dateLabel}</time><h3>{event.title}</h3>
           <p>{[event.role, event.venue, event.location].filter(Boolean).join(' · ')}</p>
-          {event.url && <a href={event.url}>{labels.performanceDetails} <span aria-hidden="true">↗</span></a>}
+          {event.url && <a className="button" href={event.url}>{labels.performanceDetails} <span aria-hidden="true">↗</span></a>}
         </li>)}</ul></section>;
       case 'quote':
         return <figure className="review" key={i}><blockquote>{block.quote}</blockquote><figcaption>{block.url ? <a href={block.url}>{block.attribution}</a> : block.attribution}</figcaption></figure>;

@@ -33,7 +33,8 @@
     "slug": "media",
     "label": "Media",
     "title": "Media",
-    "description": "Performance recordings and video.",
+    "description": "Performance photography and recordings.",
+    "layout": "mediaCarousel",
     "published": false,
     "navigation": true,
     "blocks": []

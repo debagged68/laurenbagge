@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 const dir=mkdtempSync(join(tmpdir(),'lauren-cms-'));
 after(()=>rmSync(dir,{recursive:true,force:true}));
-const result=spawnSync(process.execPath,['node_modules/typescript/bin/tsc','--module','commonjs','--moduleResolution','node','--resolveJsonModule','--esModuleInterop','--skipLibCheck','--target','es2020','--outDir',dir,'lib/cms/model.ts','lib/cms/traffic-model.ts','lib/cms/enquiry-model.ts','lib/instagram.ts','content/design.ts'],{encoding:'utf8'});
+const result=spawnSync(process.execPath,['node_modules/typescript/bin/tsc','--module','commonjs','--moduleResolution','node','--resolveJsonModule','--esModuleInterop','--skipLibCheck','--target','es2020','--outDir',dir,'lib/cms/model.ts','lib/cms/traffic-model.ts','lib/cms/enquiry-model.ts','lib/instagram.ts','lib/diary.ts','content/design.ts'],{encoding:'utf8'});
 assert.equal(result.status,0,result.stdout+result.stderr);
 const require=createRequire(import.meta.url);
 const model=require(join(dir,'lib/cms/model.js'));
@@ -78,4 +78,31 @@ test('owner can publish only registered designs; Woodbine is the default',()=>{
   assert.ok(design.designs.every(theme=>design.isDesignId(theme.id)));
   assert.equal(design.isDesignId('unregistered'),false);
   assert.equal(design.isDesignId({id:'lauren-woodbine'}),false);
+});
+
+test('media carousel preserves captions and rejects more than 30 images across blocks',()=>{
+  const photo={src:'/images/portrait.jpg',alt:'Portrait',width:640,height:480,credit:'Photographer',caption:'Recital'};
+  const base=model.seedPage('media');
+  const data=model.validateContent('media',{...base,blocks:[{type:'gallery',images:Array.from({length:30},()=>photo)}]});
+  assert.equal(model.mediaPhotos(data).length,30);
+  assert.equal(model.mediaPhotos(data)[0].caption,'Recital');
+  assert.throws(()=>model.validateContent('media',{...data,image:photo}),/maximum of 30/);
+  assert.deepEqual(model.mediaPhotos({...base,blocks:[{type:'photo',image:photo,caption:'Legacy caption'}]}).map(p=>p.caption),['Legacy caption']);
+});
+test('schedule event photographs are subject to approval and valid date ranges',()=>{
+  const photo={src:'/images/event.jpg',alt:'Event',width:640,height:480,reviewOnly:true};
+  const item={title:'Recital',date:'2027-01-01',dateLabel:'',venue:'',location:'',image:photo,description:'Programme',url:'https://example.com'};
+  const data=model.validateContent('schedule',{...model.seedPage('schedule'),blocks:[{type:'events',items:[item]}]});
+  assert.equal(model.contentPhotos(data).length,1);
+  assert.equal(model.canPublish(data),false);
+  assert.throws(()=>model.validateContent('schedule',{...model.seedPage('schedule'),blocks:[{type:'events',items:[{...item,endDate:'2026-12-31'}]}]}),/End date/);
+});
+
+test('past engagement date uses London calendar day and end date for multi-day engagements',()=>{
+  const {isPast,upcoming}=require(join(dir,'lib/diary.js'));
+  const event={title:'Concert',date:'2027-06-03',dateLabel:'',venue:'',location:''};
+  const now=new Date('2027-06-03T23:30:00Z');
+  assert.equal(isPast(event,now),true);
+  assert.equal(isPast({...event,endDate:'2027-06-04'},now),false);
+  assert.equal(upcoming([event,{...event,date:'2027-06-04'}],now).length,1);
 });

@@ -64,8 +64,15 @@ function photo(v: unknown): Photo {
   if (!alt) throw new Error('Every image needs descriptive alternative text.');
   const credit = opt(a.credit, 300), reviewOnly = a.reviewOnly === true;
   if (!reviewOnly && !credit) throw new Error('Approved images need a photographer credit (or an explicit rights/credit statement).');
-  return { src, alt, width, height, credit, reviewOnly,
+  return { src, alt, width, height, credit, caption: opt(a.caption, 1000), reviewOnly,
     sourceUrl: a.sourceUrl ? safeLink(a.sourceUrl) : undefined, sourceLabel: opt(a.sourceLabel, 100) };
+}
+function validDate(date: string) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0,10) === date;
+}
+export const MEDIA_LIMIT = 30;
+export function mediaPhotos(c: { image?: Photo | null; blocks: Block[] }): Photo[] {
+  return [...(c.image?.src ? [c.image] : []), ...c.blocks.flatMap(b => b.type === "photo" && b.image.src ? [{...b.image, caption: b.caption || b.image.caption}] : b.type === "gallery" ? b.images.filter(p=>p.src) : [])];
 }
 function block(v: unknown): Block {
   const a = obj(v);
@@ -77,8 +84,10 @@ function block(v: unknown): Block {
     case 'links': return { type: 'links', heading: opt(a.heading, 150), items: list(a.items, 30, x => { const i = obj(x); return { label: string(i.label, 150), url: safeLink(i.url, true), description: opt(i.description, 2000) }; }) };
     case 'events': return { type: 'events', heading: opt(a.heading, 150), items: list(a.items, 50, x => {
       const i = obj(x); const date = string(i.date, 20);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0,10) !== date) throw new Error('Use a valid event date.');
-      return { title: string(i.title, 200), date, endDate: opt(i.endDate, 20), dateLabel: string(i.dateLabel, 100), venue: string(i.venue, 200), location: string(i.location, 200), role: opt(i.role, 200), startTime: opt(i.startTime, 10), endTime: opt(i.endTime, 10), description: opt(i.description, 4000), url: i.url ? safeLink(i.url) : undefined };
+      if (!validDate(date)) throw new Error('Use a valid event date.');
+      const endDate = opt(i.endDate, 20);
+      if (endDate && (!validDate(endDate) || endDate < date)) throw new Error('End date must be a valid date on or after the event date.');
+      return { title: string(i.title, 200), date, endDate, dateLabel: string(i.dateLabel, 100), venue: string(i.venue, 200), location: string(i.location, 200), role: opt(i.role, 200), startTime: opt(i.startTime, 10), endTime: opt(i.endTime, 10), description: opt(i.description, 4000), image: i.image ? photo(i.image) : undefined, url: i.url ? safeLink(i.url) : undefined };
     }) };
     default: throw new Error('Unknown content block.');
   }
@@ -94,12 +103,13 @@ export function validateContent(key: string, value: unknown): EditableContent {
     description: string(a.description, 500), intro: string(a.intro, 12000),
     image: a.image ? photo(a.image) : null, blocks: list(a.blocks, 40, block)
   };
+  if (pages.find(p=>p.slug===key)?.layout === 'mediaCarousel' && !('hero' in result) && contentPhotos(result).length > MEDIA_LIMIT) throw new Error('Media can contain a maximum of 30 photographs.');
   if (JSON.stringify(result).length > 130000) throw new Error('Page content is too large. Split long text or remove blocks.');
   return result;
 }
 export function contentPhotos(c: EditableContent): Photo[] {
   if ('hero' in c) return [c.hero, c.socialImage].filter((p): p is Photo => !!p);
-  return [...(c.image ? [c.image] : []), ...c.blocks.flatMap(b => b.type === 'photo' ? [b.image] : b.type === 'gallery' ? b.images : [])];
+  return [...(c.image ? [c.image] : []), ...c.blocks.flatMap(b => b.type === 'photo' ? [b.image] : b.type === 'gallery' ? b.images : b.type === 'events' ? b.items.flatMap(i => i.image ? [i.image] : []) : [])];
 }
 export const canPublish = (c: EditableContent) => !contentPhotos(c).some(p => p.reviewOnly);
 

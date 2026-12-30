@@ -14,7 +14,7 @@ export function ContactForm({email}:{email:string}) {
     } catch(e) {setError(true);setStatus(e instanceof Error?e.message:'Please email directly.');}finally{setBusy(false);}
   }
   return <section className="contact-region shell" aria-label="Professional enquiries">
-    <div className="contact-address"><h2>Get in touch</h2><p>For bookings, performances and professional enquiries:</p><a href={'mailto:'+email}>{email}</a></div>
+    <div className="contact-address"><h2>Get in touch</h2><p>For bookings, performances and professional enquiries:</p><a className="button" href={'mailto:'+email}>{email}</a></div>
     <form className="contact-form" onSubmit={submit}>
       <label>Name<input name="name" autoComplete="name" maxLength={100} required/></label>
       <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} required/></label>

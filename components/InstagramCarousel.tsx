@@ -17,7 +17,7 @@ function savePreference(value:'yes'|'no'){
 
 // Store only the visitor's choice, not an analytics identifier.
 export function InstagramPrivacyControl({config}:{config:Config}){
-  return <button type="button" onClick={()=>{savePreference('no');window.location.reload();}}>{config.disableLiveLabel}</button>;
+  return <button className="button" type="button" onClick={()=>{savePreference('no');window.location.reload();}}>{config.disableLiveLabel}</button>;
 }
 
 export function InstagramCarousel({config}:{config:Config}){
@@ -95,7 +95,7 @@ export function InstagramCarousel({config}:{config:Config}){
       <div className="instagram-controls">
         {widgetId&&!enabled&&<button type="button" onClick={enable}>{config.widgetCookiesDisabled?config.enableCookieFreeLabel:config.enableLiveLabel}</button>}
         {ready&&config.autoScrollMs>0&&!reducedMotion&&<button type="button" onClick={()=>setPaused(value=>!value)}>{paused?config.playLabel:config.pauseLabel}</button>}
-        <a href={config.profileUrl} className="instagram-profile">{config.profileLabel} ↗</a>
+        <a href={config.profileUrl} className="instagram-profile button">{config.profileLabel} ↗</a>
       </div>
     </div>
     {widgetId&&enabled&&<div className="shell" ref={container} aria-busy={!ready&&!failed}>

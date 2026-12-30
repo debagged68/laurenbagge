@@ -64,7 +64,7 @@ function renderSection(section: HomeSection, artist: Artist, pages: Page[]) {
       const images = page?.blocks.flatMap(block => block.type === 'gallery' ? block.images.filter(image => visiblePhoto(image)) : []) ?? [];
       if (!page || !images.length) return null;
       return <section key={section.id} data-home-section={section.id} className="home-gallery shell">
-        <div className="home-gallery-heading"><h2>{section.heading}</h2><Link href={'/' + page.slug}>{section.linkLabel}</Link></div>
+        <div className="home-gallery-heading"><h2>{section.heading}</h2><Link className="button" href={'/' + page.slug}>{section.linkLabel}</Link></div>
         <div className="gallery">{images.map(image => <Picture key={image.src} image={image} sizes="(max-width: 650px) 100vw, 50vw" />)}</div>
       </section>;
     }

@@ -2,23 +2,26 @@ import Link from 'next/link';
 import { labels, siteConfig, type Page } from '../content/site';
 import { Picture } from './Picture';
 import { Blocks } from './Blocks';
-import { siteReady } from '../lib/site';
+import { mediaPhotos, MEDIA_LIMIT } from '../lib/cms/model';
+import { MediaCarousel } from './MediaCarousel';
+import { siteReady, visiblePhoto } from '../lib/site';
 import { Diary, diaryItems, upcoming } from './Diary';
 
 export function PageSections({ page }: { page: Page }) {
   const sections = page.sections ?? siteConfig.pageDefaults.sections;
   const contentSections = page.contentSections ?? siteConfig.pageDefaults.contentSections;
   return <article className={'shell inner-page page-'+page.slug}>
+    <h1 className="visually-hidden">{page.title}</h1>
     {sections.map(section => {
-      if (section === 'heading') return <header key={section} className="page-heading" data-page-section={section}>
-        <h1>{page.title}<span className="period">.</span></h1>
+      if (section === 'heading' && (page.intro || (page.layout!=='mediaCarousel' && page.showHeaderPhoto!==false && visiblePhoto(page.image)))) return <header key={section} className="page-heading" data-page-section={section}>
         {page.intro && <p className="intro">{page.intro}</p>}
-        {page.showHeaderPhoto !== false && page.image && <Picture image={page.image} priority sizes={siteConfig.imageSizes.pageHeading} />}
+        {page.layout !== 'mediaCarousel' && page.showHeaderPhoto !== false && page.image && <Picture image={page.image} priority sizes={siteConfig.imageSizes.pageHeading} />}
       </header>;
       if (section === 'content') return <div key={section} className="page-content" data-page-section={section}>
         {contentSections.map(content => {
-          if (content === 'draft' && !page.published && !siteReady && page.layout !== 'diary' && page.slug !== 'contact') return <section key={content} className="draft"><h2>{labels.draftTitle}</h2><p>{labels.draftText}</p><Link href="/">{labels.returnHome}</Link></section>;
+          if (content === 'draft' && !page.published && !siteReady && page.layout !== 'diary' && page.layout !== 'mediaCarousel' && page.slug !== 'contact') return <section key={content} className="draft"><h2>{labels.draftTitle}</h2><p>{labels.draftText}</p><Link className="button" href="/">{labels.returnHome}</Link></section>;
           if (content === 'blocks') {
+            if (page.layout === 'mediaCarousel') return <div key={content}><MediaCarousel photos={mediaPhotos(page).filter(p=>!p.reviewOnly&&visiblePhoto(p)).slice(0,MEDIA_LIMIT)}/><Blocks blocks={page.blocks.filter(b=>b.type!=='photo'&&b.type!=='gallery')}/></div>;
             if (page.layout === 'diary') {
               const items=diaryItems(page.blocks), future=upcoming(items);
               const past=items.filter(x=>!future.includes(x)).sort((a,b)=>b.date.localeCompare(a.date));
