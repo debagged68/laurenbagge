@@ -42,5 +42,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "licenseLabel": "CC BY-SA 2.0 · unmodified"
     }
+  },
+  {
+    "kind": "production",
+    "names": ["Heritage Opera"],
+    "titles": ["Mansfield Park"],
+    "photo": {
+      "src": "/images/venues/boughton-house.jpg",
+      "alt": "Boughton House, Northamptonshire, where Heritage Opera premiered Mansfield Park in 2011",
+      "width": 800,
+      "height": 531,
+      "credit": "Philip Halling / North front, Boughton House",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boughton_House.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "licenseLabel": "CC BY-SA 2.0 · unmodified"
+    }
   }
 ]

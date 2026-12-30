@@ -177,7 +177,14 @@ test('venue photographs match verified venues, preserve owner overrides and can 
   assert.ok(isVenuePhoto(photo));
   assert.equal(suggestedVenuePhoto({...event,venue:'Company',location:'Royal College of Music, London'}).src,'/images/venues/royal-college-of-music.jpg');
   assert.equal(eventPhoto({...event,venue:'Heritage Opera',location:'Burrington'}),undefined);
+  const mansfield=eventPhoto({...event,title:'Mansfield Park',venue:'Heritage Opera',location:'Burrington'});
+  assert.equal(mansfield.src,'/images/venues/boughton-house.jpg');
+  assert.equal(mansfield.subjectTitle,undefined);
+  assert.equal(mansfield.licenseUrl,'https://creativecommons.org/licenses/by-sa/2.0/');
+  assert.equal(eventPhoto({...event,title:'Mansfield Park',venue:'Different Company',location:'Burrington'}),undefined);
+  assert.equal(eventPhoto({...event,title:'Mansfield Park',venue:'Heritage Opera',location:'Wigmore Hall'}).src,'/images/venues/wigmore-hall.jpg');
   assert.equal(eventPhoto({...event,venue:'London Philharmonia',location:'Trianon Convention Centre, Mauritius'}).src,'/images/venues/philharmonia-orchestra.jpg');
+  assert.equal(eventPhoto({...event,role:'London Philharmonia',venue:'Trianon Convention Centre',location:'Mauritius'}).src,'/images/venues/philharmonia-orchestra.jpg');
   assert.equal(eventPhoto({...event,venue:'London Philharmonia',location:'Wigmore Hall'}).src,'/images/venues/wigmore-hall.jpg');
   assert.equal(eventPhoto({...event,venue:'London Philharmonic Orchestra',location:'Unknown'}),undefined);
   assert.equal(eventPhoto({...event,useVenuePhoto:false}),undefined);
