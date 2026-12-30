@@ -1341,7 +1341,7 @@
       {
         "selector": ".diary-card-with-photo",
         "declarations": {
-          "grid-template-columns": "minmax(0, 1.05fr) minmax(0, 1fr)",
+          "grid-template-columns": "minmax(0, 1.05fr) minmax(0, 3.05fr)",
           "gap": "clamp(1.5rem,4vw,3.5rem)"
         }
       },
@@ -1385,9 +1385,12 @@
         "selector": ".diary-card-photo .diary-card-date",
         "declarations": {
           "position": "absolute",
-          "left": "1rem",
-          "top": "1rem",
-          "z-index": "1"
+          "left": ".5rem",
+          "top": ".5rem",
+          "z-index": "1",
+          "padding": ".45rem .6rem",
+          "font-size": ".8rem",
+          "max-width": "calc(100% - 1rem)"
         }
       },
       {
@@ -1495,6 +1498,13 @@
           "grid-template-columns": "minmax(0,1fr)"
         },
         "media": "(max-width: 760px)"
+      },
+      {
+        "selector": ".diary-card-photo",
+        "declarations": {
+          "width": "50%"
+        },
+        "media": "(max-width: 720px)"
       }
     ]
   },
