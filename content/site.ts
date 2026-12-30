@@ -42,7 +42,7 @@ type SiteConfig = {
   labels: {
     skip: string; navigation: string; home: string; draftSite: string; draftTitle: string;
     draftText: string; returnHome: string; notFoundTitle: string; notFoundText: string;
-    photographyCredit: string; performanceDetails: string; imageReview: string; instagramPhotoLink: string; scrollToBio: string;
+    photographyCredit: string; schedulePhotoTreatment: string; performanceDetails: string; imageReview: string; instagramPhotoLink: string; scrollToBio: string;
   };
   contactAction: { page: string; label: string; context: string };
   mediaCarousel: { heading: string; trackLabel: string; viewPhotoLabel: string; previousLabel: string; nextLabel: string; imageSizes: string; autoScrollMs: number };

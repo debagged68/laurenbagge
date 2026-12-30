@@ -1456,13 +1456,9 @@
           "height": "auto",
           "aspect-ratio": "4 / 3",
           "object-fit": "cover",
+          "object-position": "center",
+          "filter": "grayscale(1)",
           "display": "block"
-        }
-      },
-      {
-        "selector": ".diary-card-venue-photo .picture img",
-        "declarations": {
-          "object-fit": "contain"
         }
       },
       {

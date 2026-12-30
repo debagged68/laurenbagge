@@ -4,10 +4,12 @@ import { visiblePhoto } from '../lib/site';
 import { instagramPostUrl } from '../lib/instagram';
 import { labels, siteConfig, type Photo } from '../content/site';
 
-export function Picture({ image, priority = false, sizes = siteConfig.imageSizes.default }: { image: Photo; priority?: boolean; sizes?: string }) {
+export function Picture({ image, priority = false, sizes = siteConfig.imageSizes.default, displayTreatment }: { image: Photo; priority?: boolean; sizes?: string; displayTreatment?: string }) {
   if (!visiblePhoto(image)) return null;
   const instagram=instagramPostUrl(image.sourceUrl);
   const imageElement=<Image src={image.src} alt={image.alt} width={image.width} height={image.height} priority={priority} sizes={sizes} unoptimized={image.src.startsWith('/api/media/') || isVenuePhoto(image)} />;
+  const licenseLabel=image.licenseLabel ?? image.licenseUrl;
+  const displayLicenseLabel=displayTreatment ? licenseLabel?.replace(/\s*·\s*unmodified$/i, '') : licenseLabel;
   const hideCredit=instagram||image.src.startsWith('/images/instagram/');
   return <figure className="picture">
     {instagram?<a className="picture-instagram-source" href={image.sourceUrl} aria-label={image.alt+' — '+labels.instagramPhotoLink} data-no-analytics>{imageElement}</a>:imageElement}
@@ -16,7 +18,7 @@ export function Picture({ image, priority = false, sizes = siteConfig.imageSizes
       {!hideCredit&&<>
         {image.credit && <span>{labels.photographyCredit} {image.credit} </span>}
         {image.sourceUrl && <a href={image.sourceUrl} data-no-analytics>{image.sourceLabel ?? image.sourceUrl}</a>}
-        {image.licenseUrl && <span> · <a href={image.licenseUrl} data-no-analytics>{image.licenseLabel ?? image.licenseUrl}</a></span>}
+        {image.licenseUrl && <span> · <a href={image.licenseUrl} data-no-analytics>{displayLicenseLabel}</a>{displayTreatment&&<> · {displayTreatment}</>}</span>}
         {image.reviewOnly && <span className="image-review">{labels.imageReview}</span>}
       </>}
     </figcaption>}

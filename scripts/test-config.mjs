@@ -103,3 +103,16 @@ test('Woodbine intro and diary date colours match the compact gallery layout',()
   const site=JSON.parse(readFileSync(new URL('../config/site.json',import.meta.url),'utf8'));
   assert.equal(site.mediaCarousel.autoScrollMs,site.instagramCarousel.autoScrollMs);
 });
+
+test('all schedule photographs use a uniform monochrome frame without changing the date overlay',()=>{
+  const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
+  const rule=registry.shared.rules.find(r=>r.selector==='.diary-card-photo .picture img');
+  assert.equal(rule.declarations.width,'100%');
+  assert.equal(rule.declarations['aspect-ratio'],'4 / 3');
+  assert.equal(rule.declarations['object-fit'],'cover');
+  assert.equal(rule.declarations.filter,'grayscale(1)');
+  assert.ok(!registry.shared.rules.some(r=>r.selector==='.diary-card-venue-photo .picture img'));
+  const date=registry.shared.rules.find(r=>r.selector==='.diary-card-photo .diary-card-date');
+  assert.equal(date.declarations.position,'absolute');
+  assert.equal(date.declarations.filter,undefined);
+});
