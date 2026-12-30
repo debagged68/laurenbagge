@@ -143,6 +143,7 @@
     "enableLiveLabel": "Load live Instagram feed",
     "disableLiveLabel": "Disable live feed",
     "liveNotice": "Live feed provided by Elfsight, which may use cookies.",
+    "liveLoadingLabel": "Loading the latest Instagram posts…",
     "liveUnavailableLabel": "Live feed unavailable. You can still visit Instagram or browse the photos below."
   },
   "contactAction": {

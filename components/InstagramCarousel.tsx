@@ -30,9 +30,14 @@ export function InstagramCarousel({photos,config}:{photos:Photo[];config:Config}
     const check=()=>{
       // Wait for visible feed media rather than treating the platform script itself as a successful load.
       const large=(node:Element)=>{const rect=node.getBoundingClientRect();return rect.width>=80&&rect.height>=80;};
-      const hasMedia=Array.from(element.querySelectorAll('img')).some(img=>img.complete&&img.naturalWidth>0&&large(img))
-        ||Array.from(element.querySelectorAll('iframe')).some(large)
-        ||Array.from(element.querySelectorAll<HTMLElement>('[style*="background-image"]')).some(node=>large(node)&&node.style.backgroundImage.includes('url('));
+      const containsMedia=(root:Element|ShadowRoot):boolean=>{
+        if(Array.from(root.querySelectorAll('img')).some(img=>img.complete&&img.naturalWidth>0&&large(img))
+          ||Array.from(root.querySelectorAll('iframe')).some(large)
+          ||Array.from(root.querySelectorAll<HTMLElement>('[style*="background-image"]')).some(node=>large(node)&&node.style.backgroundImage.includes('url(')))return true;
+        // Elfsight renders its live posts inside an open shadow root. Ordinary DOM queries miss them.
+        return Array.from(root.querySelectorAll('*')).some(node=>node.shadowRoot!==null&&containsMedia(node.shadowRoot));
+      };
+      const hasMedia=containsMedia(element);
       if(hasMedia){setLiveReady(true);setLiveFailed(false);}
     };
     const observer=new MutationObserver(check);
@@ -80,7 +85,7 @@ export function InstagramCarousel({photos,config}:{photos:Photo[];config:Config}
     {widgetId&&liveEnabled&&<div className="shell" ref={liveContainer}>
       <Script id="elfsight-platform" src="https://elfsightcdn.com/platform.js" strategy="afterInteractive" onError={()=>setLiveFailed(true)}/>
       <div className={`elfsight-app-${widgetId}`} data-elfsight-app-lazy="" />
-      {liveFailed&&!liveReady&&<p role="status">{config.liveUnavailableLabel}</p>}
+      {!liveReady&&<p role="status">{liveFailed?config.liveUnavailableLabel:config.liveLoadingLabel}</p>}
     </div>}
     {!liveReady&&photos.length>0&&<div className="instagram-viewport shell" ref={viewport} onPointerEnter={e=>{if(e.pointerType==='mouse')setHover(true);}} onPointerLeave={()=>setHover(false)} onPointerDown={()=>setPaused(true)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false);}} aria-label={config.heading+' photos'}>
       <div className="instagram-track">{Array.from({length:moving&&!reduced?4:1},(_,copy)=><div className="instagram-group" key={copy} ref={copy===0?group:undefined} aria-hidden={copy!==0||undefined}>
