@@ -153,7 +153,10 @@
       ".es-carousel-layout-container .es-card-media { aspect-ratio: 1 / 1 !important; padding: 0 !important; height: auto !important; }",
       ".es-carousel-layout-container .es-media-container-inner, .es-carousel-layout-container .es-media-image-container { width: 100% !important; height: 100% !important; }",
       ".es-carousel-layout-container .es-media-image { width: 100% !important; height: 100% !important; object-fit: cover !important; }",
-      ".es-carousel-arrow-control { background: var(--paper, #fff) !important; color: var(--ink, #3D2D2E) !important; border: 1px solid var(--line, #ddd) !important; box-shadow: none !important; }",
+      ".es-carousel-arrow-control { background: var(--paper, #fff) !important; color: var(--carousel-arrow, #77202F) !important; border: 1px solid var(--line, #ddd) !important; box-shadow: none !important; }",
+      ".es-carousel-arrow-control svg { color: var(--carousel-arrow, #77202F) !important; }",
+      ".es-carousel-arrow-control svg[fill]:not([fill=\"none\"]), .es-carousel-arrow-control svg [fill]:not([fill=\"none\"]) { fill: var(--carousel-arrow, #77202F) !important; }",
+      ".es-carousel-arrow-control svg[stroke]:not([stroke=\"none\"]), .es-carousel-arrow-control svg [stroke]:not([stroke=\"none\"]) { stroke: var(--carousel-arrow, #77202F) !important; }",
       "@media (prefers-reduced-motion: reduce) { .es-carousel-layout-container .swiper-wrapper { transition-duration: 0ms !important; } }"
     ]
   },

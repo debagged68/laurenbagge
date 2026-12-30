@@ -12,6 +12,7 @@
       "--muted": "#56645b",
       "--line": "#d9d9cd",
       "--accent": "#a4633e",
+      "--carousel-arrow": "#77202F",
       "--serif": "Georgia, 'Times New Roman', serif",
       "--sans": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
     },
@@ -1369,7 +1370,7 @@
           "border-radius": "50%",
           "border": "1px solid var(--line)",
           "background": "var(--paper)",
-          "color": "var(--ink)",
+          "color": "var(--carousel-arrow)",
           "font-size": "1.65rem",
           "line-height": "1",
           "cursor": "pointer",
@@ -1480,9 +1481,10 @@
           "font-weight": "400",
           "line-height": "1.25",
           "color": "#fff",
-          "background": "var(--ink)",
+          "background": "transparent",
+          "text-shadow": "0 0 1px var(--ink), 0 1px 2px var(--ink)",
           "margin-top": "0",
-          "padding": ".25rem .35rem",
+          "padding": ".25rem 0",
           "overflow-wrap": "anywhere"
         }
       },
