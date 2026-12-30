@@ -31,3 +31,13 @@ test('new page and design can be added using configuration alone', () => {
     assert.notEqual(run().status,0,'Unknown default must be rejected');
   } finally {rmSync(tmp,{recursive:true,force:true});}
 });
+
+test('Woodbine hero title splits at the portrait boundary and the arrow stays centered',()=>{
+  const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
+  const theme=registry.themes.find(t=>t.id==='lauren-woodbine');
+  const last=(selector,media)=>theme.rules.filter(r=>r.selector===selector&&r.media===media).at(-1).declarations;
+  assert.equal(last('.hero h1').transform,'translateY(50%)');
+  assert.equal(last('.hero h1').color,'var(--rhubarb)');
+  assert.equal(last('.hero-scroll').left,'50%');
+  assert.equal(last('.hero-scroll','(max-width: 720px)').left,'50%');
+});

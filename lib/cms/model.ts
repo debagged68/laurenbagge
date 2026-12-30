@@ -2,7 +2,7 @@ import { artist, pages, type Block, type Photo } from '../../content/site';
 
 export type LinkItem = { label: string; url: string };
 export type HomeContent = {
-  description: string; homeIntro: string; hero: Photo | null; socialImage: Photo | null;
+  description: string; homeIntro: string; hero: Photo | null; socialImage: Photo | null; biographyPhoto?: Photo | null;
   links: LinkItem[]; contactLinks: LinkItem[]; contactEmail: string;
 };
 export type PageContent = { description: string; intro: string; image: Photo | null; blocks: Block[] };
@@ -98,6 +98,7 @@ export function validateContent(key: string, value: unknown): EditableContent {
   const result: EditableContent = key === 'home' ? {
     description: string(a.description, 500), homeIntro: string(a.homeIntro, 12000),
     hero: a.hero ? photo(a.hero) : null, socialImage: a.socialImage ? photo(a.socialImage) : null,
+    biographyPhoto: a.biographyPhoto === undefined ? undefined : a.biographyPhoto === null ? null : photo(a.biographyPhoto),
     links: links(a.links), contactLinks: links(a.contactLinks, true), contactEmail: a.contactEmail === undefined ? seedHome.contactEmail : validateEmail(a.contactEmail)
   } : {
     description: string(a.description, 500), intro: string(a.intro, 12000),
@@ -108,7 +109,7 @@ export function validateContent(key: string, value: unknown): EditableContent {
   return result;
 }
 export function contentPhotos(c: EditableContent): Photo[] {
-  if ('hero' in c) return [c.hero, c.socialImage].filter((p): p is Photo => !!p);
+  if ('hero' in c) return [c.hero, c.socialImage, c.biographyPhoto].filter((p): p is Photo => !!p);
   return [...(c.image ? [c.image] : []), ...c.blocks.flatMap(b => b.type === 'photo' ? [b.image] : b.type === 'gallery' ? b.images : b.type === 'events' ? b.items.flatMap(i => i.image ? [i.image] : []) : [])];
 }
 export const canPublish = (c: EditableContent) => !contentPhotos(c).some(p => p.reviewOnly);
@@ -119,8 +120,9 @@ export function publishHome(draft: HomeContent, previous: HomeContent | null) {
     photo?.reviewOnly ? (old && !old.reviewOnly ? old : null) : photo;
   const hero = retainApproved(draft.hero, previous?.hero);
   const socialImage = retainApproved(draft.socialImage, previous?.socialImage);
+  const biographyPhoto = draft.biographyPhoto?.reviewOnly ? previous?.biographyPhoto : draft.biographyPhoto;
   return {
-    published: { ...draft, hero, socialImage },
+    published: { ...draft, hero, socialImage, biographyPhoto },
     previewSeedHero: !hero && !!draft.hero?.reviewOnly && draft.hero.src === seedHome.hero?.src
   };
 }

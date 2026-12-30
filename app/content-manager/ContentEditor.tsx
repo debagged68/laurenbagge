@@ -1,7 +1,7 @@
 'use client';
 import { useState, type ReactNode } from 'react';
 import { pages, type Block, type Photo } from '../../content/site';
-import { canPublish, MEDIA_LIMIT, mediaPhotos, type ContentRecord, type EditableContent, type HomeContent, type PageContent, type LinkItem } from '../../lib/cms/model';
+import { canPublish, contentPhotos, MEDIA_LIMIT, mediaPhotos, type ContentRecord, type EditableContent, type HomeContent, type PageContent, type LinkItem } from '../../lib/cms/model';
 
 type FieldProps={label:string;value:string;onChange:(v:string)=>void;long?:boolean;placeholder?:string;type?:string};
 function Field({label,value,onChange,long,placeholder,type='text'}:FieldProps) {
@@ -84,10 +84,10 @@ function PageEditor({value,onChange,pageKey}:{value:PageContent;onChange:(v:Page
     <div className="studio-actions"><label>Content type <select value={type} onChange={e=>setType(e.target.value as Block['type'])}>{availableTypes.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><button type="button" className="studio-secondary" onClick={()=>setBlocks([...value.blocks,newBlock(type)])}>+ Add content</button></div></Section>
   </>;
 }
-function HomeEditor({value,onChange}:{value:HomeContent;onChange:(v:HomeContent)=>void}){
+function HomeEditor({value,onChange,availablePhotos}:{value:HomeContent;onChange:(v:HomeContent)=>void;availablePhotos:Photo[]}){
   return <>
     <Section title="Homepage copy"><Field label="Search description" value={value.description} onChange={description=>onChange({...value,description})}/><Field label="Introduction" long value={value.homeIntro} onChange={homeIntro=>onChange({...value,homeIntro})}/></Section>
-    <Section title="Photography"><PhotoEditor title="Main portrait" value={value.hero} onChange={hero=>onChange({...value,hero})}/><PhotoEditor title="Social sharing image" value={value.socialImage} onChange={socialImage=>onChange({...value,socialImage})}/></Section>
+    <Section title="Photography"><PhotoEditor title="Main portrait" value={value.hero} onChange={hero=>onChange({...value,hero})}/><div className="studio-repeat"><PhotoEditor title="Biography preview photo (beside introduction)" value={value.biographyPhoto??null} onChange={biographyPhoto=>onChange({...value,biographyPhoto})}/><label className="studio-field">Choose an existing CMS photograph<select value="" onChange={e=>{const chosen=availablePhotos[Number(e.target.value)];if(e.target.value!==''&&chosen)onChange({...value,biographyPhoto:{...chosen}});}}><option value="">Choose an existing photo…</option>{availablePhotos.map((p,i)=><option key={p.src} value={i}>{p.alt||p.src.split('/').pop()}</option>)}</select></label><div className="studio-actions"><button type="button" className="studio-secondary" onClick={()=>onChange({...value,biographyPhoto:undefined})}>Use automatic photo from Photos</button><button type="button" className="studio-secondary" onClick={()=>onChange({...value,biographyPhoto:null})}>Show no photo</button></div><p>{value.biographyPhoto===undefined?'Using the automatic photo from Photos.':value.biographyPhoto===null?'No biography preview photo selected.':'Selected photo will appear next to the homepage introduction after publishing.'}</p></div><PhotoEditor title="Social sharing image" value={value.socialImage} onChange={socialImage=>onChange({...value,socialImage})}/></Section>
     <Section title="Contact actions"><Field label="Professional email address displayed on Contact" value={value.contactEmail??""} onChange={contactEmail=>onChange({...value,contactEmail})}/><p>The form notification email is configured in AWS. If this address changes, update the notification subscription as well.</p><p>Add professional email, WhatsApp and social destinations. These links appear on the home page, Contact page and footer. Only add contact details approved for public use.</p><LinksEditor items={value.contactLinks} onChange={items=>onChange({...value,contactLinks:items as LinkItem[]})}/></Section>
     <Section title="Social profiles"><LinksEditor items={value.links} onChange={items=>onChange({...value,links:items as LinkItem[]})}/></Section>
   </>;
@@ -113,7 +113,7 @@ export default function ContentEditor({records,labels}:{records:ContentRecord[];
     <div className="studio-edit-title"><div><h1>{labels[key]}</h1><p>{dirty?'Unsaved changes':current.updatedAt?'Last saved '+new Date(current.updatedAt).toLocaleString('en-GB'):'Initial content'}{current.publishedAt?' · Published '+new Date(current.publishedAt).toLocaleDateString('en-GB'):''}</p></div></div>
     {key==='home'&&<p className="studio-note">Publish updates the homepage text and approved photos. Unapproved photos stay in draft. Save draft does not change the public site.</p>}
     {key==='photos'&&<p>Images in this page’s photo gallery with an Instagram post link also appear in the Instagram carousel across the public site. Publish approved photos to update the carousel.</p>}
-    {key==='home'?<HomeEditor value={value as HomeContent} onChange={setValue}/>:<PageEditor pageKey={key} value={value as PageContent} onChange={setValue}/>}
+    {key==='home'?<HomeEditor value={value as HomeContent} onChange={setValue} availablePhotos={Array.from(new Map(all.flatMap(r=>contentPhotos(r.draft)).filter(p=>p.src).map(p=>[p.src,p])).values())}/>:<PageEditor pageKey={key} value={value as PageContent} onChange={setValue}/>}
     <div className="studio-save"><div className="studio-actions"><button disabled={busy} className="studio-secondary" onClick={()=>save('save')}>Save draft</button><button disabled={busy} className="studio-primary" onClick={()=>save('publish')}>Publish</button>{key!=='home'&&current.published&&<button disabled={busy} className="studio-danger" onClick={()=>save('unpublish')}>Unpublish</button>}</div>
       {message&&<p role={error?'alert':'status'} className={error?'studio-error':'studio-success'}>{message}</p>}</div>
   </div></div>;

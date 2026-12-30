@@ -23,7 +23,7 @@ export function InstagramPrivacyControl({config}:{config:Config}){
 export function InstagramCarousel({config}:{config:Config}){
   const container=useRef<HTMLDivElement>(null);
   const [enabled,setEnabled]=useState(false),[ready,setReady]=useState(false),[failed,setFailed]=useState(false);
-  const [paused,setPaused]=useState(false),[reducedMotion,setReducedMotion]=useState(false);
+  const [reducedMotion,setReducedMotion]=useState(false);
   const widgetId=config.widgetId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(config.widgetId)?config.widgetId:undefined;
   useEffect(()=>{
     const preference=readPreference();
@@ -69,32 +69,35 @@ export function InstagramCarousel({config}:{config:Config}){
   },[]);
   useEffect(()=>{
     const element=container.current;
-    if(!element||!ready||paused||reducedMotion||!config.autoScrollMs)return;
+    if(!element||!ready||reducedMotion||!config.autoScrollMs)return;
     let visible=false, direction:'next'|'previous'='next';
     const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{threshold:.25});
     observer.observe(element);
-    const pauseForInteraction=()=>setPaused(true);
-    element.addEventListener('pointerdown',pauseForInteraction);
     // Advance the widget via its actual visible navigation controls, not
     // by duplicating slides. Reverse at either end of the finite carousel.
     const timer=window.setInterval(()=>{
       if(!visible||document.hidden||element.matches(':hover')||element.contains(document.activeElement))return;
-      const root=element.querySelector('.es-embed-root')?.shadowRoot;
-      if(!root)return;
-      const find=(side:'next'|'previous')=>root.querySelector<HTMLElement>('.es-carousel-arrow-control-container-'+side);
-      const available=(button:HTMLElement|null)=>button?.getAttribute('aria-disabled')==='false'&&getComputedStyle(button).visibility!=='hidden';
+      // The widget can replace or nest shadow roots during updates. Find its
+      // current navigation control rather than keeping a stale reference.
+      const findIn=(root:Element|ShadowRoot,selector:string):HTMLElement|null=>{
+        const direct=root.querySelector<HTMLElement>(selector);
+        if(direct)return direct;
+        for(const node of root.querySelectorAll('*'))if(node.shadowRoot){const nested=findIn(node.shadowRoot,selector);if(nested)return nested;}
+        return null;
+      };
+      const find=(side:'next'|'previous')=>findIn(element,'.es-carousel-arrow-control-container-'+side);
+      const available=(button:HTMLElement|null)=>!!button && button.getAttribute('aria-disabled')!=='true' && !button.hasAttribute('disabled') && button.getBoundingClientRect().width>0 && getComputedStyle(button).visibility!=='hidden';
       let button=find(direction);
       if(!available(button)){direction=direction==='next'?'previous':'next';button=find(direction);}
       if(available(button))button?.click();
     },Math.max(3000,config.autoScrollMs));
-    return()=>{observer.disconnect();window.clearInterval(timer);element.removeEventListener('pointerdown',pauseForInteraction);};
-  },[ready,paused,reducedMotion,config.autoScrollMs]);
+    return()=>{observer.disconnect();window.clearInterval(timer);};
+  },[ready,reducedMotion,config.autoScrollMs]);
   return <section className="instagram-section" aria-label={config.heading}>
     <div className="instagram-heading shell">
       <h2>{config.heading}</h2>
       <div className="instagram-controls">
         {widgetId&&!enabled&&<button type="button" onClick={enable}>{config.widgetCookiesDisabled?config.enableCookieFreeLabel:config.enableLiveLabel}</button>}
-        {ready&&config.autoScrollMs>0&&!reducedMotion&&<button type="button" onClick={()=>setPaused(value=>!value)}>{paused?config.playLabel:config.pauseLabel}</button>}
         <a href={config.profileUrl} className="instagram-profile button">{config.profileLabel} ↗</a>
       </div>
     </div>

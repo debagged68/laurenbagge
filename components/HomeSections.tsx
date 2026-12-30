@@ -6,7 +6,7 @@ import { Picture } from './Picture';
 import { Blocks } from './Blocks';
 import { Diary, diaryItems, upcoming } from './Diary';
 
-type Artist = { contactLinks: {label:string;url:string}[]; description: string; name: string; nameParts: string[]; profession: string; homeIntro: string; hero: Photo | null };
+type Artist = { contactLinks: {label:string;url:string}[]; description: string; name: string; nameParts: string[]; profession: string; homeIntro: string; hero: Photo | null; biographyPhoto?: Photo | null };
 function renderSection(section: HomeSection, artist: Artist, pages: Page[]) {
   const contactPage=pages.find(page=>page.slug===siteConfig.contactAction.page);
   switch (section.type) {
@@ -30,10 +30,10 @@ function renderSection(section: HomeSection, artist: Artist, pages: Page[]) {
       const bio = pages.find(p=>p.slug===section.sourcePage);
       if (!bio) return null;
       const imagePage=pages.find(p=>p.slug===section.imageSourcePage);
-      const image=imagePage?.blocks.flatMap(b=>b.type==='photo'?[b.image]:b.type==='gallery'?b.images:[]).find(p=>visiblePhoto(p));
+      const image=artist.biographyPhoto === undefined ? imagePage?.blocks.flatMap(b=>b.type==='photo'?[b.image]:b.type==='gallery'?b.images:[]).find(p=>visiblePhoto(p)) : visiblePhoto(artist.biographyPhoto);
       const excerpt = artist.homeIntro || bio.intro || bio.blocks.flatMap(b=>b.type==='text'?b.paragraphs:[]).slice(0,2).join('\n\n') || artist.description;
-      return <section key={section.id} data-home-section={section.id} className="biography-preview shell" id={section.id} aria-label={bio.label}>
-        <div className="biography-overview">{image&&<Picture image={image} sizes="(max-width: 720px) 100vw, 50vw"/>}</div>
+      return <section key={section.id} data-home-section={section.id} className={'biography-preview shell'+(image?'':' biography-preview-no-image')} id={section.id} aria-label={bio.label}>
+        {image&&<div className="biography-overview"><Picture image={image} sizes="(max-width: 720px) 100vw, 50vw"/></div>}
         <div className="biography-excerpt">{section.heading&&<h2>{section.heading}</h2>}{excerpt.split(/\n\n+/).filter(Boolean).map((p,i)=><p key={i}>{p}</p>)}<div className="biography-actions"><Link className="button" href={'/'+bio.slug}>{section.linkLabel}</Link>{section.showContactAction!==false&&contactPage&&<Link className="button biography-contact-button" href={'/'+contactPage.slug}>{siteConfig.contactAction.label}</Link>}</div></div>
       </section>;
     }

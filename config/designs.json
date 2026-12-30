@@ -1430,6 +1430,12 @@
         "declarations": {
           "border-radius": "999px"
         }
+      },
+      {
+        "selector": ".biography-preview-no-image",
+        "declarations": {
+          "grid-template-columns": "minmax(0,1fr)"
+        }
       }
     ]
   },
@@ -4224,14 +4230,14 @@
             "position": "absolute",
             "left": "clamp(1.2rem,7vw,7rem)",
             "bottom": "0",
-            "max-width": "calc(100% - 2 * clamp(1.2rem,7vw,7rem) - var(--hero-arrow-size))",
+            "max-width": "calc(100% - 2 * clamp(1.2rem,7vw,7rem))",
             "font-size": "var(--hero-name-size)",
             "line-height": ".9",
             "margin": "0",
-            "transform": "translateY(75%)",
+            "transform": "translateY(50%)",
             "letter-spacing": "-.055em",
-            "color": "var(--fairy-pale)",
-            "text-shadow": "0 2px 18px rgba(0,0,0,.38)",
+            "color": "var(--rhubarb)",
+            "text-shadow": "none",
             "white-space": "nowrap",
             "z-index": "2"
           }
@@ -4253,7 +4259,7 @@
           "declarations": {
             "position": "absolute",
             "left": "clamp(1.2rem,7vw,7rem)",
-            "bottom": "calc(var(--hero-name-size) * .72 + 1.25rem)",
+            "bottom": "calc(var(--hero-name-size) * .9 + 1rem)",
             "margin": "0",
             "color": "var(--fairy-pale)",
             "text-shadow": "0 1px 8px rgba(0,0,0,.7)"
@@ -4262,12 +4268,12 @@
         {
           "selector": ".hero-scroll",
           "declarations": {
-            "left": "auto",
-            "right": "clamp(1.2rem,6vw,6rem)",
+            "left": "50%",
+            "right": "auto",
             "width": "var(--hero-arrow-size)",
             "height": "var(--hero-arrow-size)",
             "bottom": "calc(var(--hero-arrow-size) * -.5)",
-            "transform": "none",
+            "transform": "translateX(-50%)",
             "pointer-events": "auto",
             "z-index": "4"
           }
@@ -4327,7 +4333,7 @@
           "selector": ".hero h1",
           "declarations": {
             "left": "1.2rem",
-            "max-width": "calc(100% - 2.4rem - var(--hero-arrow-size))"
+            "max-width": "calc(100% - 2.4rem)"
           },
           "media": "(max-width: 720px)"
         },
@@ -4350,7 +4356,10 @@
         {
           "selector": ".hero-scroll",
           "declarations": {
-            "right": "1rem"
+            "right": "auto",
+            "left": "50%",
+            "transform": "translateX(-50%)",
+            "bottom": "calc(var(--hero-name-size) * .9 + 3rem)"
           },
           "media": "(max-width: 720px)"
         },
@@ -4360,6 +4369,25 @@
             "padding-top": "calc(var(--hero-name-size) * 1.35 + 2rem)"
           },
           "media": "(max-width: 720px)"
+        },
+        {
+          "selector": ".hero-scroll .hero-arrow",
+          "declarations": {
+            "margin-left": "0"
+          }
+        },
+        {
+          "selector": ".biography-preview-no-image",
+          "declarations": {
+            "grid-template-columns": "minmax(0,1fr)"
+          }
+        },
+        {
+          "selector": ".biography-preview-no-image .biography-excerpt",
+          "declarations": {
+            "width": "min(100%, 780px)",
+            "margin-inline": "auto"
+          }
         }
       ],
       "home": {

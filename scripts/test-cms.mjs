@@ -106,3 +106,20 @@ test('past engagement date uses London calendar day and end date for multi-day e
   assert.equal(isPast({...event,endDate:'2027-06-04'},now),false);
   assert.equal(upcoming([event,{...event,date:'2027-06-04'}],now).length,1);
 });
+
+test('home biography photo can be selected, removed or left on automatic without disclosing drafts',()=>{
+  const photo={src:'/api/media/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.webp',alt:'Biography portrait',width:640,height:480,credit:'Photographer',reviewOnly:false};
+  const initial=model.seedRecord('home');
+  const legacy=model.validateContent('home',initial.draft);
+  assert.equal(legacy.biographyPhoto,undefined);
+  const draft=model.validateContent('home',{...initial.draft,biographyPhoto:photo});
+  const approved=model.publishHome(draft,initial.published).published;
+  assert.equal(approved.biographyPhoto.src,photo.src);
+  assert.ok(model.contentPhotos(approved).some(p=>p.src===photo.src));
+  const replacement={...photo,src:'/api/media/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.webp',reviewOnly:true};
+  const unpublished=model.publishHome({...draft,biographyPhoto:replacement},approved).published;
+  assert.deepEqual(unpublished.biographyPhoto,approved.biographyPhoto);
+  assert.equal(model.publishHome({...draft,biographyPhoto:replacement},initial.published).published.biographyPhoto,undefined);
+  assert.equal(model.publishHome({...draft,biographyPhoto:null},approved).published.biographyPhoto,null);
+  assert.equal(model.publishHome({...draft,biographyPhoto:undefined},approved).published.biographyPhoto,undefined);
+});
