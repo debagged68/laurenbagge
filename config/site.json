@@ -162,9 +162,7 @@
     "viewPhotoLabel": "View full photograph",
     "previousLabel": "Previous photo",
     "nextLabel": "Next photo",
-    "pauseLabel": "Pause automatic scrolling",
-    "playLabel": "Resume automatic scrolling",
-    "imageSizes": "(max-width: 600px) 80vw, (max-width: 920px) 45vw, 37vw",
+    "imageSizes": "(max-width: 600px) 81vw, (max-width: 920px) 46vw, 39vw",
     "autoScrollMs": 4000
   },
   "contactAction": {

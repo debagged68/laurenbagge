@@ -1,5 +1,8 @@
 import { notFound } from 'next/navigation';
-import { siteReady } from '../../../lib/site';
+import { siteReady, visiblePhoto } from '../../../lib/site';
+import { siteConfig } from '../../../content/site';
+import { Picture } from '../../../components/Picture';
+import { Blocks } from '../../../components/Blocks';
 import { pageMetadata } from '../../../lib/metadata';
 import { PageSections } from '../../../components/PageSections';
 import { publicContent } from '../../../lib/cms/public';
@@ -19,5 +22,15 @@ export async function generateMetadata(props: Props) {
 }
 export default async function ArtistPage(props: Props) {
   const { page, artist } = await resolvePage(props);
-  return <><PageSections page={page} />{page.slug === 'contact' && <><ContactForm email={artist.contactEmail}/><ContactActions links={artist.contactLinks.length ? artist.contactLinks : artist.links} /></>}</>;
+  if(page.slug===siteConfig.contactAction.page) {
+    const photo=page.showHeaderPhoto!==false?visiblePhoto(page.image):undefined;
+    return <><h1 className="visually-hidden">{page.title}</h1>
+      <ContactForm email={artist.contactEmail} subtitle={page.subtitle} intro={page.intro}>
+        {photo&&<Picture image={photo} sizes={siteConfig.imageSizes.photo}/>}
+        {page.blocks.length>0&&<Blocks blocks={page.blocks}/>}
+      </ContactForm>
+      <ContactActions links={artist.contactLinks.length ? artist.contactLinks : artist.links} email={artist.contactEmail}/>
+    </>;
+  }
+  return <PageSections page={page} />;
 }

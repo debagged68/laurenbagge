@@ -1,6 +1,6 @@
 'use client';
-import { useState, type FormEvent } from 'react';
-export function ContactForm({email}:{email:string}) {
+import { useState, type FormEvent, type ReactNode } from 'react';
+export function ContactForm({email,subtitle,intro,children}:{email:string;subtitle?:string;intro?:string;children?:ReactNode}) {
   const [status,setStatus]=useState(''),[error,setError]=useState(false),[busy,setBusy]=useState(false);
   async function submit(e:FormEvent<HTMLFormElement>){
     e.preventDefault(); const form=e.currentTarget;setBusy(true);setStatus('');setError(false);
@@ -14,7 +14,7 @@ export function ContactForm({email}:{email:string}) {
     } catch(e) {setError(true);setStatus(e instanceof Error?e.message:'Please email directly.');}finally{setBusy(false);}
   }
   return <section className="contact-region shell" aria-label="Professional enquiries">
-    <div className="contact-address"><h2>Get in touch</h2><p>For bookings, performances and professional enquiries:</p><a className="button" href={'mailto:'+email}>{email}</a></div>
+    <div className="contact-address"><h2>{subtitle||'Get in touch'}</h2><p className="editorial-copy">{intro||'For bookings, performances and professional enquiries:'}</p><a className="button contact-email" href={'mailto:'+email}>{email}</a>{children}</div>
     <form className="contact-form" onSubmit={submit}>
       <label>Name<input name="name" autoComplete="name" maxLength={100} required/></label>
       <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} required/></label>

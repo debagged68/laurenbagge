@@ -10,10 +10,13 @@ export function Picture({ image, priority = false, sizes = siteConfig.imageSizes
   const hideCredit=instagram||image.src.startsWith('/images/instagram/');
   return <figure className="picture">
     {instagram?<a className="picture-instagram-source" href={image.sourceUrl} aria-label={image.alt+' — '+labels.instagramPhotoLink} data-no-analytics>{imageElement}</a>:imageElement}
-    {!hideCredit&&(image.credit || image.sourceUrl || image.reviewOnly) && <figcaption>
-      {image.credit && <span>{labels.photographyCredit} {image.credit} </span>}
-      {image.sourceUrl && <a href={image.sourceUrl} data-no-analytics>{image.sourceLabel ?? image.sourceUrl}</a>}
-      {image.reviewOnly && <span className="image-review">{labels.imageReview}</span>}
+    {(image.subjectTitle||(!hideCredit&&(image.credit || image.sourceUrl || image.reviewOnly))) && <figcaption>
+      {image.subjectTitle&&<strong className="photo-subject">{image.subjectTitle}</strong>}
+      {!hideCredit&&<>
+        {image.credit && <span>{labels.photographyCredit} {image.credit} </span>}
+        {image.sourceUrl && <a href={image.sourceUrl} data-no-analytics>{image.sourceLabel ?? image.sourceUrl}</a>}
+        {image.reviewOnly && <span className="image-review">{labels.imageReview}</span>}
+      </>}
     </figcaption>}
   </figure>;
 }

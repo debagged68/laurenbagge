@@ -41,7 +41,10 @@ test('Woodbine hero title splits at the portrait boundary and the arrow stays ce
   assert.equal(last('.hero .eyebrow').color,'var(--iguana)');
   assert.equal(theme.tokens['--iguana'],'#818455');
   assert.equal(last('h2,h3,h4,h5,h6,.page-subtitle,.draft h2').color,'var(--iguana)');
+  assert.equal(last('.page-subtitle,.schedule-preview .section-heading h2,.diary > h2,.contact-address > h2').color,'var(--rhubarb)');
   assert.equal(last('.instagram-heading h2').color,'var(--iguana)');
+  assert.equal(last('.contact-address .contact-email').color,'var(--fairy-pale)');
+  assert.equal(last('.contact-address .contact-email').background,'var(--rhubarb)');
   assert.equal(last('.biography-excerpt h2').color,'var(--iguana)');
   assert.equal(last('.hero .eyebrow')['font-size'],'1.7rem');
   assert.equal(theme.tokens['--portrait-stage'],'var(--ink)');
@@ -59,7 +62,12 @@ test('biography portrait floats within the text, with a stacked mobile layout an
   const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
   const photo=registry.shared.rules.find(r=>r.selector==='.biography-page-photo'&&!r.media);
   const mobile=registry.shared.rules.find(r=>r.selector==='.biography-page-photo'&&r.media==='(max-width: 760px)');
-  assert.equal(photo.declarations.float,'right');
+  assert.equal(photo.declarations.float,'left');
+  assert.equal(photo.declarations.margin,'0 clamp(1.25rem,3vw,3rem) 1.5rem 0');
+  for(const selector of ['intro','page-content','prose']) {
+    const copy=registry.shared.rules.find(r=>r.selector==='article.inner-page.biography-page-layout .biography-page-copy .'+selector);
+    assert.equal(copy.declarations['font-size'],'clamp(.9rem,1.12vw,.94rem)');
+  }
   assert.equal(photo.declarations.width,'60%');
   assert.equal(mobile.declarations.float,'none');
   assert.equal(mobile.declarations.width,'100%');
@@ -74,10 +82,16 @@ test('Woodbine intro and diary date colours match the compact gallery layout',()
   assert.equal(rule(woodbine.rules,'.biography-excerpt > p')['font-size'],'clamp(.875rem,1.1vw,.9rem)');
   assert.equal(rule(woodbine.rules,'.diary-card-date').background,'var(--fairy)');
   assert.equal(rule(woodbine.rules,'.diary-card-date').color,'var(--ink)');
-  assert.equal(rule(registry.shared.rules,'.media-carousel')['--media-tile-width'],'clamp(230px, 37cqw, 430px)');
+  assert.equal(rule(registry.shared.rules,'.media-carousel')['--media-tile-width'],'clamp(240px, 39cqw, 450px)');
   assert.equal(rule(registry.shared.rules,'.media-slide').flex,'0 0 var(--media-tile-width)');
   assert.equal(rule(registry.shared.rules,'.media-photo-link')['aspect-ratio'],'1 / 1');
-  assert.equal(rule(registry.shared.rules,'.media-carousel','(max-width: 600px)')['--media-tile-width'],'clamp(160px, 78cqw, 320px)');
+  const img=rule(registry.shared.rules,'.media-slide img');
+  assert.equal(img.width,'100%');
+  assert.equal(img.height,'auto');
+  assert.equal(img.transform,'translateY(-50%)');
+  assert.ok(!img['object-fit']);
+  assert.ok(!registry.shared.rules.some(r=>r.selector==='.media-motion'));
+  assert.equal(rule(registry.shared.rules,'.media-carousel','(max-width: 600px)')['--media-tile-width'],'clamp(165px, 81cqw, 332px)');
   const site=JSON.parse(readFileSync(new URL('../config/site.json',import.meta.url),'utf8'));
   assert.equal(site.mediaCarousel.autoScrollMs,site.instagramCarousel.autoScrollMs);
 });

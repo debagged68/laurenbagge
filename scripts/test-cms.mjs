@@ -137,3 +137,19 @@ test('biography preserves entered paragraph spacing, subheading and approved sid
   assert.equal(model.validateContent('biography',model.seedPage('biography')).subtitle,'About Lauren');
   assert.equal(model.validateContent('biography',{...model.seedPage('biography'),subtitle:''}).subtitle,'');
 });
+
+test('optional photo subject titles survive validation and publishing for every photo slot',()=>{
+  const photo={src:'/images/portrait.jpg',alt:'Portrait',width:640,height:480,credit:'Photographer',subjectTitle:'  Recital portrait  '};
+  const home=model.validateContent('home',{...model.seedHome,hero:photo,socialImage:photo,biographyPhoto:photo});
+  const published=model.publishHome(home,null).published;
+  assert.equal(model.contentPhotos(published).length,3);
+  assert.ok(model.contentPhotos(published).every(x=>x.subjectTitle==='Recital portrait'));
+  const item={title:'Recital',date:'2027-01-01',dateLabel:'',venue:'',location:'',image:photo};
+  const page=model.validateContent('biography',{...model.seedPage('biography'),image:photo,blocks:[{type:'photo',image:photo},{type:'gallery',images:[photo]},{type:'events',items:[item]}]});
+  assert.equal(model.contentPhotos(page).length,4);
+  assert.ok(model.contentPhotos(page).every(x=>x.subjectTitle==='Recital portrait'));
+  const gallery=model.validateContent('media',{...model.seedPage('media'),blocks:[{type:'gallery',images:[photo]}]});
+  assert.equal(model.mediaPhotos(gallery)[0].subjectTitle,'Recital portrait');
+  assert.equal(model.validateContent('biography',{...model.seedPage('biography'),image:{...photo,subjectTitle:''}}).image.subjectTitle,undefined);
+  assert.throws(()=>model.validateContent('biography',{...model.seedPage('biography'),image:{...photo,subjectTitle:'x'.repeat(151)}}));
+});

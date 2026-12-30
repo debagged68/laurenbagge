@@ -68,7 +68,7 @@ function photo(v: unknown): Photo {
   if (!alt) throw new Error('Every image needs descriptive alternative text.');
   const credit = opt(a.credit, 300), reviewOnly = a.reviewOnly === true;
   if (!reviewOnly && !credit) throw new Error('Approved images need a photographer credit (or an explicit rights/credit statement).');
-  return { src, alt, width, height, credit, caption: opt(a.caption, 1000), reviewOnly,
+  return { src, alt, width, height, subjectTitle: opt(a.subjectTitle, 150), credit, caption: opt(a.caption, 1000), reviewOnly,
     sourceUrl: a.sourceUrl ? safeLink(a.sourceUrl) : undefined, sourceLabel: opt(a.sourceLabel, 100) };
 }
 function validDate(date: string) {

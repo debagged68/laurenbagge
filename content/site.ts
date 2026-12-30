@@ -3,7 +3,7 @@
  * Only factual, approved copy and assets may be marked published.
  */
 export type Photo = {
-  src: string; alt: string; width: number; height: number; credit?: string; caption?: string; sourceUrl?: string; sourceLabel?: string; reviewOnly?: boolean;
+  src: string; alt: string; width: number; height: number; subjectTitle?: string; credit?: string; caption?: string; sourceUrl?: string; sourceLabel?: string; reviewOnly?: boolean;
 };
 export type TextBlock = { type: 'text'; heading?: string; paragraphs: string[] };
 export type PhotoBlock = { type: 'photo'; image: Photo; caption?: string };
@@ -45,7 +45,7 @@ type SiteConfig = {
     photographyCredit: string; performanceDetails: string; imageReview: string; instagramPhotoLink: string; scrollToBio: string;
   };
   contactAction: { page: string; label: string; context: string };
-  mediaCarousel: { heading: string; trackLabel: string; viewPhotoLabel: string; previousLabel: string; nextLabel: string; pauseLabel: string; playLabel: string; imageSizes: string; autoScrollMs: number };
+  mediaCarousel: { heading: string; trackLabel: string; viewPhotoLabel: string; previousLabel: string; nextLabel: string; imageSizes: string; autoScrollMs: number };
   instagramCarousel: { profileUrl: string; heading: string; profileLabel: string; widgetId?: string; widgetCookiesDisabled: boolean; autoScrollMs: number; pauseLabel: string; playLabel: string; widgetCss: string[]; enableLiveLabel: string; enableCookieFreeLabel: string; disableLiveLabel: string; liveLoadingLabel: string; liveUnavailableLabel: string };
   home: { seo: { title?: string; description?: string }; sections: HomeSection[] };
   pageDefaults: { sections: PageSection[]; contentSections: ContentSection[] };

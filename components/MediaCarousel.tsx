@@ -9,7 +9,7 @@ export function MediaCarousel({photos}:{photos:Photo[]}) {
   const section=useRef<HTMLElement>(null), track=useRef<HTMLDivElement>(null);
   const direction=useRef(1), resumeAt=useRef(0);
   const [edges,setEdges]=useState({previous:false,next:false});
-  const [paused,setPaused]=useState(false), [reducedMotion,setReducedMotion]=useState(false);
+  const [reducedMotion,setReducedMotion]=useState(false);
 
   const updateEdges=useCallback(()=>{
     const el=track.current;
@@ -44,7 +44,7 @@ export function MediaCarousel({photos}:{photos:Photo[]}) {
   },[]);
   useEffect(()=>{
     const el=track.current, container=section.current;
-    if(!el||!container||paused||reducedMotion||!config.autoScrollMs||photos.length<2)return;
+    if(!el||!container||reducedMotion||!config.autoScrollMs||photos.length<2)return;
     let visible=false;
     const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{threshold:.25});
     observer.observe(container);
@@ -56,7 +56,7 @@ export function MediaCarousel({photos}:{photos:Photo[]}) {
       move(direction.current);
     },config.autoScrollMs);
     return()=>{observer.disconnect();window.clearInterval(timer);};
-  },[move,paused,reducedMotion,photos.length]);
+  },[move,reducedMotion,photos.length]);
   if(!photos.length)return null;
   const scrollable=edges.previous||edges.next;
   return <section className="media-carousel" ref={section} aria-label={config.heading}>
@@ -65,13 +65,12 @@ export function MediaCarousel({photos}:{photos:Photo[]}) {
         <a className="media-photo-link" href={p.src} target="_blank" rel="noopener" aria-label={config.viewPhotoLabel+': '+p.alt}>
           <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes={config.imageSizes} unoptimized={p.src.startsWith('/api/media/')}/>
         </a>
-        {(p.caption||p.credit)&&<figcaption>{p.caption&&<p>{p.caption}</p>}{p.credit&&<small>{labels.photographyCredit} {p.credit}</small>}</figcaption>}
+        {(p.subjectTitle||p.caption||p.credit)&&<figcaption>{p.subjectTitle&&<strong className="photo-subject">{p.subjectTitle}</strong>}{p.caption&&<p>{p.caption}</p>}{p.credit&&<small>{labels.photographyCredit} {p.credit}</small>}</figcaption>}
       </figure>)}
     </div>
     {scrollable&&<>
       <button className="media-arrow media-previous" type="button" onClick={()=>move(-1,true)} disabled={!edges.previous} aria-label={config.previousLabel}>‹</button>
       <button className="media-arrow media-next" type="button" onClick={()=>move(1,true)} disabled={!edges.next} aria-label={config.nextLabel}>›</button>
-      {!!config.autoScrollMs&&!reducedMotion&&<div className="media-controls"><button className="media-motion" type="button" aria-label={paused?config.playLabel:config.pauseLabel} onClick={()=>setPaused(value=>!value)}>{paused?'▶':'Ⅱ'}</button></div>}
     </>}
   </section>;
 }
