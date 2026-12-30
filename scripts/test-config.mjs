@@ -68,9 +68,10 @@ test('biography portrait floats within the text, with a stacked mobile layout an
     const copy=registry.shared.rules.find(r=>r.selector==='article.inner-page.biography-page-layout .biography-page-copy .'+selector);
     assert.equal(copy.declarations['font-size'],'clamp(.9rem,1.12vw,.94rem)');
   }
-  assert.equal(photo.declarations.width,'60%');
+  assert.equal(photo.declarations.width,'40%');
   assert.equal(mobile.declarations.float,'none');
-  assert.equal(mobile.declarations.width,'100%');
+  assert.equal(mobile.declarations.width,'67%');
+  assert.equal(mobile.declarations.margin,'0 auto 1.5rem');
   const pages=JSON.parse(readFileSync(new URL('../config/pages.json',import.meta.url),'utf8'));
   assert.equal(pages.find(p=>p.layout==='biography').subtitle,'About Lauren');
 });
@@ -82,16 +83,17 @@ test('Woodbine intro and diary date colours match the compact gallery layout',()
   assert.equal(rule(woodbine.rules,'.biography-excerpt > p')['font-size'],'clamp(.875rem,1.1vw,.9rem)');
   assert.equal(rule(woodbine.rules,'.diary-card-date').background,'var(--fairy)');
   assert.equal(rule(woodbine.rules,'.diary-card-date').color,'var(--ink)');
-  assert.equal(rule(registry.shared.rules,'.media-carousel')['--media-tile-width'],'clamp(240px, 39cqw, 450px)');
-  assert.equal(rule(registry.shared.rules,'.media-slide').flex,'0 0 var(--media-tile-width)');
-  assert.equal(rule(registry.shared.rules,'.media-photo-link')['aspect-ratio'],'1 / 1');
+  assert.equal(rule(registry.shared.rules,'.media-carousel')['--media-ideal-height'],'clamp(255px, 42cqw, 480px)');
+  assert.equal(rule(registry.shared.rules,'.media-slide').width,'calc(var(--media-tile-height) * var(--media-photo-aspect))');
+  assert.equal(rule(registry.shared.rules,'.media-slide').flex,'0 0 auto');
+  assert.equal(rule(registry.shared.rules,'.media-photo-link').height,'var(--media-tile-height)');
+  assert.equal(rule(registry.shared.rules,'.media-carousel')['--media-tile-height'],'min(var(--media-ideal-height), calc(100cqw / var(--media-max-aspect)))');
   const img=rule(registry.shared.rules,'.media-slide img');
   assert.equal(img.width,'100%');
-  assert.equal(img.height,'auto');
-  assert.equal(img.transform,'translateY(-50%)');
-  assert.ok(!img['object-fit']);
+  assert.equal(img.height,'100%');
+  assert.equal(img['object-fit'],'contain');
   assert.ok(!registry.shared.rules.some(r=>r.selector==='.media-motion'));
-  assert.equal(rule(registry.shared.rules,'.media-carousel','(max-width: 600px)')['--media-tile-width'],'clamp(165px, 81cqw, 332px)');
+  assert.equal(rule(registry.shared.rules,'.media-carousel','(max-width: 600px)')['--media-ideal-height'],'clamp(175px, 84cqw, 350px)');
   const site=JSON.parse(readFileSync(new URL('../config/site.json',import.meta.url),'utf8'));
   assert.equal(site.mediaCarousel.autoScrollMs,site.instagramCarousel.autoScrollMs);
 });

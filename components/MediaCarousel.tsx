@@ -1,7 +1,8 @@
 'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import { labels, siteConfig, type Photo } from '../content/site';
+import { mediaScrollTarget } from '../lib/media-carousel';
 
 const config=siteConfig.mediaCarousel;
 const edgeTolerance=2;
@@ -20,19 +21,18 @@ export function MediaCarousel({photos}:{photos:Photo[]}) {
   },[]);
   const move=useCallback((side:number,manual=false)=>{
     const el=track.current;
-    const first=el?.children.item(0) as HTMLElement|null|undefined;
-    const second=el?.children.item(1) as HTMLElement|null|undefined;
-    if(!el||!first||!second)return;
+    if(!el||el.children.length<2)return;
     if(manual)resumeAt.current=Date.now()+config.autoScrollMs*2;
-    const step=second.offsetLeft-first.offsetLeft;
-    el.scrollBy({left:side*Math.abs(step),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    const starts=Array.from(el.children,child=>(child as HTMLElement).offsetLeft);
+    const target=mediaScrollTarget(starts,el.scrollLeft,el.scrollWidth-el.clientWidth,side,edgeTolerance);
+    el.scrollTo({left:target,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   },[]);
   useEffect(()=>{
     const el=track.current;
     if(!el)return;
     const observer=new ResizeObserver(updateEdges);
     observer.observe(el);
-    if(el.firstElementChild)observer.observe(el.firstElementChild);
+    for(const child of el.children)observer.observe(child);
     updateEdges();
     return()=>observer.disconnect();
   },[photos.length,updateEdges]);
@@ -59,9 +59,10 @@ export function MediaCarousel({photos}:{photos:Photo[]}) {
   },[move,reducedMotion,photos.length]);
   if(!photos.length)return null;
   const scrollable=edges.previous||edges.next;
-  return <section className="media-carousel" ref={section} aria-label={config.heading}>
+  const maxAspect=Math.max(1,...photos.map(p=>p.width/p.height));
+  return <section className="media-carousel" ref={section} aria-label={config.heading} style={{'--media-max-aspect':maxAspect} as CSSProperties}>
     <div className="media-track" ref={track} tabIndex={0} aria-label={config.trackLabel} onScroll={updateEdges} onPointerDown={()=>{resumeAt.current=Date.now()+config.autoScrollMs*2;}}>
-      {photos.map((p,i)=><figure className="media-slide" key={p.src+i}>
+      {photos.map((p,i)=><figure className="media-slide" key={p.src+i} style={{'--media-photo-aspect':p.width/p.height} as CSSProperties}>
         <a className="media-photo-link" href={p.src} target="_blank" rel="noopener" aria-label={config.viewPhotoLabel+': '+p.alt}>
           <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes={config.imageSizes} unoptimized={p.src.startsWith('/api/media/')}/>
         </a>

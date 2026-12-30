@@ -1267,7 +1267,8 @@
           "min-width": "0",
           "position": "relative",
           "container-type": "inline-size",
-          "--media-tile-width": "clamp(240px, 39cqw, 450px)"
+          "--media-ideal-height": "clamp(255px, 42cqw, 480px)",
+          "--media-tile-height": "min(var(--media-ideal-height), calc(100cqw / var(--media-max-aspect)))"
         }
       },
       {
@@ -1291,7 +1292,8 @@
       {
         "selector": ".media-slide",
         "declarations": {
-          "flex": "0 0 var(--media-tile-width)",
+          "flex": "0 0 auto",
+          "width": "calc(var(--media-tile-height) * var(--media-photo-aspect))",
           "min-width": "0",
           "margin": "0",
           "scroll-snap-align": "start",
@@ -1306,7 +1308,7 @@
           "display": "block",
           "position": "relative",
           "width": "100%",
-          "aspect-ratio": "1 / 1",
+          "height": "var(--media-tile-height)",
           "overflow": "hidden",
           "background": "var(--paper)"
         }
@@ -1314,14 +1316,9 @@
       {
         "selector": ".media-slide img",
         "declarations": {
-          "position": "absolute",
-          "top": "50%",
-          "left": "0",
-          "transform": "translateY(-50%)",
           "width": "100%",
-          "height": "auto",
-          "max-width": "100%",
-          "max-height": "none",
+          "height": "100%",
+          "object-fit": "contain",
           "display": "block"
         }
       },
@@ -1350,7 +1347,7 @@
         "selector": ".media-arrow",
         "declarations": {
           "position": "absolute",
-          "top": "calc(var(--media-tile-width) / 2)",
+          "top": "calc(var(--media-tile-height) / 2)",
           "transform": "translateY(-50%)",
           "display": "grid",
           "place-items": "center",
@@ -1388,14 +1385,14 @@
       {
         "selector": ".media-carousel",
         "declarations": {
-          "--media-tile-width": "clamp(210px, 46cqw, 400px)"
+          "--media-ideal-height": "clamp(220px, 49cqw, 430px)"
         },
         "media": "(max-width: 920px)"
       },
       {
         "selector": ".media-carousel",
         "declarations": {
-          "--media-tile-width": "clamp(165px, 81cqw, 332px)"
+          "--media-ideal-height": "clamp(175px, 84cqw, 350px)"
         },
         "media": "(max-width: 600px)"
       },
@@ -1557,7 +1554,7 @@
         "selector": ".biography-page-photo",
         "declarations": {
           "float": "left",
-          "width": "60%",
+          "width": "40%",
           "margin": "0 clamp(1.25rem,3vw,3rem) 1.5rem 0",
           "min-width": "0"
         }
@@ -1641,8 +1638,8 @@
         "selector": ".biography-page-photo",
         "declarations": {
           "float": "none",
-          "width": "100%",
-          "margin": "0 0 1.5rem"
+          "width": "67%",
+          "margin": "0 auto 1.5rem"
         },
         "media": "(max-width: 760px)"
       },

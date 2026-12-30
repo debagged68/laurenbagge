@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 const dir=mkdtempSync(join(tmpdir(),'lauren-cms-'));
 after(()=>rmSync(dir,{recursive:true,force:true}));
-const result=spawnSync(process.execPath,['node_modules/typescript/bin/tsc','--module','commonjs','--moduleResolution','node','--resolveJsonModule','--esModuleInterop','--skipLibCheck','--target','es2020','--outDir',dir,'lib/cms/model.ts','lib/cms/traffic-model.ts','lib/cms/enquiry-model.ts','lib/instagram.ts','lib/diary.ts','content/design.ts'],{encoding:'utf8'});
+const result=spawnSync(process.execPath,['node_modules/typescript/bin/tsc','--module','commonjs','--moduleResolution','node','--resolveJsonModule','--esModuleInterop','--skipLibCheck','--target','es2020','--outDir',dir,'lib/cms/model.ts','lib/cms/traffic-model.ts','lib/cms/enquiry-model.ts','lib/instagram.ts','lib/diary.ts','lib/media-carousel.ts','content/design.ts'],{encoding:'utf8'});
 assert.equal(result.status,0,result.stdout+result.stderr);
 const require=createRequire(import.meta.url);
 const model=require(join(dir,'lib/cms/model.js'));
@@ -152,4 +152,16 @@ test('optional photo subject titles survive validation and publishing for every 
   assert.equal(model.mediaPhotos(gallery)[0].subjectTitle,'Recital portrait');
   assert.equal(model.validateContent('biography',{...model.seedPage('biography'),image:{...photo,subjectTitle:''}}).image.subjectTitle,undefined);
   assert.throws(()=>model.validateContent('biography',{...model.seedPage('biography'),image:{...photo,subjectTitle:'x'.repeat(151)}}));
+});
+
+
+test('media navigation advances by actual variable-width slide positions and clamps to each end',()=>{
+  const {mediaScrollTarget}=require(join(dir,'lib/media-carousel.js'));
+  const starts=[0,240,720,1040,1350];
+  assert.equal(mediaScrollTarget(starts,0,1100,1),240);
+  assert.equal(mediaScrollTarget(starts,240,1100,1),720);
+  assert.equal(mediaScrollTarget(starts,720,1100,-1),240);
+  assert.equal(mediaScrollTarget(starts,1040,1100,1),1100);
+  assert.equal(mediaScrollTarget(starts,1100,1100,-1),1040);
+  assert.equal(mediaScrollTarget(starts,0,1100,-1),0);
 });

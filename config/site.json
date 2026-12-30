@@ -162,7 +162,7 @@
     "viewPhotoLabel": "View full photograph",
     "previousLabel": "Previous photo",
     "nextLabel": "Next photo",
-    "imageSizes": "(max-width: 600px) 81vw, (max-width: 920px) 46vw, 39vw",
+    "imageSizes": "(max-width: 600px) 100vw, (max-width: 920px) 90vw, 70vw",
     "autoScrollMs": 4000
   },
   "contactAction": {
