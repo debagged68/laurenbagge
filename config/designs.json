@@ -3261,7 +3261,8 @@
         "--hero-arrow-size": "clamp(64px, 7vw, 92px)",
         "--portrait-crown-y": ".238",
         "--portrait-headroom": "1rem",
-        "--hero-eyebrow-span": "18rem"
+        "--hero-eyebrow-span": "18rem",
+        "--iguana": "#818455"
       },
       "rules": [
         {
@@ -3361,7 +3362,7 @@
         {
           "selector": ".hero .eyebrow",
           "declarations": {
-            "color": "var(--ink)",
+            "color": "var(--iguana)",
             "font-size": ".9rem",
             "letter-spacing": ".16em"
           }
@@ -3472,7 +3473,7 @@
           "selector": ".biography-overview .eyebrow",
           "declarations": {
             "margin-bottom": "1rem",
-            "color": "var(--ink)"
+            "color": "var(--iguana)"
           }
         },
         {
@@ -3794,7 +3795,7 @@
         {
           "selector": ".hero .eyebrow",
           "declarations": {
-            "color": "var(--fairy)",
+            "color": "var(--iguana)",
             "margin": "0 0 1.2rem",
             "font-size": ".85rem",
             "letter-spacing": ".16em"
@@ -3898,7 +3899,7 @@
           "declarations": {
             "font-size": "clamp(2.4rem,4.5vw,4.5rem)",
             "line-height": "1.05",
-            "color": "var(--rhubarb)"
+            "color": "var(--iguana)"
           }
         },
         {
@@ -3933,7 +3934,7 @@
         {
           "selector": ".instagram-heading h2",
           "declarations": {
-            "color": "var(--rhubarb)"
+            "color": "var(--iguana)"
           }
         },
         {
@@ -4323,7 +4324,7 @@
             "left": "clamp(1.2rem,7vw,7rem)",
             "bottom": "calc(var(--hero-name-size) * .9 + 1rem)",
             "margin": "0",
-            "color": "var(--rhubarb)",
+            "color": "var(--iguana)",
             "text-shadow": "0 1px 8px color-mix(in srgb,var(--ink) 70%,transparent)",
             "font-size": "1.7rem"
           }
@@ -4502,6 +4503,18 @@
             "grid-template-columns": "64px minmax(0,1fr)"
           },
           "media": "(max-width: 700px)"
+        },
+        {
+          "selector": "h2,h3,h4,h5,h6,.page-subtitle,.draft h2",
+          "declarations": {
+            "color": "var(--iguana)"
+          }
+        },
+        {
+          "selector": ".diary-compact .diary-details h3",
+          "declarations": {
+            "font-weight": "600"
+          }
         }
       ],
       "home": {
