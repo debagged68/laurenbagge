@@ -16,7 +16,7 @@ export const publicContent = cache(async () => {
     pages: pages.map(p => {
       const r = all.find(r => r.key === p.slug)!;
       const c = (r.version === 0 && !siteReady ? r.draft : r.published) as PageContent | null;
-      return { ...p, description: c?.description ?? p.description, subtitle: c?.subtitle, intro: c?.intro ?? '', image: c?.image ?? undefined,
+      return { ...p, description: c?.description ?? p.description, subtitle: c?.subtitle ?? p.subtitle, intro: c?.intro ?? '', image: c?.image ?? undefined,
         blocks: c?.blocks ?? [], published: !!r.published };
     }),
     sections: siteConfig.home.sections

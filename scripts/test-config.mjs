@@ -54,3 +54,15 @@ test('Woodbine hero title splits at the portrait boundary and the arrow stays ce
   assert.equal(last('.hero-scroll').left,'50%');
   assert.equal(last('.hero-scroll','(max-width: 720px)').left,'50%');
 });
+
+test('biography portrait floats within the text, with a stacked mobile layout and default subheading',()=>{
+  const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
+  const photo=registry.shared.rules.find(r=>r.selector==='.biography-page-photo'&&!r.media);
+  const mobile=registry.shared.rules.find(r=>r.selector==='.biography-page-photo'&&r.media==='(max-width: 760px)');
+  assert.equal(photo.declarations.float,'right');
+  assert.equal(photo.declarations.width,'60%');
+  assert.equal(mobile.declarations.float,'none');
+  assert.equal(mobile.declarations.width,'100%');
+  const pages=JSON.parse(readFileSync(new URL('../config/pages.json',import.meta.url),'utf8'));
+  assert.equal(pages.find(p=>p.layout==='biography').subtitle,'About Lauren');
+});

@@ -105,7 +105,7 @@ export function validateContent(key: string, value: unknown): EditableContent {
     biographyPhoto: a.biographyPhoto === undefined ? undefined : a.biographyPhoto === null ? null : photo(a.biographyPhoto),
     links: links(a.links), contactLinks: links(a.contactLinks, true), contactEmail: a.contactEmail === undefined ? seedHome.contactEmail : validateEmail(a.contactEmail)
   } : {
-    description: string(a.description, 500), subtitle: opt(a.subtitle, 150), intro: multiline(a.intro, 12000),
+    description: string(a.description, 500), subtitle: a.subtitle == null ? undefined : string(a.subtitle, 150), intro: multiline(a.intro, 12000),
     image: a.image ? photo(a.image) : null, blocks: list(a.blocks, 40, block)
   };
   if (pages.find(p=>p.slug===key)?.layout === 'mediaCarousel' && !('hero' in result) && contentPhotos(result).length > MEDIA_LIMIT) throw new Error('Media can contain a maximum of 30 photographs.');

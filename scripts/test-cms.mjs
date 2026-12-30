@@ -134,5 +134,6 @@ test('biography preserves entered paragraph spacing, subheading and approved sid
   assert.deepEqual(result.blocks[0].paragraphs,paragraphs);
   assert.equal(model.contentPhotos(result)[0].src,photo.src);
   assert.equal(model.canPublish(result),true);
-  assert.equal(model.validateContent('biography',model.seedPage('biography')).subtitle,undefined);
+  assert.equal(model.validateContent('biography',model.seedPage('biography')).subtitle,'About Lauren');
+  assert.equal(model.validateContent('biography',{...model.seedPage('biography'),subtitle:''}).subtitle,'');
 });
