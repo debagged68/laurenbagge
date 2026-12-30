@@ -6,7 +6,8 @@ type Event = EventBlock['items'][number];
 
 export function suggestedVenuePhoto(event: Pick<Event, 'venue' | 'location'>): Photo | undefined {
   const names = [event.venue, event.location, [event.venue,event.location].filter(Boolean).join(', ')].map(normalize);
-  return catalogue.find(entry => entry.names.some(name => names.includes(normalize(name))))?.photo;
+  const matches = catalogue.filter(entry => entry.names.some(name => names.includes(normalize(name))));
+  return (matches.find(entry => entry.kind !== 'company') ?? matches.find(entry => entry.kind === 'company'))?.photo;
 }
 
 export function eventPhoto(event: Event): Photo | undefined {

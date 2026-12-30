@@ -177,6 +177,9 @@ test('venue photographs match verified venues, preserve owner overrides and can 
   assert.ok(isVenuePhoto(photo));
   assert.equal(suggestedVenuePhoto({...event,venue:'Company',location:'Royal College of Music, London'}).src,'/images/venues/royal-college-of-music.jpg');
   assert.equal(eventPhoto({...event,venue:'Heritage Opera',location:'Burrington'}),undefined);
+  assert.equal(eventPhoto({...event,venue:'London Philharmonia',location:'Trianon Convention Centre, Mauritius'}).src,'/images/venues/philharmonia-orchestra.jpg');
+  assert.equal(eventPhoto({...event,venue:'London Philharmonia',location:'Wigmore Hall'}).src,'/images/venues/wigmore-hall.jpg');
+  assert.equal(eventPhoto({...event,venue:'London Philharmonic Orchestra',location:'Unknown'}),undefined);
   assert.equal(eventPhoto({...event,useVenuePhoto:false}),undefined);
   const owner={...photo,src:'/images/owner.jpg'};
   assert.equal(eventPhoto({...event,image:owner}),owner);

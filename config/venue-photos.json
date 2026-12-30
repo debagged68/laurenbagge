@@ -26,5 +26,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
       "licenseLabel": "CC BY-SA 2.5 · unmodified"
     }
+  },
+  {
+    "kind": "company",
+    "names": ["Philharmonia Orchestra", "London Philharmonia", "London Philharmonia Orchestra", "Philharmonia"],
+    "photo": {
+      "src": "/images/venues/philharmonia-orchestra.jpg",
+      "alt": "The Philharmonia Orchestra on stage at the Royal Festival Hall in London, 2009",
+      "width": 640,
+      "height": 480,
+      "subjectTitle": "Philharmonia Orchestra · Royal Festival Hall, 2009",
+      "credit": "Rod Allday / The concert hall at the Royal Festival Hall",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_concert_hall_at_the_Royal_Festival_Hall_-_geograph.org.uk_-_1575927.jpg",
+      "sourceLabel": "Wikimedia Commons",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "licenseLabel": "CC BY-SA 2.0 · unmodified"
+    }
   }
 ]
