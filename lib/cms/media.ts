@@ -14,7 +14,7 @@ export async function uploadPhoto(file: File) {
   const image = sharp(input, { limitInputPixels: 36_000_000, failOn: 'error' });
   const meta = await image.metadata();
   if (!['jpeg','png','webp'].includes(meta.format ?? '')) throw new Error('Unsupported image.');
-  const { data, info } = await image.rotate().resize({ width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true }).webp({ quality: 88 }).toBuffer({ resolveWithObject: true });
+  const { data, info } = await image.rotate().resize({ width: 2500, height: 2500, fit: 'inside', withoutEnlargement: true }).webp({ quality: 88 }).toBuffer({ resolveWithObject: true });
   const id = randomBytes(16).toString('hex') + '.webp';
   await s3.send(new PutObjectCommand({ Bucket: bucket, Key: 'photos/' + id, Body: data, ContentType: 'image/webp' }));
   return { src: '/api/media/' + id, alt: '', width: info.width, height: info.height, credit: '', reviewOnly: true };
