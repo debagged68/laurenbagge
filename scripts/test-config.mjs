@@ -92,7 +92,7 @@ test('biography portrait floats within the text, with a stacked mobile layout an
   assert.equal(photo.declarations.margin,'0 0 1.5rem clamp(1.25rem,3vw,3rem)');
   for(const selector of ['intro','page-content','prose']) {
     const copy=registry.shared.rules.find(r=>r.selector==='article.inner-page.biography-page-layout .biography-page-copy .'+selector);
-    assert.equal(copy.declarations['font-size'],'clamp(.9rem,1.12vw,.94rem)');
+    assert.equal(copy.declarations['font-size'],selector==='intro'?'calc(clamp(.9rem,1.12vw,.94rem) + var(--body-copy-step))':'clamp(.9rem,1.12vw,.94rem)');
   }
   assert.equal(photo.declarations.width,'30%');
   assert.equal(mobile.declarations.float,'none');
@@ -106,7 +106,7 @@ test('Woodbine intro and diary date colours match the compact gallery layout',()
   const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
   const woodbine=registry.themes.find(t=>t.id==='lauren-woodbine');
   const rule=(rules,selector,media)=>rules.find(r=>r.selector===selector&&r.media===media).declarations;
-  assert.equal(rule(woodbine.rules,'.biography-excerpt > p')['font-size'],'clamp(.875rem,1.1vw,.9rem)');
+  assert.equal(rule(woodbine.rules,'.biography-excerpt > p')['font-size'],'calc(clamp(.875rem,1.1vw,.9rem) + var(--body-copy-step))');
   assert.equal(rule(woodbine.rules,'.diary-card-date').background,'var(--fairy)');
   assert.equal(rule(woodbine.rules,'.diary-card-date').color,'var(--ink)');
   assert.equal(rule(registry.shared.rules,'.media-carousel')['--media-ideal-height'],'clamp(255px, 42cqw, 480px)');
@@ -253,4 +253,20 @@ test('privacy has a discrete footer link and green Woodbine treatment',()=> {
   assert.ok(privacy.includes('<h2 className="page-subtitle">{labels.privacy}</h2>'));
   assert.ok(privacy.includes('<AnalyticsPrivacyControl/>'));
   assert.ok(tracker.includes('!visit.current || browserOptOut() || analyticsOptOut()'));
+});
+
+
+test('body copy increases by one point without resizing titles, controls or credits',()=>{
+  const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
+  assert.equal(registry.shared.tokens['--body-copy-step'],'1pt');
+  const copy=registry.shared.rules.find(r=>r.selector.startsWith('.prose > p:not(:has(> button))'));
+  assert.equal(copy.declarations['font-size'],'calc(1em + var(--body-copy-step))');
+  for(const selector of ['.biography-excerpt > p','.diary-details p:not(.diary-time)','.contact-address > p','.media-slide figcaption p','.prose > ul']) assert.ok(copy.selector.includes(selector));
+  const size=(rules,selector)=>rules.find(r=>r.selector===selector).declarations['font-size'];
+  assert.equal(size(registry.shared.rules,'.intro'),'calc(clamp(1.1rem, 2vw, 1.45rem) + var(--body-copy-step))');
+  assert.equal(size(registry.shared.rules,'.diary-time'),'.9rem');
+  assert.equal(size(registry.shared.rules,'.diary-card-figure figcaption'),'.625rem');
+  assert.equal(size(registry.shared.rules,'.page-subtitle'),'clamp(1.6rem,3vw,2.6rem)');
+  assert.equal(size(registry.shared.rules,'.navigation a'),'.9rem');
+  assert.equal(size(registry.shared.rules,'.prose'),'1.05rem','Keep parent sizing unchanged for headings and buttons');
 });
