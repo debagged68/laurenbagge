@@ -194,3 +194,14 @@ test('venue photographs match verified venues, preserve owner overrides and can 
   assert.equal(data.blocks[0].items[0].useVenuePhoto,false);
   assert.equal(data.blocks[0].items[1].image.licenseUrl,photo.licenseUrl);
 });
+
+test('enquiry replies open Gmail web compose with the correct account and encoded recipient and subject',()=>{
+  const url=new URL(enquiry.gmailReplyUrl('visitor+booking@example.com','Recital & rehearsal?','laurenbagge@gmail.com'));
+  assert.equal(url.origin,'https://mail.google.com');
+  assert.equal(url.pathname,'/mail/');
+  assert.equal(url.searchParams.get('view'),'cm');
+  assert.equal(url.searchParams.get('fs'),'1');
+  assert.equal(url.searchParams.get('authuser'),'laurenbagge@gmail.com');
+  assert.equal(url.searchParams.get('to'),'visitor+booking@example.com');
+  assert.equal(url.searchParams.get('su'),'Re: Recital & rehearsal?');
+});

@@ -1656,7 +1656,7 @@
         "selector": ".biography-page-photo",
         "declarations": {
           "float": "right",
-          "width": "40%",
+          "width": "30%",
           "margin": "0 0 1.5rem clamp(1.25rem,3vw,3rem)",
           "min-width": "0"
         }
@@ -1740,7 +1740,7 @@
         "selector": ".biography-page-photo",
         "declarations": {
           "float": "none",
-          "width": "67%",
+          "width": "50.25%",
           "margin": "0 auto 1.5rem"
         },
         "media": "(max-width: 760px)"
@@ -3802,11 +3802,12 @@
           "declarations": {
             "--bio-panel-padding": "clamp(2rem,5vw,5rem)",
             "--bio-original-width": "min(1200px, calc(100vw - clamp(2rem,8vw,8rem)))",
-            "--bio-photo-width": "calc((var(--bio-original-width) - 2 * var(--bio-panel-padding)) * .4)",
+            "--bio-photo-width": "calc(var(--bio-reference-photo-width) * .75)",
             "--bio-left-gutter": "calc((100vw - var(--bio-original-width)) / 2)",
             "padding": "var(--bio-panel-padding)",
-            "--bio-photo-outside": "calc(var(--bio-photo-width) / 3)",
-            "--bio-outer-gutter": "clamp(1rem,3vw,2.5rem)"
+            "--bio-photo-outside": "calc(var(--bio-reference-photo-width) / 3)",
+            "--bio-outer-gutter": "clamp(1rem,3vw,2.5rem)",
+            "--bio-reference-photo-width": "calc((var(--bio-original-width) - 2 * var(--bio-panel-padding)) * .4)"
           }
         },
         {
@@ -3837,8 +3838,10 @@
           "selector": "article.inner-page.biography-page-layout.biography-page-with-photo",
           "media": "(max-width: 760px)",
           "declarations": {
-            "--bio-photo-width": "calc((var(--bio-original-width) - 2 * var(--bio-panel-padding)) * .67)",
-            "--bio-outer-gutter": "clamp(.75rem,3vw,1.25rem)"
+            "--bio-outer-gutter": "clamp(.75rem,3vw,1.25rem)",
+            "--bio-reference-photo-width": "calc((var(--bio-original-width) - 2 * var(--bio-panel-padding)) * .67)",
+            "--bio-photo-width": "calc(var(--bio-reference-photo-width) * .75)",
+            "--bio-photo-outside": "calc(var(--bio-reference-photo-width) / 3)"
           }
         },
         {
@@ -3846,7 +3849,10 @@
           "media": "(max-width: 720px)",
           "declarations": {
             "--bio-original-width": "calc(100vw - 1.5rem)",
-            "--bio-left-gutter": ".75rem"
+            "--bio-left-gutter": ".75rem",
+            "--bio-reference-photo-width": "calc((var(--bio-original-width) - 2 * var(--bio-panel-padding)) * .67)",
+            "--bio-photo-width": "calc(var(--bio-reference-photo-width) * .75)",
+            "--bio-photo-outside": "calc(var(--bio-reference-photo-width) / 3)"
           }
         },
         {

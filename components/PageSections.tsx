@@ -37,6 +37,6 @@ export function PageSections({ page }: { page: Page }) {
     });
   return <article className={'shell inner-page page-'+page.slug+(biography?' biography-page-layout':'')+(portrait?' biography-page-with-photo':'')}>
     <h1 className="visually-hidden">{page.title}</h1>
-    {biography?<>{sections.includes('heading')&&page.subtitle&&<h2 className="page-subtitle">{page.subtitle}</h2>}<div className="biography-page-copy">{portrait&&<aside className="biography-page-photo" aria-label="Biography photograph"><Picture image={portrait} priority sizes="(max-width: 760px) 67vw, 40vw"/></aside>}{renderedSections}</div></>:renderedSections}
+    {biography?<>{sections.includes('heading')&&page.subtitle&&<h2 className="page-subtitle">{page.subtitle}</h2>}<div className="biography-page-copy">{portrait&&<aside className="biography-page-photo" aria-label="Biography photograph"><Picture image={portrait} priority sizes="(max-width: 760px) 51vw, 30vw"/></aside>}{renderedSections}</div></>:renderedSections}
   </article>;
 }

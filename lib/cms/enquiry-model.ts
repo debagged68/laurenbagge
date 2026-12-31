@@ -8,3 +8,10 @@ export function validateEnquiry(input: unknown): EnquiryInput | null {
   if(!name || !subject || !message || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) || data.website || /[\r\n]/.test(name+email+subject))return null;
   return {name,email,subject,message};
 }
+
+// Compose in Gmail's web interface rather than invoking a device mail handler.
+export function gmailReplyUrl(email: string, subject: string, account: string): string {
+  const url = new URL('https://mail.google.com/mail/');
+  url.search = new URLSearchParams({view:'cm',fs:'1',authuser:account,to:email,su:'Re: '+subject}).toString();
+  return url.toString();
+}

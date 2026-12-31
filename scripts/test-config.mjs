@@ -74,9 +74,9 @@ test('biography portrait floats within the text, with a stacked mobile layout an
     const copy=registry.shared.rules.find(r=>r.selector==='article.inner-page.biography-page-layout .biography-page-copy .'+selector);
     assert.equal(copy.declarations['font-size'],'clamp(.9rem,1.12vw,.94rem)');
   }
-  assert.equal(photo.declarations.width,'40%');
+  assert.equal(photo.declarations.width,'30%');
   assert.equal(mobile.declarations.float,'none');
-  assert.equal(mobile.declarations.width,'67%');
+  assert.equal(mobile.declarations.width,'50.25%');
   assert.equal(mobile.declarations.margin,'0 auto 1.5rem');
   const pages=JSON.parse(readFileSync(new URL('../config/pages.json',import.meta.url),'utf8'));
   assert.equal(pages.find(p=>p.layout==='biography').subtitle,'About Lauren');
@@ -166,7 +166,9 @@ test('Woodbine biography portrait overlaps the panel edge safely without losing 
   const panel=rule('article.inner-page.biography-page-layout');
   assert.equal(panel.padding,'var(--bio-panel-padding)');
   assert.equal(panel['--bio-panel-padding'],'clamp(2rem,5vw,5rem)');
-  assert.equal(panel['--bio-photo-outside'],'calc(var(--bio-photo-width) / 3)');
+  assert.equal(panel['--bio-reference-photo-width'],'calc((var(--bio-original-width) - 2 * var(--bio-panel-padding)) * .4)');
+  assert.equal(panel['--bio-photo-width'],'calc(var(--bio-reference-photo-width) * .75)');
+  assert.equal(panel['--bio-photo-outside'],'calc(var(--bio-reference-photo-width) / 3)');
   assert.equal(panel['--bio-outer-gutter'],'clamp(1rem,3vw,2.5rem)');
   const withPhoto=rule('article.inner-page.biography-page-layout.biography-page-with-photo');
   assert.equal(withPhoto['--bio-panel-end'],'calc(var(--bio-outer-gutter) + var(--bio-photo-outside))');
@@ -175,7 +177,8 @@ test('Woodbine biography portrait overlaps the panel edge safely without losing 
   const mobile=rule('article.inner-page.biography-page-layout','(max-width: 720px)');
   assert.equal(mobile['--bio-panel-padding'],'1.35rem');
   assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 720px)')['--bio-left-gutter'],'.75rem');
-  assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 760px)')['--bio-photo-width'],'calc((var(--bio-original-width) - 2 * var(--bio-panel-padding)) * .67)');
+  assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 760px)')['--bio-reference-photo-width'],'calc((var(--bio-original-width) - 2 * var(--bio-panel-padding)) * .67)');
+  assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 760px)')['--bio-photo-width'],'calc(var(--bio-reference-photo-width) * .75)');
   assert.equal(rule('.biography-page-photo','(max-width: 760px)').width,'var(--bio-photo-width)');
   assert.equal(rule('.biography-page-photo','(max-width: 760px)').margin,'0 calc(var(--bio-outer-gutter) - var(--bio-panel-padding) - var(--bio-panel-end)) 1.5rem auto');
 });
