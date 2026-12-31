@@ -36,7 +36,7 @@ type SiteConfig = {
     nameParts: string[]; profession: string; description: string; homeIntro: string;
     hero: Photo | null; socialImage: Photo | null; contactEmail: string; links: { label: string; url: string }[];
   };
-  language: string; socialLocale: string; titleSeparator: string;
+  language: string; socialLocale: string; titleSeparator: string; headerBrandSuffix?: string;
   imageSizes: { default: string; home: string; pageHeading: string; photo: string; gallery: string };
   brandIcon: { background: string; foreground: string; accent: string; fontFamily: string };
   labels: {

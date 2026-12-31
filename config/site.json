@@ -153,14 +153,14 @@
       ".es-carousel-layout-container .es-card-media { aspect-ratio: 1 / 1 !important; padding: 0 !important; height: auto !important; }",
       ".es-carousel-layout-container .es-media-container-inner, .es-carousel-layout-container .es-media-image-container { width: 100% !important; height: 100% !important; }",
       ".es-carousel-layout-container .es-media-image { width: 100% !important; height: 100% !important; object-fit: cover !important; }",
-      ".es-carousel-arrow-control { background: var(--paper, #fff) !important; color: var(--carousel-arrow, #77202F) !important; border: 1px solid var(--line, #ddd) !important; box-shadow: none !important; }",
-      ".es-carousel-arrow-control svg { color: var(--carousel-arrow, #77202F) !important; }",
-      ".es-carousel-arrow-control svg[fill]:not([fill=\"none\"]), .es-carousel-arrow-control svg [fill]:not([fill=\"none\"]) { fill: var(--carousel-arrow, #77202F) !important; }",
-      ".es-carousel-arrow-control svg[stroke]:not([stroke=\"none\"]), .es-carousel-arrow-control svg [stroke]:not([stroke=\"none\"]) { stroke: var(--carousel-arrow, #77202F) !important; }",
+      ".es-carousel-arrow-control { background: var(--carousel-arrow, #77202F) !important; color: var(--carousel-arrow-ink, #faedf0) !important; border: 1px solid var(--carousel-arrow, #77202F) !important; box-shadow: none !important; }",
+      ".es-carousel-arrow-control svg { color: var(--carousel-arrow-ink, #faedf0) !important; }",
+      ".es-carousel-arrow-control svg[fill]:not([fill=\"none\"]), .es-carousel-arrow-control svg [fill]:not([fill=\"none\"]) { fill: var(--carousel-arrow-ink, #faedf0) !important; }",
+      ".es-carousel-arrow-control svg[stroke]:not([stroke=\"none\"]), .es-carousel-arrow-control svg [stroke]:not([stroke=\"none\"]) { stroke: var(--carousel-arrow-ink, #faedf0) !important; }",
       "@media (prefers-reduced-motion: reduce) { .es-carousel-layout-container .swiper-wrapper { transition-duration: 0ms !important; } }",
-      ".es-carousel-arrow-control-container-next, .es-carousel-arrow-control-container-previous, .es-carousel-arrow-control-container-next svg, .es-carousel-arrow-control-container-previous svg { color: var(--carousel-arrow, #77202F) !important; }",
-      ".es-carousel-arrow-control-container-next svg:not([fill=\"none\"]) path:not([fill=\"none\"]):not([stroke]), .es-carousel-arrow-control-container-previous svg:not([fill=\"none\"]) path:not([fill=\"none\"]):not([stroke]), .es-carousel-arrow-control svg:not([fill=\"none\"]) path:not([fill=\"none\"]):not([stroke]) { fill: var(--carousel-arrow, #77202F) !important; }",
-      ".es-carousel-arrow-control-container-next svg [stroke]:not([stroke=\"none\"]), .es-carousel-arrow-control-container-previous svg [stroke]:not([stroke=\"none\"]), .es-carousel-arrow-control-container-next svg[stroke]:not([stroke=\"none\"]), .es-carousel-arrow-control-container-previous svg[stroke]:not([stroke=\"none\"]) { stroke: var(--carousel-arrow, #77202F) !important; }"
+      ".es-carousel-arrow-control-container-next, .es-carousel-arrow-control-container-previous, .es-carousel-arrow-control-container-next svg, .es-carousel-arrow-control-container-previous svg { color: var(--carousel-arrow-ink, #faedf0) !important; }",
+      ".es-carousel-arrow-control-container-next svg:not([fill=\"none\"]) path:not([fill=\"none\"]):not([stroke]), .es-carousel-arrow-control-container-previous svg:not([fill=\"none\"]) path:not([fill=\"none\"]):not([stroke]), .es-carousel-arrow-control svg:not([fill=\"none\"]) path:not([fill=\"none\"]):not([stroke]) { fill: var(--carousel-arrow-ink, #faedf0) !important; }",
+      ".es-carousel-arrow-control-container-next svg [stroke]:not([stroke=\"none\"]), .es-carousel-arrow-control-container-previous svg [stroke]:not([stroke=\"none\"]), .es-carousel-arrow-control-container-next svg[stroke]:not([stroke=\"none\"]), .es-carousel-arrow-control-container-previous svg[stroke]:not([stroke=\"none\"]) { stroke: var(--carousel-arrow-ink, #faedf0) !important; }"
     ]
   },
   "mediaCarousel": {
@@ -176,5 +176,6 @@
     "page": "contact",
     "label": "Contact Lauren",
     "context": "Bookings and professional enquiries"
-  }
+  },
+  "headerBrandSuffix": "Mezzo"
 }

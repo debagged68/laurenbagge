@@ -16,10 +16,11 @@ export default async function PublicLayout({ children }: { children: React.React
       return host !== "instagram.com" && !host.endsWith(".instagram.com") && all.findIndex(x => x.url === link.url) === i;
     } catch { return false; }
   });
+  const headerBrand = [artist.name, siteConfig.headerBrandSuffix].filter(Boolean).join(siteConfig.titleSeparator);
   return <>
     <a className="skip" href="#main">{labels.skip}</a>
     <header className="header"><div className="header-inner">
-      <Link href="/" className="brand" aria-label={artist.name + ' ' + labels.home}>{artist.name}</Link>
+      <Link href="/" className="brand" aria-label={headerBrand + ' ' + labels.home}>{headerBrand}</Link>
       <nav aria-label={labels.navigation} className="navigation">
         <Link href="/">Home</Link>
         {pages.filter(page => page.navigation !== false).map(page => <Link key={page.slug} href={'/' + page.slug} data-nav-contact={page.slug===siteConfig.contactAction.page?'true':undefined}>{page.label}</Link>)}

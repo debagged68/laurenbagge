@@ -124,7 +124,8 @@ test('schedule labels are subdued and readable; date badges are slightly enlarge
   assert.equal(caption.color,'#fff');
   assert.equal(caption.background,'transparent');
   assert.equal(caption['text-shadow'],'none');
-  assert.equal(caption['font-size'],'.6875rem');
+  assert.equal(caption['font-size'],'.625rem');
+  assert.equal(rule('.diary-card-figure figcaption .photo-subject')['font-size'],'.6875rem');
   assert.equal(caption['font-weight'],'400');
   assert.equal(rule('.diary-card-figure figcaption .photo-subject')['font-weight'],'400');
   assert.equal(rule('.diary-card-figure figcaption a').color,'inherit');
@@ -142,16 +143,19 @@ test('homepage performance headings are smaller without changing full schedule t
   assert.equal(size(registry.shared.rules,'.diary-details h3'),'clamp(1.3rem,2.4vw,2rem)');
 });
 
-test('media and embedded Instagram carousel arrow glyphs use Rhubarb red',()=>{
+test('media and embedded Instagram carousel controls use Rhubarb red and pale pink chevrons',()=>{
   const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
   assert.equal(registry.shared.tokens['--carousel-arrow'],'#77202F');
   const arrow=registry.shared.rules.find(r=>r.selector==='.media-arrow').declarations;
-  assert.equal(arrow.color,'var(--carousel-arrow) !important');
+  assert.equal(registry.shared.tokens['--carousel-arrow-ink'],'#faedf0');
+  assert.equal(arrow.background,'var(--carousel-arrow)');
+  assert.equal(arrow.border,'1px solid var(--carousel-arrow)');
+  assert.equal(arrow.color,'var(--carousel-arrow-ink) !important');
   const site=JSON.parse(readFileSync(new URL('../config/site.json',import.meta.url),'utf8'));
   const css=site.instagramCarousel.widgetCss.join(' ');
-  assert.ok(css.includes('.es-carousel-arrow-control { background: var(--paper, #fff) !important; color: var(--carousel-arrow, #77202F)'));
-  assert.ok(css.includes('fill: var(--carousel-arrow, #77202F)'));
-  assert.ok(css.includes('stroke: var(--carousel-arrow, #77202F)'));
+  assert.ok(css.includes('.es-carousel-arrow-control { background: var(--carousel-arrow, #77202F) !important; color: var(--carousel-arrow-ink, #faedf0)'));
+  assert.ok(css.includes('fill: var(--carousel-arrow-ink, #faedf0)'));
+  assert.ok(css.includes('stroke: var(--carousel-arrow-ink, #faedf0)'));
   assert.ok(css.includes('.es-carousel-arrow-control-container-next svg'));
 });
 
@@ -187,4 +191,10 @@ test('schedule credits are a separate grid row and homepage button is centered i
   assert.equal(rule(woodbine.rules,'.schedule-preview.shell')['padding-top'],'0');
   assert.equal(rule(woodbine.rules,'.schedule-preview .section-heading')['align-items'],'center');
   assert.equal(rule(woodbine.rules,'.schedule-preview .section-heading')['padding-block'],'clamp(1.25rem,2.5vw,2.25rem)');
+});
+
+test('header brand adds the configured Mezzo suffix without changing the artist name',()=> {
+  const site=JSON.parse(readFileSync(new URL('../config/site.json',import.meta.url),'utf8'));
+  assert.equal(site.headerBrandSuffix,'Mezzo');
+  assert.equal([site.artist.nameParts.join(' '),site.headerBrandSuffix].join(site.titleSeparator),'Lauren Bagge | Mezzo');
 });
