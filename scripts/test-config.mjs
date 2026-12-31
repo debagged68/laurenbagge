@@ -173,14 +173,14 @@ test('Woodbine biography portrait overlaps the panel edge safely without losing 
   const withPhoto=rule('article.inner-page.biography-page-layout.biography-page-with-photo');
   assert.equal(withPhoto['--bio-panel-end'],'calc(var(--bio-outer-gutter) + var(--bio-photo-outside))');
   assert.equal(withPhoto['margin-right'],'var(--bio-panel-end)');
-  assert.equal(rule('.biography-page-photo')['margin-right'],'calc(var(--bio-outer-gutter) - var(--bio-panel-padding) - var(--bio-panel-end))');
+  assert.equal(rule('.biography-page-photo')['margin-right'],'calc(2 * var(--bio-outer-gutter) - var(--bio-panel-padding) - var(--bio-panel-end))');
   const mobile=rule('article.inner-page.biography-page-layout','(max-width: 720px)');
   assert.equal(mobile['--bio-panel-padding'],'1.35rem');
   assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 720px)')['--bio-left-gutter'],'.75rem');
   assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 760px)')['--bio-reference-photo-width'],'calc((var(--bio-original-width) - 2 * var(--bio-panel-padding)) * .67)');
   assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 760px)')['--bio-photo-width'],'calc(var(--bio-reference-photo-width) * .75)');
   assert.equal(rule('.biography-page-photo','(max-width: 760px)').width,'var(--bio-photo-width)');
-  assert.equal(rule('.biography-page-photo','(max-width: 760px)').margin,'0 calc(var(--bio-outer-gutter) - var(--bio-panel-padding) - var(--bio-panel-end)) 1.5rem auto');
+  assert.equal(rule('.biography-page-photo','(max-width: 760px)').margin,'0 calc(2 * var(--bio-outer-gutter) - var(--bio-panel-padding) - var(--bio-panel-end)) 1.5rem auto');
 });
 
 test('schedule credits are a separate grid row and homepage button is centered in the header',()=>{

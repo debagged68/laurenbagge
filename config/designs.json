@@ -3824,7 +3824,7 @@
           "selector": ".biography-page-photo",
           "declarations": {
             "width": "var(--bio-photo-width)",
-            "margin-right": "calc(var(--bio-outer-gutter) - var(--bio-panel-padding) - var(--bio-panel-end))"
+            "margin-right": "calc(2 * var(--bio-outer-gutter) - var(--bio-panel-padding) - var(--bio-panel-end))"
           }
         },
         {
@@ -3860,7 +3860,7 @@
           "media": "(max-width: 760px)",
           "declarations": {
             "width": "var(--bio-photo-width)",
-            "margin": "0 calc(var(--bio-outer-gutter) - var(--bio-panel-padding) - var(--bio-panel-end)) 1.5rem auto"
+            "margin": "0 calc(2 * var(--bio-outer-gutter) - var(--bio-panel-padding) - var(--bio-panel-end)) 1.5rem auto"
           }
         },
         {
