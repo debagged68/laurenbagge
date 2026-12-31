@@ -166,15 +166,18 @@ test('Woodbine biography portrait overlaps the panel edge safely without losing 
   const panel=rule('article.inner-page.biography-page-layout');
   assert.equal(panel.padding,'var(--bio-panel-padding)');
   assert.equal(panel['--bio-panel-padding'],'clamp(2rem,5vw,5rem)');
-  assert.equal(panel['--bio-photo-overlap'],'1.5cm');
+  assert.equal(panel['--bio-photo-outside'],'calc(var(--bio-photo-width) / 3)');
+  assert.equal(panel['--bio-left-gutter'],'clamp(1rem,3vw,2.5rem)');
   const withPhoto=rule('article.inner-page.biography-page-layout.biography-page-with-photo');
-  assert.equal(withPhoto['--bio-panel-start'],'calc(var(--bio-photo-width) - var(--bio-photo-overlap))');
+  assert.equal(withPhoto['--bio-panel-start'],'calc(var(--bio-left-gutter) + var(--bio-photo-outside))');
   assert.equal(withPhoto['margin-left'],'var(--bio-panel-start)');
-  assert.equal(rule('.biography-page-photo')['margin-left'],'calc(0px - var(--bio-panel-padding) - var(--bio-panel-start))');
+  assert.equal(rule('.biography-page-photo')['margin-left'],'calc(var(--bio-left-gutter) - var(--bio-panel-padding) - var(--bio-panel-start))');
   const mobile=rule('article.inner-page.biography-page-layout','(max-width: 720px)');
   assert.equal(mobile['--bio-panel-padding'],'1.35rem');
-  assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 720px)')['--bio-panel-start'],'.75rem');
-  assert.equal(rule('.biography-page-photo','(max-width: 760px)').width,'67%');
+  assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 720px)')['--bio-right-gutter'],'.75rem');
+  assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 760px)')['--bio-photo-width'],'calc((var(--bio-original-width) - 2 * var(--bio-panel-padding)) * .67)');
+  assert.equal(rule('.biography-page-photo','(max-width: 760px)').width,'var(--bio-photo-width)');
+  assert.equal(rule('.biography-page-photo','(max-width: 760px)').margin,'0 auto 1.5rem calc(var(--bio-left-gutter) - var(--bio-panel-padding) - var(--bio-panel-start))');
 });
 
 test('schedule credits are a separate grid row and homepage button is centered in the header',()=>{
