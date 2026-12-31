@@ -165,6 +165,8 @@ test('Woodbine biography portrait overlaps the panel edge safely without losing 
   const rule=(selector,media)=>woodbine.rules.find(r=>r.selector===selector&&r.media===media).declarations;
   const panel=rule('article.inner-page.biography-page-layout');
   assert.equal(panel.padding,'var(--bio-panel-padding)');
+  assert.equal(panel['padding-block'],'clamp(1.5rem,3.5vw,3.5rem)');
+  assert.equal(panel['min-height'],'0');
   assert.equal(panel['--bio-panel-padding'],'clamp(2rem,5vw,5rem)');
   assert.equal(panel['--bio-reference-photo-width'],'calc((var(--bio-original-width) - 2 * var(--bio-panel-padding)) * .4)');
   assert.equal(panel['--bio-photo-width'],'calc(var(--bio-reference-photo-width) * .75)');
@@ -176,6 +178,7 @@ test('Woodbine biography portrait overlaps the panel edge safely without losing 
   assert.equal(rule('.biography-page-photo')['margin-right'],'calc(2 * var(--bio-outer-gutter) - var(--bio-panel-padding) - var(--bio-panel-end))');
   const mobile=rule('article.inner-page.biography-page-layout','(max-width: 720px)');
   assert.equal(mobile['--bio-panel-padding'],'1.35rem');
+  assert.equal(mobile['padding-block'],'1.15rem');
   assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 720px)')['--bio-left-gutter'],'.75rem');
   assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 760px)')['--bio-reference-photo-width'],'calc((var(--bio-original-width) - 2 * var(--bio-panel-padding)) * .67)');
   assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 760px)')['--bio-photo-width'],'calc(var(--bio-reference-photo-width) * .75)');
