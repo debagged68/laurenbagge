@@ -10,6 +10,12 @@ export const dynamic = 'force-dynamic';
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   if (ownerEnabled) redirect('/content-manager');
   const { artist, pages } = await publicContent();
+  const footerLinks = [...artist.links, ...artist.contactLinks].filter((link, i, all) => {
+    try {
+      const host = new URL(link.url).hostname.toLowerCase();
+      return host !== "instagram.com" && !host.endsWith(".instagram.com") && all.findIndex(x => x.url === link.url) === i;
+    } catch { return false; }
+  });
   return <>
     <a className="skip" href="#main">{labels.skip}</a>
     <header className="header"><div className="header-inner">
@@ -23,7 +29,7 @@ export default async function PublicLayout({ children }: { children: React.React
     <InstagramCarousel config={siteConfig.instagramCarousel}/>
     <footer className="footer"><div className="footer-inner">
       <Link href="/" className="footer-brand">{artist.name}</Link>
-      <div className="footer-links">{[...artist.links, ...artist.contactLinks].filter((link,i,all) => all.findIndex(x=>x.url===link.url)===i).map(link => <a key={link.url} href={link.url}>{link.label}</a>)}</div>
+      <div className="footer-links">{footerLinks.map(link => <a key={link.url} href={link.url}>{link.label}</a>)}</div>
       <Link href="/privacy">Privacy &amp; analytics</Link>
       <small>© {new Date().getFullYear()} {artist.name}</small>
     </div></footer>

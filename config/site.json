@@ -157,7 +157,10 @@
       ".es-carousel-arrow-control svg { color: var(--carousel-arrow, #77202F) !important; }",
       ".es-carousel-arrow-control svg[fill]:not([fill=\"none\"]), .es-carousel-arrow-control svg [fill]:not([fill=\"none\"]) { fill: var(--carousel-arrow, #77202F) !important; }",
       ".es-carousel-arrow-control svg[stroke]:not([stroke=\"none\"]), .es-carousel-arrow-control svg [stroke]:not([stroke=\"none\"]) { stroke: var(--carousel-arrow, #77202F) !important; }",
-      "@media (prefers-reduced-motion: reduce) { .es-carousel-layout-container .swiper-wrapper { transition-duration: 0ms !important; } }"
+      "@media (prefers-reduced-motion: reduce) { .es-carousel-layout-container .swiper-wrapper { transition-duration: 0ms !important; } }",
+      ".es-carousel-arrow-control-container-next, .es-carousel-arrow-control-container-previous, .es-carousel-arrow-control-container-next svg, .es-carousel-arrow-control-container-previous svg { color: var(--carousel-arrow, #77202F) !important; }",
+      ".es-carousel-arrow-control-container-next svg:not([fill=\"none\"]) path:not([fill=\"none\"]):not([stroke]), .es-carousel-arrow-control-container-previous svg:not([fill=\"none\"]) path:not([fill=\"none\"]):not([stroke]), .es-carousel-arrow-control svg:not([fill=\"none\"]) path:not([fill=\"none\"]):not([stroke]) { fill: var(--carousel-arrow, #77202F) !important; }",
+      ".es-carousel-arrow-control-container-next svg [stroke]:not([stroke=\"none\"]), .es-carousel-arrow-control-container-previous svg [stroke]:not([stroke=\"none\"]), .es-carousel-arrow-control-container-next svg[stroke]:not([stroke=\"none\"]), .es-carousel-arrow-control-container-previous svg[stroke]:not([stroke=\"none\"]) { stroke: var(--carousel-arrow, #77202F) !important; }"
     ]
   },
   "mediaCarousel": {

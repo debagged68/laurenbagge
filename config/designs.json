@@ -1370,11 +1370,17 @@
           "border-radius": "50%",
           "border": "1px solid var(--line)",
           "background": "var(--paper)",
-          "color": "var(--carousel-arrow)",
+          "color": "var(--carousel-arrow) !important",
           "font-size": "1.65rem",
           "line-height": "1",
           "cursor": "pointer",
           "z-index": "2"
+        }
+      },
+      {
+        "selector": ".media-arrow:hover,.media-arrow:focus-visible",
+        "declarations": {
+          "color": "var(--carousel-arrow) !important"
         }
       },
       {
@@ -1393,7 +1399,8 @@
         "selector": ".media-arrow:disabled",
         "declarations": {
           "opacity": ".45",
-          "cursor": "default"
+          "cursor": "default",
+          "color": "var(--carousel-arrow) !important"
         }
       },
       {
@@ -1445,7 +1452,7 @@
       {
         "selector": ".diary-card-with-photo",
         "declarations": {
-          "grid-template-columns": "minmax(0, 1.05fr) minmax(0, 3.05fr)",
+          "grid-template-columns": "minmax(0, 1.4fr) minmax(0, 2.7fr)",
           "grid-template-areas": "\"photo details\" \"credit details\"",
           "grid-template-rows": "min-content auto",
           "column-gap": "clamp(1.5rem,4vw,3.5rem)",
@@ -1539,8 +1546,8 @@
           "left": ".5rem",
           "top": ".5rem",
           "z-index": "1",
-          "padding": ".55rem .72rem",
-          "font-size": ".85rem",
+          "padding": ".733rem .96rem",
+          "font-size": "1.133rem",
           "max-width": "calc(100% - 1rem)"
         }
       },
@@ -1716,7 +1723,7 @@
       {
         "selector": ".diary-card-photo,.diary-card-figure figcaption",
         "declarations": {
-          "width": "50%"
+          "width": "66.667%"
         },
         "media": "(max-width: 720px)"
       }
@@ -1725,7 +1732,7 @@
   "themes": [
     {
       "id": "classic",
-      "label": "Lawrence Brownlee \u2014 Classic",
+      "label": "Lawrence Brownlee — Classic",
       "tokens": {},
       "rules": [
         {
@@ -1775,7 +1782,7 @@
     },
     {
       "id": "modern",
-      "label": "Camille Sherman \u2014 Modern",
+      "label": "Camille Sherman — Modern",
       "tokens": {
         "--paper": "#f2efec",
         "--ink": "#29202c",
@@ -2391,7 +2398,7 @@
     },
     {
       "id": "portrait",
-      "label": "Emily Edmonds \u2014 Portrait & press",
+      "label": "Emily Edmonds — Portrait & press",
       "tokens": {
         "--paper": "#f7f4ee",
         "--ink": "#29231f",
@@ -2970,7 +2977,7 @@
     },
     {
       "id": "alexandria-moon",
-      "label": "Alexandria Moon \u2014 Immersive portrait",
+      "label": "Alexandria Moon — Immersive portrait",
       "tokens": {
         "--paper": "#f4f1eb",
         "--ink": "#26302b",
@@ -3466,7 +3473,7 @@
     },
     {
       "id": "lauren-woodbine",
-      "label": "Lauren Bagge \u2014 Woodbine",
+      "label": "Lauren Bagge — Woodbine",
       "tokens": {
         "--paper": "#faedf0",
         "--ink": "#3D2D2E",
@@ -3768,23 +3775,61 @@
           "selector": "article.inner-page.biography-page-layout",
           "declarations": {
             "--bio-panel-padding": "clamp(2rem,5vw,5rem)",
-            "--bio-photo-bleed": "clamp(.7rem,1.5vw,1.4rem)",
+            "--bio-photo-overlap": "1.5cm",
+            "--bio-original-width": "min(1200px, calc(100vw - clamp(2rem,8vw,8rem)))",
+            "--bio-photo-width": "calc((var(--bio-original-width) - 2 * var(--bio-panel-padding)) * .4)",
+            "--bio-right-gutter": "calc((100vw - var(--bio-original-width)) / 2)",
             "padding": "var(--bio-panel-padding)"
+          }
+        },
+        {
+          "selector": "article.inner-page.biography-page-layout.biography-page-with-photo",
+          "declarations": {
+            "--bio-panel-start": "calc(var(--bio-photo-width) - var(--bio-photo-overlap))",
+            "margin-left": "var(--bio-panel-start)",
+            "margin-right": "var(--bio-right-gutter)",
+            "width": "calc(100% - var(--bio-panel-start) - var(--bio-right-gutter))",
+            "max-width": "none"
           }
         },
         {
           "selector": ".biography-page-photo",
           "declarations": {
-            "margin-left": "calc(0px - var(--bio-panel-padding) - var(--bio-photo-bleed))"
+            "width": "var(--bio-photo-width)",
+            "margin-left": "calc(0px - var(--bio-panel-padding) - var(--bio-panel-start))"
           }
         },
         {
           "selector": "article.inner-page.biography-page-layout",
           "declarations": {
-            "--bio-panel-padding": "1.35rem",
-            "--bio-photo-bleed": ".35rem"
+            "--bio-panel-padding": "1.35rem"
           },
           "media": "(max-width: 720px)"
+        },
+        {
+          "selector": "article.inner-page.biography-page-layout.biography-page-with-photo",
+          "media": "(max-width: 760px)",
+          "declarations": {
+            "--bio-panel-start": "var(--bio-right-gutter)",
+            "margin-left": "var(--bio-panel-start)",
+            "width": "calc(100% - 2 * var(--bio-panel-start))"
+          }
+        },
+        {
+          "selector": "article.inner-page.biography-page-layout.biography-page-with-photo",
+          "media": "(max-width: 720px)",
+          "declarations": {
+            "--bio-panel-start": ".75rem",
+            "--bio-right-gutter": ".75rem"
+          }
+        },
+        {
+          "selector": ".biography-page-photo",
+          "media": "(max-width: 760px)",
+          "declarations": {
+            "width": "67%",
+            "margin": "0 auto 1.5rem calc(0px - var(--bio-panel-padding) - var(--bio-panel-start))"
+          }
         },
         {
           "selector": ".page-biography .page-content",

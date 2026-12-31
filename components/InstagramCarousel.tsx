@@ -102,6 +102,7 @@ export function InstagramCarousel({config}:{config:Config}){
       </div>
     </div>
     {widgetId&&enabled&&<div className="shell" ref={container} aria-busy={!ready&&!failed}>
+      <style>{config.widgetCss.join('\n')}</style>
       <Script id="elfsight-platform" src="https://elfsightcdn.com/platform.js" strategy="afterInteractive" onError={()=>setFailed(true)}/>
       <div className={`elfsight-app-${widgetId}`} data-elfsight-app-lazy="" />
       {!ready&&<p role="status" className="instagram-preview">{failed?config.liveUnavailableLabel:config.liveLoadingLabel}</p>}

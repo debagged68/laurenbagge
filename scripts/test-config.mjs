@@ -129,8 +129,8 @@ test('schedule labels are subdued and readable; date badges are slightly enlarge
   assert.equal(rule('.diary-card-figure figcaption .photo-subject')['font-weight'],'400');
   assert.equal(rule('.diary-card-figure figcaption a').color,'inherit');
   const date=rule('.diary-card-photo .diary-card-date');
-  assert.equal(date.padding,'.55rem .72rem');
-  assert.equal(date['font-size'],'.85rem');
+  assert.equal(date.padding,'.733rem .96rem');
+  assert.equal(date['font-size'],'1.133rem');
 });
 
 test('homepage performance headings are smaller without changing full schedule typography',()=>{
@@ -146,12 +146,13 @@ test('media and embedded Instagram carousel arrow glyphs use Rhubarb red',()=>{
   const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
   assert.equal(registry.shared.tokens['--carousel-arrow'],'#77202F');
   const arrow=registry.shared.rules.find(r=>r.selector==='.media-arrow').declarations;
-  assert.equal(arrow.color,'var(--carousel-arrow)');
+  assert.equal(arrow.color,'var(--carousel-arrow) !important');
   const site=JSON.parse(readFileSync(new URL('../config/site.json',import.meta.url),'utf8'));
   const css=site.instagramCarousel.widgetCss.join(' ');
   assert.ok(css.includes('.es-carousel-arrow-control { background: var(--paper, #fff) !important; color: var(--carousel-arrow, #77202F)'));
   assert.ok(css.includes('fill: var(--carousel-arrow, #77202F)'));
   assert.ok(css.includes('stroke: var(--carousel-arrow, #77202F)'));
+  assert.ok(css.includes('.es-carousel-arrow-control-container-next svg'));
 });
 
 test('Woodbine biography portrait overlaps the panel edge safely without losing text wrap',()=>{
@@ -161,10 +162,15 @@ test('Woodbine biography portrait overlaps the panel edge safely without losing 
   const panel=rule('article.inner-page.biography-page-layout');
   assert.equal(panel.padding,'var(--bio-panel-padding)');
   assert.equal(panel['--bio-panel-padding'],'clamp(2rem,5vw,5rem)');
-  assert.equal(rule('.biography-page-photo')['margin-left'],'calc(0px - var(--bio-panel-padding) - var(--bio-photo-bleed))');
+  assert.equal(panel['--bio-photo-overlap'],'1.5cm');
+  const withPhoto=rule('article.inner-page.biography-page-layout.biography-page-with-photo');
+  assert.equal(withPhoto['--bio-panel-start'],'calc(var(--bio-photo-width) - var(--bio-photo-overlap))');
+  assert.equal(withPhoto['margin-left'],'var(--bio-panel-start)');
+  assert.equal(rule('.biography-page-photo')['margin-left'],'calc(0px - var(--bio-panel-padding) - var(--bio-panel-start))');
   const mobile=rule('article.inner-page.biography-page-layout','(max-width: 720px)');
   assert.equal(mobile['--bio-panel-padding'],'1.35rem');
-  assert.equal(mobile['--bio-photo-bleed'],'.35rem');
+  assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 720px)')['--bio-panel-start'],'.75rem');
+  assert.equal(rule('.biography-page-photo','(max-width: 760px)').width,'67%');
 });
 
 test('schedule credits are a separate grid row and homepage button is centered in the header',()=>{
@@ -173,6 +179,8 @@ test('schedule credits are a separate grid row and homepage button is centered i
   const card=rule(registry.shared.rules,'.diary-card-with-photo');
   assert.equal(card['grid-template-areas'],'"photo details" "credit details"');
   assert.equal(card['grid-template-rows'],'min-content auto');
+  assert.equal(card['grid-template-columns'],'minmax(0, 1.4fr) minmax(0, 2.7fr)');
+  assert.equal(rule(registry.shared.rules,'.diary-card-photo,.diary-card-figure figcaption','(max-width: 720px)').width,'66.667%');
   assert.equal(rule(registry.shared.rules,'.diary-card-figure figcaption')['grid-area'],'credit');
   assert.equal(rule(registry.shared.rules,'.diary-card-photo')['grid-area'],'photo');
   const woodbine=registry.themes.find(t=>t.id==='lauren-woodbine');
