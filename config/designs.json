@@ -1740,9 +1740,9 @@
       {
         "selector": ".biography-page-photo",
         "declarations": {
-          "float": "none",
-          "width": "50.25%",
-          "margin": "0 auto 1.5rem"
+          "float": "right",
+          "width": "42%",
+          "margin": "0 0 .9rem .85rem"
         },
         "media": "(max-width: 760px)"
       },
@@ -3878,7 +3878,7 @@
           "media": "(max-width: 760px)",
           "declarations": {
             "width": "var(--bio-photo-width)",
-            "margin": "0 calc(2 * var(--bio-outer-gutter) - var(--bio-panel-padding) - var(--bio-panel-end)) 1.5rem auto"
+            "margin": "0 calc(2 * var(--bio-outer-gutter) - var(--bio-panel-padding) - var(--bio-panel-end)) .9rem .85rem"
           }
         },
         {
@@ -4777,14 +4777,15 @@
         {
           "selector": ".hero .eyebrow",
           "declarations": {
-            "left": "1.2rem"
+            "left": "1.2rem",
+            "font-size": "max(.6875rem, calc(var(--hero-name-size) * .2))"
           },
           "media": "(max-width: 720px)"
         },
         {
           "selector": ".hero .picture figcaption",
           "declarations": {
-            "bottom": "3.6rem",
+            "bottom": "calc(var(--hero-name-size) * .9 + .125rem)",
             "right": "1rem",
             "font-size": ".62rem"
           },
@@ -4796,7 +4797,7 @@
             "right": "auto",
             "left": "50%",
             "transform": "translateX(-50%)",
-            "bottom": "calc(var(--hero-name-size) * .9 + 3rem)"
+            "bottom": "calc(var(--hero-name-size) * .9 + 4.25rem)"
           },
           "media": "(max-width: 720px)"
         },

@@ -67,6 +67,9 @@ test('Woodbine hero title splits at the portrait boundary and the arrow stays ce
   assert.equal(last('.contact-address .contact-email').background,'var(--rhubarb)');
   assert.equal(last('.biography-excerpt h2').color,'var(--iguana)');
   assert.equal(last('.hero .eyebrow')['font-size'],'1.7rem');
+  assert.equal(last('.hero .eyebrow','(max-width: 720px)')['font-size'],'max(.6875rem, calc(var(--hero-name-size) * .2))');
+  assert.equal(last('.hero-scroll','(max-width: 720px)').bottom,'calc(var(--hero-name-size) * .9 + 4.25rem)');
+  assert.equal(last('.hero .picture figcaption','(max-width: 720px)').bottom,'calc(var(--hero-name-size) * .9 + .125rem)');
   assert.equal(theme.tokens['--portrait-stage'],'var(--ink)');
   assert.equal(theme.tokens['--ink'],'#3D2D2E');
   assert.ok(!theme.rules.some(rule=>Object.values(rule.declarations).some(value=>/rgba\(0,0,0,/.test(value))));
@@ -84,7 +87,7 @@ test('Woodbine hero title splits at the portrait boundary and the arrow stays ce
   assert.equal(last('.hero .picture figcaption').color,'var(--fairy-pale)');
 });
 
-test('biography portrait floats within the text, with a stacked mobile layout and default subheading',()=>{
+test('biography portrait floats within the text on desktop and mobile, with default subheading',()=>{
   const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
   const photo=registry.shared.rules.find(r=>r.selector==='.biography-page-photo'&&!r.media);
   const mobile=registry.shared.rules.find(r=>r.selector==='.biography-page-photo'&&r.media==='(max-width: 760px)');
@@ -95,9 +98,9 @@ test('biography portrait floats within the text, with a stacked mobile layout an
     assert.equal(copy.declarations['font-size'],selector==='intro'?'calc(clamp(.9rem,1.12vw,.94rem) + var(--body-copy-step))':'clamp(.9rem,1.12vw,.94rem)');
   }
   assert.equal(photo.declarations.width,'30%');
-  assert.equal(mobile.declarations.float,'none');
-  assert.equal(mobile.declarations.width,'50.25%');
-  assert.equal(mobile.declarations.margin,'0 auto 1.5rem');
+  assert.equal(mobile.declarations.float,'right');
+  assert.equal(mobile.declarations.width,'42%');
+  assert.equal(mobile.declarations.margin,'0 0 .9rem .85rem');
   const pages=JSON.parse(readFileSync(new URL('../config/pages.json',import.meta.url),'utf8'));
   assert.equal(pages.find(p=>p.layout==='biography').subtitle,'About Lauren');
 });
@@ -203,7 +206,7 @@ test('Woodbine biography portrait overlaps the panel edge safely without losing 
   assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 760px)')['--bio-reference-photo-width'],'calc((var(--bio-original-width) - 2 * var(--bio-panel-padding)) * .67)');
   assert.equal(rule('article.inner-page.biography-page-layout.biography-page-with-photo','(max-width: 760px)')['--bio-photo-width'],'calc(var(--bio-reference-photo-width) * .75)');
   assert.equal(rule('.biography-page-photo','(max-width: 760px)').width,'var(--bio-photo-width)');
-  assert.equal(rule('.biography-page-photo','(max-width: 760px)').margin,'0 calc(2 * var(--bio-outer-gutter) - var(--bio-panel-padding) - var(--bio-panel-end)) 1.5rem auto');
+  assert.equal(rule('.biography-page-photo','(max-width: 760px)').margin,'0 calc(2 * var(--bio-outer-gutter) - var(--bio-panel-padding) - var(--bio-panel-end)) .9rem .85rem');
 });
 
 test('schedule credits are a separate grid row and homepage button is centered in the header',()=>{
