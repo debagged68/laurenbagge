@@ -140,6 +140,7 @@
     "fontFamily": "Georgia,serif"
   },
   "instagramCarousel": {
+    "excludedPaths": ["/privacy"],
     "profileUrl": "https://www.instagram.com/laurenbagge/",
     "heading": "On Instagram",
     "widgetId": "5b6e2a56-c004-45bd-bb18-94daf0a95397",

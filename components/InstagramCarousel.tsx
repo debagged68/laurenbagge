@@ -1,5 +1,6 @@
 'use client';
 import Script from 'next/script';
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import type { siteConfig } from '../content/site';
 
@@ -21,6 +22,13 @@ export function InstagramPrivacyControl({config}:{config:Config}){
 }
 
 export function InstagramCarousel({config}:{config:Config}){
+  const pathname=usePathname();
+  // Do not mount the widget (or its third-party script) on excluded routes.
+  if(!pathname||config.excludedPaths.includes(pathname.replace(/\/+$/,'')||'/'))return null;
+  return <InstagramFeed config={config}/>;
+}
+
+function InstagramFeed({config}:{config:Config}){
   const container=useRef<HTMLDivElement>(null);
   const [enabled,setEnabled]=useState(false),[ready,setReady]=useState(false),[failed,setFailed]=useState(false);
   const [reducedMotion,setReducedMotion]=useState(false);

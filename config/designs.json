@@ -4938,19 +4938,6 @@
           }
         },
         {
-          "selector": "body:has(.privacy-page) .instagram-section",
-          "declarations": {
-            "background": "var(--woodbine)",
-            "color": "var(--privacy-ink)"
-          }
-        },
-        {
-          "selector": "body:has(.privacy-page) .instagram-heading h2",
-          "declarations": {
-            "color": "var(--privacy-ink)"
-          }
-        },
-        {
           "selector": ".navigation,body:has(.home-layout) .navigation",
           "declarations": {
             "gap": ".3rem .25rem"

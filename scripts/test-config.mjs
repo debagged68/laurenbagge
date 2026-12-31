@@ -247,11 +247,20 @@ test('privacy has a discrete footer link and green Woodbine treatment',()=> {
   assert.equal(site.labels.privacy,'Privacy');
   assert.equal(registry.shared.rules.find(r=>r.selector==='.footer .footer-privacy').declarations['font-size'],'.75rem');
   assert.equal(rule('.inner-page.privacy-page').background,'var(--woodbine)');
-  assert.equal(rule('body:has(.privacy-page) .instagram-section').background,'var(--woodbine)');
+  assert.ok(!woodbine.rules.some(r=>r.selector==='body:has(.privacy-page) .instagram-section'));
   const privacy=readFileSync(new URL('../app/(public)/privacy/page.tsx',import.meta.url),'utf8');
   const tracker=readFileSync(new URL('../components/TrafficTracker.tsx',import.meta.url),'utf8');
   assert.ok(privacy.includes('<h2 className="page-subtitle">{labels.privacy}</h2>'));
   assert.ok(privacy.includes('<AnalyticsPrivacyControl/>'));
+  assert.ok(privacy.includes('<InstagramPrivacyControl'));
+  assert.ok(privacy.includes('<section id="schedule-image-sources"><h3>{labels.scheduleImageSources}</h3>'));
+  assert.deepEqual(site.instagramCarousel.excludedPaths,['/privacy']);
+  const carousel=readFileSync(new URL('../components/InstagramCarousel.tsx',import.meta.url),'utf8');
+  assert.ok(carousel.includes('const pathname=usePathname();'));
+  assert.ok(carousel.includes('config.excludedPaths.includes(pathname.replace'));
+  assert.ok(carousel.indexOf('return null;\n  return <InstagramFeed config={config}/>;')>=0,'Excluded route never mounts the feed');
+  assert.ok(carousel.indexOf('function InstagramFeed')<carousel.indexOf('<Script id="elfsight-platform"'),'Third-party script stays in the conditional feed');
+
   assert.ok(tracker.includes('!visit.current || browserOptOut() || analyticsOptOut()'));
 });
 

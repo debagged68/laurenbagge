@@ -24,6 +24,7 @@ for(const page of pages) {
 const sectionIds=site.home.sections.map(section=>section.id);
 unique(sectionIds,'home sections');
 check(Array.isArray(site.artist.nameParts) && site.artist.nameParts.length && site.artist.nameParts.every(x=>typeof x==='string'&&x.trim()),'Artist name is required.');
+check(Array.isArray(site.instagramCarousel.excludedPaths)&&site.instagramCarousel.excludedPaths.every(path=>typeof path==='string'&&(path==='/'||/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(path))), 'Invalid Instagram excluded paths');
 check(typeof site.instagramCarousel.widgetCookiesDisabled==='boolean'&&Array.isArray(site.instagramCarousel.widgetCss)&&site.instagramCarousel.widgetCss.every(rule=>typeof rule==='string'),'Invalid Instagram widget settings');
 check(Number.isSafeInteger(site.mediaCarousel.autoScrollMs)&&site.mediaCarousel.autoScrollMs>=0,'Invalid Media auto scroll interval');
 check(Number.isSafeInteger(site.instagramCarousel.autoScrollMs)&&site.instagramCarousel.autoScrollMs>=0,'Invalid Instagram auto scroll interval');
