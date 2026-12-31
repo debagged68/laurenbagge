@@ -312,3 +312,24 @@ test('Biography uses the full navigation label with a compact narrow-screen head
   assert.equal(woodbine.rules.find(r=>r.selector==='.navigation,body:has(.home-layout) .navigation'&&r.media==='(max-width: 380px)').declarations.gap,'.3rem .25rem');
   assert.equal(woodbine.rules.find(r=>r.selector==='.header-inner,body:has(.home-layout) .header-inner'&&r.media==='(max-width: 380px)').declarations['padding-inline'],'.75rem');
 });
+
+test('Woodbine uses an aligned compact tablet header without changing phone or large desktop rules',()=>{
+  const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
+  const t=registry.themes.find(t=>t.id==='lauren-woodbine');
+  const media='(min-width: 721px) and (max-width: 1200px)';
+  const get=selector=>t.rules.find(r=>r.selector===selector&&r.media===media).declarations;
+  const header=get('.header-inner,body:has(.home-layout) .header-inner');
+  assert.equal(header['flex-direction'],'row');
+  assert.equal(header['align-items'],'center');
+  assert.equal(header['justify-content'],'space-between');
+  assert.equal(header.padding,'.85rem clamp(1rem,2.3vw,2rem)');
+  assert.equal(get('body:has(.home-layout) .header-inner')['padding-block'],'0');
+  assert.equal(get('.header .brand')['flex-shrink'],'0');
+  assert.equal(get('.header .navigation')['flex-wrap'],'wrap');
+  assert.equal(get('.header .navigation')['align-items'],'center');
+  assert.equal(get('.header .navigation a')['white-space'],'nowrap');
+  assert.equal(get('.header .navigation a[data-nav-contact]')['padding-inline'],'.8rem');
+  assert.equal(t.tokens['--hero-header-height'],'94px');
+  assert.equal(t.rules.find(r=>r.selector==='.navigation a'&&!r.media).declarations['min-height'],'44px');
+  assert.equal(t.rules.find(r=>r.selector==='.navigation a[data-nav-contact]'&&!r.media).declarations['min-height'],'44px');
+});
