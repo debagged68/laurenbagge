@@ -270,3 +270,15 @@ test('body copy increases by one point without resizing titles, controls or cred
   assert.equal(size(registry.shared.rules,'.navigation a'),'.9rem');
   assert.equal(size(registry.shared.rules,'.prose'),'1.05rem','Keep parent sizing unchanged for headings and buttons');
 });
+
+
+test('Biography uses the full navigation label with a compact narrow-screen header',()=>{
+  const pages=JSON.parse(readFileSync(new URL('../config/pages.json',import.meta.url),'utf8'));
+  const page=pages.find(p=>p.slug==='biography');
+  assert.equal(page.label,'Biography');
+  assert.equal(page.navigation,true);
+  const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
+  const woodbine=registry.themes.find(t=>t.id==='lauren-woodbine');
+  assert.equal(woodbine.rules.find(r=>r.selector==='.navigation,body:has(.home-layout) .navigation'&&r.media==='(max-width: 380px)').declarations.gap,'.3rem .25rem');
+  assert.equal(woodbine.rules.find(r=>r.selector==='.header-inner,body:has(.home-layout) .header-inner'&&r.media==='(max-width: 380px)').declarations['padding-inline'],'.75rem');
+});

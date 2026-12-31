@@ -4949,6 +4949,20 @@
           "declarations": {
             "color": "var(--privacy-ink)"
           }
+        },
+        {
+          "selector": ".navigation,body:has(.home-layout) .navigation",
+          "declarations": {
+            "gap": ".3rem .25rem"
+          },
+          "media": "(max-width: 380px)"
+        },
+        {
+          "selector": ".header-inner,body:has(.home-layout) .header-inner",
+          "declarations": {
+            "padding-inline": ".75rem"
+          },
+          "media": "(max-width: 380px)"
         }
       ],
       "home": {
