@@ -198,3 +198,14 @@ test('header brand adds the configured Mezzo suffix without changing the artist 
   assert.equal(site.headerBrandSuffix,'Mezzo');
   assert.equal([site.artist.nameParts.join(' '),site.headerBrandSuffix].join(site.titleSeparator),'Lauren Bagge | Mezzo');
 });
+
+test('schedule photos link to original sources and keep licence details off the schedule',()=> {
+  const picture=readFileSync(new URL('../components/Picture.tsx',import.meta.url),'utf8');
+  const diary=readFileSync(new URL('../components/Diary.tsx',import.meta.url),'utf8');
+  const privacy=readFileSync(new URL('../app/(public)/privacy/page.tsx',import.meta.url),'utf8');
+  assert.ok(diary.includes('linkToSource displayTreatment'));
+  assert.ok(picture.includes('const hideCredit=linkToSource||instagram'));
+  assert.ok(picture.includes('image.sourceUrl??attributionUrl'));
+  assert.ok(privacy.includes('id="schedule-image-sources"'));
+  assert.ok(privacy.includes('href={photo.licenseUrl}'));
+});

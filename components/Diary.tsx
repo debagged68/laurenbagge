@@ -30,7 +30,7 @@ export function Diary({items, emptyLabel, compact=false}:{items:EventBlock['item
       <time dateTime={event.date} className="diary-date"><span>{month}</span><strong>{day}</strong><span>{year}</span></time>
       {details}
     </li> : <li className={'diary-card'+(image?' diary-card-with-photo':'')} key={event.title+event.date+i}>
-      {image?<Picture image={image} sizes="(max-width: 720px) 50vw, 23vw" displayTreatment={labels.schedulePhotoTreatment} figureClassName="diary-card-figure" frameClassName="diary-card-photo" overlay={badge}/>:badge}
+      {image?<Picture image={image} sizes="(max-width: 720px) 50vw, 23vw" linkToSource displayTreatment={labels.schedulePhotoTreatment} figureClassName="diary-card-figure" frameClassName="diary-card-photo" overlay={badge}/>:badge}
       {details}
     </li>;
   })}</ol>;

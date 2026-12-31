@@ -1483,6 +1483,20 @@
         }
       },
       {
+        "selector": ".picture-original-source",
+        "declarations": {
+          "display": "block",
+          "width": "100%"
+        }
+      },
+      {
+        "selector": ".picture-original-source:focus-visible",
+        "declarations": {
+          "outline": "2px solid var(--accent)",
+          "outline-offset": "3px"
+        }
+      },
+      {
         "selector": ".diary-card-photo img",
         "declarations": {
           "width": "100%",

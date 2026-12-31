@@ -43,7 +43,10 @@
     "performanceDetails": "Performance details",
     "imageReview": "Preview image · photographer credit to confirm",
     "instagramPhotoLink": "View original on Instagram",
-    "scrollToBio": "Scroll to biography"
+    "scrollToBio": "Scroll to biography",
+    "viewPhotoSource": "View original photograph",
+    "viewPhotoAttribution": "View photograph attribution",
+    "scheduleImageSources": "Schedule image sources and licences"
   },
   "home": {
     "seo": {},
