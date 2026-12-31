@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import { labels, siteConfig, type Photo } from '../content/site';
-import { mediaScrollTarget } from '../lib/media-carousel';
+import { mediaScrollMetrics, mediaScrollTarget } from '../lib/media-carousel';
 
 const config=siteConfig.mediaCarousel;
 const edgeTolerance=2;
@@ -15,17 +15,20 @@ export function MediaCarousel({photos}:{photos:Photo[]}) {
   const updateEdges=useCallback(()=>{
     const el=track.current;
     if(!el)return;
-    const previous=el.scrollLeft>edgeTolerance;
-    const next=el.scrollLeft+el.clientWidth<el.scrollWidth-edgeTolerance;
+    const {position,viewport,extent}=mediaScrollMetrics(el,getComputedStyle(el).flexDirection==='column');
+    const previous=position>edgeTolerance;
+    const next=position+viewport<extent-edgeTolerance;
     setEdges(old=>old.previous===previous&&old.next===next?old:{previous,next});
   },[]);
   const move=useCallback((side:number,manual=false)=>{
     const el=track.current;
     if(!el||el.children.length<2)return;
     if(manual)resumeAt.current=Date.now()+config.autoScrollMs*2;
-    const starts=Array.from(el.children,child=>(child as HTMLElement).offsetLeft);
-    const target=mediaScrollTarget(starts,el.scrollLeft,el.scrollWidth-el.clientWidth,side,edgeTolerance);
-    el.scrollTo({left:target,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    const vertical=getComputedStyle(el).flexDirection==='column';
+    const {position,viewport,extent}=mediaScrollMetrics(el,vertical);
+    const starts=Array.from(el.children,child=>vertical?(child as HTMLElement).offsetTop:(child as HTMLElement).offsetLeft);
+    const target=mediaScrollTarget(starts,position,extent-viewport,side,edgeTolerance);
+    el.scrollTo({...(vertical?{top:target}:{left:target}),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   },[]);
   useEffect(()=>{
     const el=track.current;
@@ -50,9 +53,10 @@ export function MediaCarousel({photos}:{photos:Photo[]}) {
     observer.observe(container);
     const timer=window.setInterval(()=>{
       if(!visible||document.hidden||container.matches(':hover')||container.contains(document.activeElement)||Date.now()<resumeAt.current||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-      if(el.scrollWidth-el.clientWidth<=edgeTolerance)return;
-      if(el.scrollLeft+el.clientWidth>=el.scrollWidth-edgeTolerance)direction.current=-1;
-      if(el.scrollLeft<=edgeTolerance)direction.current=1;
+      const {position,viewport,extent}=mediaScrollMetrics(el,getComputedStyle(el).flexDirection==='column');
+      if(extent-viewport<=edgeTolerance)return;
+      if(position+viewport>=extent-edgeTolerance)direction.current=-1;
+      if(position<=edgeTolerance)direction.current=1;
       move(direction.current);
     },config.autoScrollMs);
     return()=>{observer.disconnect();window.clearInterval(timer);};

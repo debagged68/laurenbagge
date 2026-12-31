@@ -157,6 +157,16 @@ test('optional photo subject titles survive validation and publishing for every 
 });
 
 
+test('media scrolling uses horizontal geometry on desktop and vertical geometry on mobile',()=>{
+  const {mediaScrollMetrics,mediaScrollTarget}=require(join(dir,'lib/media-carousel.js'));
+  const track={scrollLeft:240,clientWidth:600,scrollWidth:1700,scrollTop:320,clientHeight:450,scrollHeight:1500};
+  const desktop=mediaScrollMetrics(track,false),mobile=mediaScrollMetrics(track,true);
+  assert.deepEqual(desktop,{position:240,viewport:600,extent:1700});
+  assert.deepEqual(mobile,{position:320,viewport:450,extent:1500});
+  assert.equal(mediaScrollTarget([0,320,810,1300],mobile.position,mobile.extent-mobile.viewport,1),810);
+  assert.equal(mediaScrollTarget([0,320,810,1300],mobile.position,mobile.extent-mobile.viewport,-1),0);
+  assert.equal(mediaScrollTarget([0,320,810,1300],810,mobile.extent-mobile.viewport,1),1050);
+});
 test('media navigation advances by actual variable-width slide positions and clamps to each end',()=>{
   const {mediaScrollTarget}=require(join(dir,'lib/media-carousel.js'));
   const starts=[0,240,720,1040,1350];

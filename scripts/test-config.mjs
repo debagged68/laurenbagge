@@ -127,6 +127,22 @@ test('Woodbine intro and diary date colours match the compact gallery layout',()
   assert.equal(site.mediaCarousel.autoScrollMs,site.instagramCarousel.autoScrollMs);
 });
 
+test('Photography carousel switches axis only at the existing mobile breakpoint',()=>{
+  const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
+  const rule=(selector,media)=>registry.shared.rules.filter(r=>r.selector===selector&&r.media===media).at(-1).declarations;
+  assert.equal(rule('.media-track')['scroll-snap-type'],'x mandatory');
+  assert.equal(rule('.media-track')['overflow-x'],'auto');
+  const mobile=rule('.media-track','(max-width: 600px)');
+  assert.equal(mobile['flex-direction'],'column');
+  assert.equal(mobile['overflow-y'],'auto');
+  assert.equal(mobile['overflow-x'],'hidden');
+  assert.equal(mobile['scroll-snap-type'],'y proximity');
+  assert.equal(rule('.media-arrow','(max-width: 600px)').transform,'rotate(90deg)');
+  assert.equal(rule('.media-previous','(max-width: 600px)')['grid-row'],'1');
+  assert.equal(rule('.media-next','(max-width: 600px)')['grid-row'],'3');
+  assert.equal(rule('.media-track','(max-width: 600px)')['max-height'],'65svh');
+});
+
 test('all schedule photographs use a uniform monochrome frame without changing the date overlay',()=>{
   const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
   const rule=registry.shared.rules.find(r=>r.selector==='.diary-card-photo img');
@@ -268,9 +284,11 @@ test('privacy has a discrete footer link and green Woodbine treatment',()=> {
 });
 
 
-test('body copy increases by one point without resizing titles, controls or credits',()=>{
+test('desktop body copy increases another point while mobile, titles, controls and credits retain their sizes',()=>{
   const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
   assert.equal(registry.shared.tokens['--body-copy-step'],'1pt');
+  const desktopStep=registry.shared.rules.filter(r=>r.declarations['--body-copy-step']);
+  assert.deepEqual(desktopStep,[{selector:':root',declarations:{'--body-copy-step':'2pt'},media:'(min-width: 761px)'}]);
   const copy=registry.shared.rules.find(r=>r.selector.startsWith('.prose > p:not(:has(> button))'));
   assert.equal(copy.declarations['font-size'],'calc(1em + var(--body-copy-step))');
   for(const selector of ['.biography-excerpt > p','.diary-details p:not(.diary-time)','.contact-address > p','.media-slide figcaption p','.prose > ul']) assert.ok(copy.selector.includes(selector));

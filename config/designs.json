@@ -1444,6 +1444,62 @@
         "media": "(max-width: 600px)"
       },
       {
+        "selector": ".media-carousel",
+        "declarations": {
+          "display": "grid",
+          "grid-template-columns": "minmax(0,1fr)"
+        },
+        "media": "(max-width: 600px)"
+      },
+      {
+        "selector": ".media-track",
+        "declarations": {
+          "grid-row": "2",
+          "flex-direction": "column",
+          "align-items": "center",
+          "max-height": "65svh",
+          "overflow-x": "hidden",
+          "overflow-y": "auto",
+          "scroll-snap-type": "y proximity",
+          "overscroll-behavior-x": "auto",
+          "gap": "1rem"
+        },
+        "media": "(max-width: 600px)"
+      },
+      {
+        "selector": ".media-track:has(> .media-slide:only-child)",
+        "declarations": {
+          "max-height": "none"
+        },
+        "media": "(max-width: 600px)"
+      },
+      {
+        "selector": ".media-arrow",
+        "declarations": {
+          "position": "static",
+          "justify-self": "center",
+          "transform": "rotate(90deg)",
+          "width": "2.75rem",
+          "height": "2.75rem",
+          "margin-block": ".45rem"
+        },
+        "media": "(max-width: 600px)"
+      },
+      {
+        "selector": ".media-previous",
+        "declarations": {
+          "grid-row": "1"
+        },
+        "media": "(max-width: 600px)"
+      },
+      {
+        "selector": ".media-next",
+        "declarations": {
+          "grid-row": "3"
+        },
+        "media": "(max-width: 600px)"
+      },
+      {
         "selector": ".diary-cards",
         "declarations": {
           "display": "grid",
@@ -1764,6 +1820,13 @@
         "declarations": {
           "font-size": "calc(.9rem + var(--body-copy-step))"
         }
+      },
+      {
+        "selector": ":root",
+        "declarations": {
+          "--body-copy-step": "2pt"
+        },
+        "media": "(min-width: 761px)"
       }
     ]
   },
