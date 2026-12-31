@@ -37,6 +37,26 @@ test('Woodbine hero title splits at the portrait boundary and the arrow stays ce
   const theme=registry.themes.find(t=>t.id==='lauren-woodbine');
   const last=(selector,media)=>theme.rules.filter(r=>r.selector===selector&&r.media===media).at(-1).declarations;
   assert.equal(last('.hero h1').transform,'translateY(50%)');
+  assert.equal(last('.hero h1')['line-height'],'.9');
+  assert.equal(theme.tokens['--hero-header-height'],'94px');
+  assert.equal(last('body','(max-width: 720px)')['--hero-header-height'],'104px');
+  assert.equal(last('body:has(.home-layout) .header').height,'var(--hero-header-height)');
+  assert.equal(last('body:has(.home-layout) .header','(max-width: 720px)').height,'var(--hero-header-height)');
+  assert.equal(last('.hero,.hero-with-image').height,'max(0px, calc(100svh - var(--hero-header-height) - var(--hero-name-size) * .9 - var(--hero-name-bottom-gap)))');
+  assert.ok(!theme.rules.some(r=>r.selector==='.hero,.hero-with-image'&&r.media==='(max-width: 720px)'&&r.declarations.height));
+  assert.equal(theme.tokens['--hero-name-bottom-gap'],'clamp(.75rem,2svh,1.25rem)');
+  assert.equal(theme.tokens['--hero-name-size'],'min(clamp(3.4rem, 10.5vw, 10.5rem), max(2.55rem, calc((100svh - var(--hero-header-height) - 6rem) / 1.8)))');
+  assert.equal(last('body','(max-width: 720px)')['--hero-name-size'],'min(clamp(2.55rem,14vw,6rem), max(2.55rem, calc((100svh - var(--hero-header-height) - 6rem) / 1.8)))');
+  // The second line extends .9 font-size below the portrait, so reserve
+  // that space plus the header and a small lower margin on each viewport.
+  for(const [width,height] of [[1363,936],[1440,768],[1920,1080],[1024,600],[390,844],[360,640],[640,360],[1366,400]]){
+    const mobile=width<=720, header=mobile?104:94;
+    const preferred=Math.min(mobile?96:168,Math.max(mobile?40.8:54.4,width*(mobile?.14:.105)));
+    const name=Math.min(preferred,Math.max(40.8,(height-header-96)/1.8));
+    const gap=Math.min(20,Math.max(12,height*.02));
+    const portrait=Math.max(0,height-header-name*.9-gap);
+    assert.ok(header+portrait+name*.9<=height-gap+.001, `Full name fits ${width}x${height}`);
+  }
   assert.equal(last('.hero h1').color,'var(--fairy-pale)');
   assert.equal(last('.hero .eyebrow').color,'var(--iguana)');
   assert.equal(theme.tokens['--iguana'],'#818455');

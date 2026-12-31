@@ -3513,7 +3513,9 @@
         "--serif": "Georgia, \"Times New Roman\", serif",
         "--sans": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
         "--name-overlap": "clamp(2.25rem,5vw,4.75rem)",
-        "--hero-name-size": "clamp(3.4rem, 10.5vw, 10.5rem)",
+        "--hero-header-height": "94px",
+        "--hero-name-bottom-gap": "clamp(.75rem,2svh,1.25rem)",
+        "--hero-name-size": "min(clamp(3.4rem, 10.5vw, 10.5rem), max(2.55rem, calc((100svh - var(--hero-header-height) - 6rem) / 1.8)))",
         "--hero-arrow-size": "clamp(64px, 7vw, 92px)",
         "--portrait-crown-y": ".238",
         "--portrait-headroom": "1rem",
@@ -4027,7 +4029,7 @@
           "declarations": {
             "position": "sticky",
             "top": "0",
-            "height": "94px",
+            "height": "var(--hero-header-height)",
             "margin-bottom": "0",
             "z-index": "20",
             "background": "color-mix(in srgb,var(--portrait-stage) 84%,transparent)",
@@ -4284,7 +4286,7 @@
         {
           "selector": "body:has(.home-layout) .header",
           "declarations": {
-            "height": "104px",
+            "height": "var(--hero-header-height)",
             "margin-bottom": "0"
           },
           "media": "(max-width: 720px)"
@@ -4570,7 +4572,7 @@
         {
           "selector": ".hero,.hero-with-image",
           "declarations": {
-            "height": "max(420px, calc(100svh - var(--hero-name-size) * 1.35))",
+            "height": "max(0px, calc(100svh - var(--hero-header-height) - var(--hero-name-size) * .9 - var(--hero-name-bottom-gap)))",
             "min-height": "0",
             "padding": "0",
             "width": "100%",
@@ -4738,15 +4740,9 @@
         {
           "selector": "body",
           "declarations": {
-            "--hero-name-size": "clamp(2.55rem,14vw,6rem)",
+            "--hero-header-height": "104px",
+            "--hero-name-size": "min(clamp(2.55rem,14vw,6rem), max(2.55rem, calc((100svh - var(--hero-header-height) - 6rem) / 1.8)))",
             "--hero-arrow-size": "56px"
-          },
-          "media": "(max-width: 720px)"
-        },
-        {
-          "selector": ".hero,.hero-with-image",
-          "declarations": {
-            "height": "max(360px, calc(100svh - var(--hero-name-size) * 1.35))"
           },
           "media": "(max-width: 720px)"
         },
