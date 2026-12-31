@@ -212,3 +212,19 @@ test('schedule photos link to original sources and keep licence details off the 
   assert.ok(privacy.includes('id="schedule-image-sources"'));
   assert.ok(privacy.includes('href={photo.licenseUrl}'));
 });
+
+test('privacy has a discrete footer link and green Woodbine treatment',()=> {
+  const registry=JSON.parse(readFileSync(new URL('../config/designs.json',import.meta.url),'utf8'));
+  const site=JSON.parse(readFileSync(new URL('../config/site.json',import.meta.url),'utf8'));
+  const woodbine=registry.themes.find(t=>t.id==='lauren-woodbine');
+  const rule=(selector)=>woodbine.rules.find(r=>r.selector===selector).declarations;
+  assert.equal(site.labels.privacy,'Privacy');
+  assert.equal(registry.shared.rules.find(r=>r.selector==='.footer .footer-privacy').declarations['font-size'],'.75rem');
+  assert.equal(rule('.inner-page.privacy-page').background,'var(--woodbine)');
+  assert.equal(rule('body:has(.privacy-page) .instagram-section').background,'var(--woodbine)');
+  const privacy=readFileSync(new URL('../app/(public)/privacy/page.tsx',import.meta.url),'utf8');
+  const tracker=readFileSync(new URL('../components/TrafficTracker.tsx',import.meta.url),'utf8');
+  assert.ok(privacy.includes('<h2 className="page-subtitle">{labels.privacy}</h2>'));
+  assert.ok(privacy.includes('<AnalyticsPrivacyControl/>'));
+  assert.ok(tracker.includes('!visit.current || browserOptOut() || analyticsOptOut()'));
+});

@@ -31,7 +31,7 @@ export default async function PublicLayout({ children }: { children: React.React
     <footer className="footer"><div className="footer-inner">
       <Link href="/" className="footer-brand">{artist.name}</Link>
       <div className="footer-links">{footerLinks.map(link => <a key={link.url} href={link.url}>{link.label}</a>)}</div>
-      <Link href="/privacy">Privacy &amp; analytics</Link>
+      <Link href="/privacy" className="footer-privacy">{labels.privacy}</Link>
       <small>© {new Date().getFullYear()} {artist.name}</small>
     </div></footer>
     {analyticsEnabled && <TrafficTracker />}

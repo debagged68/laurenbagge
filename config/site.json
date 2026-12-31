@@ -46,7 +46,11 @@
     "scrollToBio": "Scroll to biography",
     "viewPhotoSource": "View original photograph",
     "viewPhotoAttribution": "View photograph attribution",
-    "scheduleImageSources": "Schedule image sources and licences"
+    "scheduleImageSources": "Schedule image sources and licences",
+    "privacy": "Privacy",
+    "disableAnalytics": "Turn off website analytics",
+    "enableAnalytics": "Allow website analytics",
+    "analyticsBrowserPreference": "Website analytics are off because of your browser privacy preference."
   },
   "home": {
     "seo": {},

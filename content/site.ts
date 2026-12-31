@@ -40,7 +40,7 @@ type SiteConfig = {
   imageSizes: { default: string; home: string; pageHeading: string; photo: string; gallery: string };
   brandIcon: { background: string; foreground: string; accent: string; fontFamily: string };
   labels: {
-    skip: string; navigation: string; home: string; draftSite: string; draftTitle: string;
+    skip: string; navigation: string; home: string; privacy: string; disableAnalytics: string; enableAnalytics: string; analyticsBrowserPreference: string; draftSite: string; draftTitle: string;
     draftText: string; returnHome: string; notFoundTitle: string; notFoundText: string;
     photographyCredit: string; schedulePhotoTreatment: string; viewPhotoSource: string; viewPhotoAttribution: string; scheduleImageSources: string; performanceDetails: string; imageReview: string; instagramPhotoLink: string; scrollToBio: string;
   };

@@ -477,6 +477,16 @@
         }
       },
       {
+        "selector": ".footer .footer-privacy",
+        "declarations": {
+          "font-size": ".75rem",
+          "font-weight": "400",
+          "padding-block": ".35rem",
+          "line-height": "1.4",
+          "color": "inherit"
+        }
+      },
+      {
         "selector": ".footer small",
         "declarations": {
           "font-size": ".8rem"
@@ -3508,7 +3518,8 @@
         "--portrait-crown-y": ".238",
         "--portrait-headroom": "1rem",
         "--hero-eyebrow-span": "18rem",
-        "--iguana": "#818455"
+        "--iguana": "#818455",
+        "--privacy-ink": "#160b0d"
       },
       "rules": [
         {
@@ -4893,6 +4904,32 @@
             "background": "var(--ink)",
             "color": "var(--fairy-pale)",
             "border-color": "var(--ink)"
+          }
+        },
+        {
+          "selector": ".inner-page.privacy-page",
+          "declarations": {
+            "background": "var(--woodbine)",
+            "color": "var(--privacy-ink)"
+          }
+        },
+        {
+          "selector": ".privacy-page .page-subtitle,.privacy-page h2,.privacy-page h3,.privacy-page a",
+          "declarations": {
+            "color": "var(--privacy-ink)"
+          }
+        },
+        {
+          "selector": "body:has(.privacy-page) .instagram-section",
+          "declarations": {
+            "background": "var(--woodbine)",
+            "color": "var(--privacy-ink)"
+          }
+        },
+        {
+          "selector": "body:has(.privacy-page) .instagram-heading h2",
+          "declarations": {
+            "color": "var(--privacy-ink)"
           }
         }
       ],
